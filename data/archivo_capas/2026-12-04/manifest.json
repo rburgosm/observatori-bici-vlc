@@ -1,0 +1,174 @@
+{
+ "fecha": "2026-12-04",
+ "servicio": "https://geoportal.valencia.es/server/rest/services/OPENDATA/Trafico/MapServer",
+ "crs": "EPSG:4326",
+ "decimales": 7,
+ "normalizacion": "sin IDs internos; coordenadas a 7 decimales; shapely.normalize; entidades ordenadas; sha256 del JSON canónico (claves ordenadas, sin espacios, UTF-8)",
+ "foto_anterior": "2026-11-07",
+ "capas": {
+  "189_itinerarios_ciclistas": {
+   "capa": 189,
+   "nombre": "Itinerarios Ciclistas",
+   "url": "https://geoportal.valencia.es/server/rest/services/OPENDATA/Trafico/MapServer/189/query?where=1%3D1&outFields=estado%2Cobjectid&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
+   "dominios": {
+    "estado": {
+     "1": "Carril bici",
+     "2": "Ciclocalle",
+     "3": "Calles peatonales",
+     "4": "Carril bici Jardín del Túria",
+     "5": "Cortado por obras",
+     "6": "Senda ciclable",
+     "7": "Carril bus-bici",
+     "9": "Ciclobarrio",
+     "8": "Red ciclista fuera del término municipal"
+    }
+   },
+   "filtro": "1=1",
+   "campos": [
+    "estado"
+   ],
+   "descargado": "2026-12-04T07:15:35+01:00",
+   "n": 1705,
+   "sin_geometria": 0,
+   "sha256": "e7f51cda8448f6bcda0de22677203e7ea9d1953e08c8acebcbb3f87d1afd891a",
+   "crs": "EPSG:4326",
+   "sin_cambios": true,
+   "archivo": "2026-11-07/189_itinerarios_ciclistas.geojson.gz"
+  },
+  "223_velocidad_calles": {
+   "capa": 223,
+   "nombre": "Velocidad Calles",
+   "url": "https://geoportal.valencia.es/server/rest/services/OPENDATA/Trafico/MapServer/223/query?where=1%3D1&outFields=velocidad%2Ctipcalle%2Cnomcalle%2Ctipnomcall%2Cobjectid&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
+   "dominios": {
+    "velocidad": {
+     "10": "10 km/h",
+     "20": "20 km/h",
+     "30": "30 km/h",
+     "40": "40 km/h",
+     "50": "50 km/h",
+     "Ciclocalle": "Ciclocalle (30 km/h)",
+     "Coexistencia": "Zona de coexistencia (20 Km/h)",
+     "Peatonal": "Peatonal",
+     "Residencia": "Residencia",
+     "Zona de estancia y juegos 10": "Zona de estancia y juegos (10 Km/h)"
+    }
+   },
+   "filtro": "1=1",
+   "campos": [
+    "velocidad",
+    "tipcalle",
+    "nomcalle",
+    "tipnomcall"
+   ],
+   "descargado": "2026-12-04T07:16:14+01:00",
+   "n": 12879,
+   "sin_geometria": 0,
+   "sha256": "a3e9519bc52cdd71a7cb0e54c07133ed615e9607e9e917b699187df02e737814",
+   "crs": "EPSG:4326",
+   "sin_cambios": false,
+   "archivo": "2026-12-04/223_velocidad_calles.geojson.gz",
+   "bytes_gz": 355191
+  },
+  "2_vmp_tipo_a": {
+   "capa": 2,
+   "nombre": "Vehículos Movilidad Personal Tipo A",
+   "url": "https://geoportal.valencia.es/server/rest/services/OPENDATA/Trafico/MapServer/2/query?where=1%3D1&outFields=gid&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
+   "dominios": {},
+   "filtro": "1=1",
+   "campos": [],
+   "descargado": "2026-12-04T07:16:43+01:00",
+   "n": 9256,
+   "sin_geometria": 0,
+   "sha256": "ff7eec002caee0ef726131282d7c65f5a5168eb7b4ad3b6e6d171db10c3097df",
+   "crs": "EPSG:4326",
+   "sin_cambios": true,
+   "archivo": "2026-11-07/2_vmp_tipo_a.geojson.gz"
+  },
+  "3_vmp_tipo_b": {
+   "capa": 3,
+   "nombre": "Vehículos Movilidad Personal Tipo B",
+   "url": "https://geoportal.valencia.es/server/rest/services/OPENDATA/Trafico/MapServer/3/query?where=1%3D1&outFields=gid&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
+   "dominios": {},
+   "filtro": "1=1",
+   "campos": [],
+   "descargado": "2026-12-04T07:17:12+01:00",
+   "n": 9256,
+   "sin_geometria": 0,
+   "sha256": "ff7eec002caee0ef726131282d7c65f5a5168eb7b4ad3b6e6d171db10c3097df",
+   "crs": "EPSG:4326",
+   "sin_cambios": true,
+   "archivo": "2026-11-07/3_vmp_tipo_b.geojson.gz"
+  },
+  "238_pasos_ciclistas": {
+   "capa": 238,
+   "nombre": "Señalización Horizontal: pasos ciclistas",
+   "url": "https://geoportal.valencia.es/server/rest/services/OPENDATA/Trafico/MapServer/238/query?where=GRUPO+IN+%28%27Pasos+Bicis%27%2C%27CarrilBiciPaso%27%2C%27CarrilBiciPasoPoli%27%2C%27CarrilBiciPasoAcri%27%29&outFields=GRUPO%2CCALLE%2CTIPOCALLE%2CCOLOR%2CCREATED_DATE%2CLAST_EDITED_DATE%2COBJECTID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
+   "dominios": {},
+   "filtro": "GRUPO IN ('Pasos Bicis','CarrilBiciPaso','CarrilBiciPasoPoli','CarrilBiciPasoAcri')",
+   "campos": [
+    "GRUPO",
+    "CALLE",
+    "TIPOCALLE",
+    "COLOR",
+    "CREATED_DATE",
+    "LAST_EDITED_DATE"
+   ],
+   "descargado": "2026-12-04T07:17:45+01:00",
+   "n": 8007,
+   "sin_geometria": 0,
+   "sha256": "013677853e42fc941fadbe3550ac4dec65a454f57064fc81be5d784ff95b22ea",
+   "crs": "EPSG:4326",
+   "sin_cambios": false,
+   "archivo": "2026-12-04/238_pasos_ciclistas.geojson.gz",
+   "bytes_gz": 282667
+  },
+  "238_pasos_peatones": {
+   "capa": 238,
+   "nombre": "Señalización Horizontal: pasos de peatones",
+   "url": "https://geoportal.valencia.es/server/rest/services/OPENDATA/Trafico/MapServer/238/query?where=GRUPO+IN+%28%27Pasos+Pastillas%27%2C%27Pasos+Tacos%27%29&outFields=GRUPO%2CCALLE%2CTIPOCALLE%2CCOLOR%2CCREATED_DATE%2CLAST_EDITED_DATE%2COBJECTID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
+   "dominios": {},
+   "filtro": "GRUPO IN ('Pasos Pastillas','Pasos Tacos')",
+   "campos": [
+    "GRUPO",
+    "CALLE",
+    "TIPOCALLE",
+    "COLOR",
+    "CREATED_DATE",
+    "LAST_EDITED_DATE"
+   ],
+   "descargado": "2026-12-04T07:23:58+01:00",
+   "n": 131976,
+   "sin_geometria": 0,
+   "sha256": "def94a5e363d52e7f4af5e2c1e8e7d853e1935d7c279b23e246a8cbbc2b04338",
+   "crs": "EPSG:4326",
+   "sin_cambios": false,
+   "archivo": "2026-12-04/238_pasos_peatones.geojson.gz",
+   "bytes_gz": 3972342
+  },
+  "209_ocupacion_via_publica": {
+   "capa": 209,
+   "nombre": "Ocupación vía pública",
+   "url": "https://geoportal.valencia.es/server/rest/services/OPENDATA/Trafico/MapServer/209/query?where=1%3D1&outFields=id_incidencia%2Cdesc_incidencia%2Ctipo_incidencia%2Cdesc_calle%2Ctipo_afectacion%2Cfecha_inicio%2Cfecha_fin%2Cnumero_policia_origen%2Cobjectid&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
+   "dominios": {},
+   "filtro": "1=1",
+   "campos": [
+    "id_incidencia",
+    "desc_incidencia",
+    "tipo_incidencia",
+    "desc_calle",
+    "tipo_afectacion",
+    "fecha_inicio",
+    "fecha_fin",
+    "numero_policia_origen"
+   ],
+   "descargado": "2026-12-04T07:24:09+01:00",
+   "n": 588,
+   "sin_geometria": 0,
+   "sha256": "59e4dbcc25f72b1310e4b73c6b1963e1bdf8d9a88a1ddeadc6e7f3b73a4adf7f",
+   "crs": "EPSG:4326",
+   "sin_cambios": false,
+   "archivo": "2026-12-04/209_ocupacion_via_publica.geojson.gz",
+   "bytes_gz": 14153
+  }
+ }
+}

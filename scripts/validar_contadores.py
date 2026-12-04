@@ -36,7 +36,7 @@ def leer_ods(path):
     for hoja in root.iter(T + "table"):
         for fila in hoja.iter(T + "table-row"):
             celdas = [" ".join("".join(p.itertext()) for p in c.findall(TXT + "p")) for c in fila.iter(T + "table-cell")]
-            if len(celdas) >= 4 and re.fullmatch(r"P\d+", celdas[0].strip()) and celdas[3].strip().isdigit():
+            if len(celdas) >= 4 and re.fullmatch(r"P\d+", celdas[0].strip().upper()) and celdas[3].strip().isdigit():
                 imd.setdefault(int(celdas[0].strip()[1:]), []).append(int(celdas[3]))
     return imd
 

@@ -350,10 +350,10 @@ eb = pd.read_csv(ROOT / "outputs/cribado_eb_vmp_o_bici.csv")
 def _imd_anual(path, patron):
     partes = []
     for h in pd.read_excel(path, engine="odf", sheet_name=None, header=None).values():
-        es_cod = h.apply(lambda c: c.astype(str).str.strip().str.fullmatch(patron).mean()); c_cod = es_cod.idxmax()
-        filas = h[h[c_cod].astype(str).str.strip().str.fullmatch(patron)]
+        es_cod = h.apply(lambda c: c.astype(str).str.strip().str.upper().str.fullmatch(patron).mean()); c_cod = es_cod.idxmax()
+        filas = h[h[c_cod].astype(str).str.strip().str.upper().str.fullmatch(patron)]
         num = filas.drop(columns=c_cod).apply(lambda c: pd.to_numeric(c, errors="coerce").notna().mean())
-        partes.append(pd.DataFrame({"cod": filas[c_cod].astype(str).str.strip(),
+        partes.append(pd.DataFrame({"cod": filas[c_cod].astype(str).str.strip().str.upper(),
                                     "imd": pd.to_numeric(filas[num[num > .5].index.max()], errors="coerce")}))
     d = pd.concat(partes); return d[d.imd > 0].groupby("cod").imd.agg(["mean", "size"])
 _ab = [a for a in AÑOS if (ROOT / f"data/raw/intensidades/carril_bici_{a}.ods").exists()]
@@ -613,7 +613,7 @@ met = {
     "metodo": {m: _pc(v) for m, v in g.metodo.value_counts(normalize=True).items()},
     "n_ejes": int(len(ejes)), "km_ciclo": round(float(cbx.length.sum() / 1000), 1), "n_reg": int(len(reg)), "n_osm": int(len(osm)),
     "n_espiras": int(len(_esp)), "n_cont": int(len(_cont)), "n_sitios": int(len(eb)),
-    "imd_veh": sorted((ROOT / "data/raw/intensidades").glob("imds_vehiculos_*.ods"))[-1].stem.split("_")[-1],
+    "imd_veh": str(AÑOS[-1]),      # la IMD de vehículos del cribado es la del último año con siniestros (cribado_eb.py)
     # meta
     "meta": META, "esc": _esc, "concl": _e0["concl"], "ult": _ult, "ala_paseo": rel["ala_paseo"],
     # uso

@@ -66,8 +66,10 @@ CRS = "EPSG:25830"
 _f = pd.read_csv(ROOT / "data/processed/siniestros_geo.csv", usecols=["fecha"], parse_dates=["fecha"]).fecha
 AÑOS = sorted(int(a) for a, n in _f.groupby(_f.dt.year).agg(lambda x: x.dt.month.nunique()).items()
               if n == 12 and (RAW / f"intensidades/carril_bici_{a}.ods").exists())
-# IMD de vehículos y descripciones de contadores: el fichero más reciente que haya
-IMD_VEH = sorted((RAW / "intensidades").glob("imds_vehiculos_*.ods"))[-1]
+# IMD de vehículos y descripciones de contadores: las del último año con siniestros (no «el fichero más reciente»: los
+# contadores de un año sin siniestros, como 2026, no entran en el cribado aunque estén en data/raw/intensidades/)
+IMD_VEH = RAW / f"intensidades/imds_vehiculos_{AÑOS[-1]}.ods"
+assert IMD_VEH.exists(), IMD_VEH
 CB_ULT = RAW / f"intensidades/carril_bici_{AÑOS[-1]}.ods"
 N_BOOT = 2000
 RNG = np.random.default_rng(20261103)
@@ -88,12 +90,12 @@ def imd_anual(path, patron):
     # el formato cambia entre hojas (columnas desplazadas, sin «Sentido»): se detectan por contenido
     partes = []
     for h in pd.read_excel(path, engine="odf", sheet_name=None, header=None).values():
-        es_cod = h.apply(lambda c: c.astype(str).str.strip().str.fullmatch(patron).mean())
+        es_cod = h.apply(lambda c: c.astype(str).str.strip().str.upper().str.fullmatch(patron).mean())
         c_cod = es_cod.idxmax()
-        filas = h[h[c_cod].astype(str).str.strip().str.fullmatch(patron)]
+        filas = h[h[c_cod].astype(str).str.strip().str.upper().str.fullmatch(patron)]
         num = filas.drop(columns=c_cod).apply(lambda c: pd.to_numeric(c, errors="coerce").notna().mean())
         c_imd = num[num > .5].index.max()                  # la columna numérica más a la derecha
-        partes.append(pd.DataFrame({"cod": filas[c_cod].astype(str).str.strip(),
+        partes.append(pd.DataFrame({"cod": filas[c_cod].astype(str).str.strip().str.upper(),
                                     "imd": pd.to_numeric(filas[c_imd], errors="coerce")}))
     d = pd.concat(partes)
     return d[d.imd > 0].groupby("cod").imd.agg(["mean", "size"])
@@ -116,8 +118,8 @@ def descripciones():
     out = {}
     for a in sorted(AÑOS, reverse=True):
         for h in pd.read_excel(RAW / f"intensidades/carril_bici_{a}.ods", engine="odf", sheet_name=None, header=None).values():
-            es_cod = h.apply(lambda c: c.astype(str).str.strip().str.fullmatch(r"P\d+").mean()); c_cod = es_cod.idxmax()
-            for _, r in h[h[c_cod].astype(str).str.strip().str.fullmatch(r"P\d+")].iterrows():
+            es_cod = h.apply(lambda c: c.astype(str).str.strip().str.upper().str.fullmatch(r"P\d+").mean()); c_cod = es_cod.idxmax()
+            for _, r in h[h[c_cod].astype(str).str.strip().str.upper().str.fullmatch(r"P\d+")].iterrows():
                 out.setdefault(int(str(r[c_cod]).strip()[1:]), []).append(str(r[c_cod + 1]).strip())
     return pd.Series(out, name="desc")
 
@@ -413,7 +415,8 @@ def diseño(p):
 def describir():
     hojas = pd.read_excel(CB_ULT, engine="odf", sheet_name=None).values()
     d = (pd.concat(hojas).iloc[:, :2].set_axis(["cod", "desc"], axis=1).dropna().drop_duplicates("cod"))
-    d = d[d.cod.astype(str).str.fullmatch(r"P\d+")].assign(idpm=lambda x: x.cod.str[1:].astype(int))
+    d = d.assign(cod=d.cod.astype(str).str.strip().str.upper())
+    d = d[d.cod.str.fullmatch(r"P\d+")].assign(idpm=lambda x: x.cod.str[1:].astype(int))
     c = cont.merge(d, on="idpm", how="left")
     return c.groupby("sitio").apply(lambda x: " | ".join(f"P{i} {str(t)[:45]}" for i, t in zip(x.idpm, x["desc"])),
                                     include_groups=False)

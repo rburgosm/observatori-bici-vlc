@@ -124,7 +124,12 @@ def hojas(path):
     return pd.read_excel(path, engine="odf", sheet_name=None, header=None)
 
 
-ODS_BICI = sorted(INT.glob("carril_bici_*.ods"))
+# ficheros de Movilidad revisados: los de los años con siniestros (2022-2025), no «los más recientes». Los de 2026 se
+# integran aparte (pendiente 128) y moverlos a data/raw/intensidades/ no cambia esta revisión. Para revisarlos, ampliar aquí.
+AÑOS_INT = range(2022, 2026)
+ODS_BICI = [INT / f"carril_bici_{a}.ods" for a in AÑOS_INT]
+ODS_VEH = INT / f"imds_vehiculos_{AÑOS_INT[-1]}.ods"
+XLSX_EVOL = INT / "evolucion_imd_mensual_2019-sep2026.xlsx"
 _bici = {p: hojas(p) for p in ODS_BICI}
 
 
@@ -391,7 +396,7 @@ def inc025():
 
 
 def inc026():
-    veh = sorted(INT.glob("imds_vehiculos_*.ods"))[-1]
+    veh = ODS_VEH
     cod = {}
     for h in hojas(veh).values():
         for c in h.columns:
@@ -555,7 +560,7 @@ def inc038():
 
 
 def inc039():
-    veh = sorted(INT.glob("imds_vehiculos_*.ods"))[-1]
+    veh = ODS_VEH
     hs = hojas(veh)
     v = _imd_largo(hs)
     cero = v[v.imd == 0]
@@ -571,7 +576,7 @@ XLSX_HOJAS = ["Accesos", "Vías Principales", "Carriles Bici Representativos"]
 def inc040():
     """XLSX de evolución mensual: la fiabilidad y la estimación se marcan solo con colores; y no cuadra con los ODS del carril bici."""
     import openpyxl
-    xl = sorted(INT.glob("evolucion_imd_mensual_*.xlsx"))[-1]
+    xl = XLSX_EVOL
     wb = openpyxl.load_workbook(xl)
     col, otro = {}, 0
     for nom in XLSX_HOJAS:

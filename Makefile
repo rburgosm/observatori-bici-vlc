@@ -42,8 +42,9 @@ GEO_IN = scripts/geocodificar.py $(SIN)/siniestros-de-trafico-2022-2025.json $(S
          $(SIN)/portales.geojson data/processed/equivalencias_calles.csv
 # scripts/lugares.py: siniestros(), unidades y nombres; importa geocodificar.py (índice nombre -> codvia) al nombrar
 LUG = scripts/lugares.py $(GEO_IN)
-IMD_BICI = $(wildcard data/raw/intensidades/carril_bici_*.ods)
-IMD_VEH = $(wildcard data/raw/intensidades/imds_vehiculos_*.ods)
+# solo los años con siniestros (2022-2025): los ficheros de 2026 en data/raw/intensidades/ no rehacen nada (los lee uso_2026.py)
+IMD_BICI = $(wildcard $(foreach a,2022 2023 2024 2025,data/raw/intensidades/carril_bici_$(a).ods))
+IMD_VEH = data/raw/intensidades/imds_vehiculos_2025.ods
 PDSV = data/processed/pdsv_indicadores.csv data/processed/pdsv_lugares.csv
 
 # ---------- salidas del análisis ----------

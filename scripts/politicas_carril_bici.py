@@ -64,11 +64,11 @@ def imd_anual(path):
     """Media de las IMD mensuales (> 0) por contador en un ODS de Movilidad (mismo criterio que scripts/cribado_eb.py)."""
     partes = []
     for h in pd.read_excel(path, engine="odf", sheet_name=None, header=None).values():
-        es_cod = h.apply(lambda c: c.astype(str).str.strip().str.fullmatch(r"P\d+").mean())
+        es_cod = h.apply(lambda c: c.astype(str).str.strip().str.upper().str.fullmatch(r"P\d+").mean())
         c_cod = es_cod.idxmax()
-        filas = h[h[c_cod].astype(str).str.strip().str.fullmatch(r"P\d+")]
+        filas = h[h[c_cod].astype(str).str.strip().str.upper().str.fullmatch(r"P\d+")]
         num = filas.drop(columns=c_cod).apply(lambda c: pd.to_numeric(c, errors="coerce").notna().mean())
-        partes.append(pd.DataFrame({"cod": filas[c_cod].astype(str).str.strip(), "imd": pd.to_numeric(filas[num[num > .5].index.max()], errors="coerce")}))
+        partes.append(pd.DataFrame({"cod": filas[c_cod].astype(str).str.strip().str.upper(), "imd": pd.to_numeric(filas[num[num > .5].index.max()], errors="coerce")}))
     d = pd.concat(partes); d = d[d.imd > 0].groupby("cod").imd.agg(["mean", "size"])
     d = d[d["size"] >= 6]
     return pd.Series(d["mean"].values, index=d.index.str[1:].astype(int))
