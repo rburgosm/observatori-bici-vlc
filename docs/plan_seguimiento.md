@@ -46,23 +46,23 @@ Reglas fijadas por el usuario en la revisión de la v2 (Roberto Burgos, 04/11/20
 
 ## 3. Recuento
 
-**Por estado** (46 actuaciones, tras la v2; en la v1 eran 42: 28 sin_info, 6 anunciadas, 6 en marcha y 2 hechas):
+**Por estado** (47 actuaciones, tras la revisión del 18/12/2026; en la v1 eran 42: 28 sin_info, 6 anunciadas, 6 en marcha y 2 hechas):
 
 | Estado | Total | De ciudad | De lugar |
 |---|---|---|---|
-| sin_info | 28 | 24 | 4 |
-| anunciada | 7 | 1 | 6 |
-| en_marcha | 9 | 5 | 4 |
-| hecha | 2 | 0 | 2 |
+| sin_info | 29 | 25 | 4 |
+| anunciada | 8 | 1 | 7 |
+| en_marcha | 6 | 4 | 2 |
+| hecha | 4 | 0 | 4 |
 
 **Por acción del Plan:**
 
 | Acción | Filas | Estados |
 |---|---|---|
-| 3.2.2 (ciclistas y VMP) | 22 | 6 en_marcha, 6 anunciadas, 10 sin_info |
-| 3.7 (auditorías y cruces auditados) | 5 | 2 hechas, 1 en_marcha, 1 anunciada, 1 sin_info |
+| 3.2.2 (ciclistas y VMP) | 23 | 1 hecha, 5 en_marcha, 7 anunciadas, 10 sin_info |
+| 3.7 (auditorías y cruces auditados) | 5 | 3 hechas, 1 anunciada, 1 sin_info |
 | 1.3.1 (fomento bici) | 3 | 3 sin_info |
-| 3.5 / 3.5.1 (zonas 30, calles 20) | 3 | 1 en_marcha, 2 sin_info |
+| 3.5 / 3.5.1 (zonas 30, calles 20) | 3 | 3 sin_info |
 | 6.1.1 (mapa e informes) | 2 | 2 sin_info |
 | 2.1 (controles) | 1 | en_marcha |
 | 1.1.3, 1.2.1, 1.2.4, 3.2.3 c), 3.6, 6.2, 7.1.1, 7.1.2, 7.3.1, 7.3.4 | 1 cada una | sin_info |
