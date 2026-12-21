@@ -57,6 +57,19 @@ with open(ROOT / "data/processed/resso.csv", encoding="utf-8", newline="") as _f
     assert _r.fieldnames == RESSO_CAMPOS, f"resso.csv: columnas {_r.fieldnames}"
     RESSO = sorted(({k: (v or "").strip() for k, v in x.items()} for x in _r if (x["publicar"] or "").strip().lower() == "si"),
                    key=lambda x: x["fecha"], reverse=True)
+# «On hem presentat l'observatori / Dónde hemos presentado el observatorio» (data/processed/presentaciones.csv): a quién
+# hemos escrito, qué le pedimos y en qué está. Solo publicar = si, de la más nueva a la más antigua. estado: espera,
+# respondida, publicada o descartada. Decisión del usuario (21/12/2026): se nombra a todas las entidades, también a las que
+# no han contestado, con un estado neutro («a l'espera de resposta»).
+PRES_CAMPOS = ["fecha", "quien", "que_va", "que_es", "estado", "nota_va", "nota_es", "url", "publicar"]
+PRES_ESTADOS = {"espera": ("A l'espera de resposta", "A la espera de respuesta"), "respondida": ("Han respost", "Han respondido"),
+                "publicada": ("Publicat", "Publicado"), "descartada": ("No hi té cabuda", "No tiene cabida")}
+with open(ROOT / "data/processed/presentaciones.csv", encoding="utf-8", newline="") as _f:
+    _r = csv.DictReader(_f)
+    assert _r.fieldnames == PRES_CAMPOS, f"presentaciones.csv: columnas {_r.fieldnames}"
+    PRES = sorted(({k: (v or "").strip() for k, v in x.items()} for x in _r if (x["publicar"] or "").strip().lower() == "si"),
+                  key=lambda x: x["fecha"], reverse=True)
+    assert all(x["estado"] in PRES_ESTADOS for x in PRES), "presentaciones.csv: estado desconocido"
 # fichas: [clase, slug, nombre va, nombre es, n] (scripts/fichas.py) y uid del lugar → slug
 FICHAS = cargar("fichas_indice.js")
 SLUG_UID = dict(CON.execute("SELECT uid, slug FROM ficha WHERE clase = 'lloc'").fetchall())
@@ -466,7 +479,7 @@ def p_inicio():
 def resso_resumen():
     """Párrafo de la portada: qué recoge la página y cuántas entradas hay (o que todavía no hay ninguna)."""
     if not RESSO:
-        return (f'<p>{T(f"Ací recollirem els mitjans que en parlen, les entitats que el fan servir i qui reutilitza les dades. Encara no n&#39;hi ha cap: l&#39;observatori es va publicar el {fecha_larga(S.PUBLICADA, 'va')}.", f"Aquí recogeremos los medios que hablan de él, las entidades que lo usan y quién reutiliza los datos. Todavía no hay ninguno: el observatorio se publicó el {fecha_larga(S.PUBLICADA, 'es')}.")}</p>')
+        return (f'<p>{T(f"Ací recollirem els mitjans que en parlen, les entitats que el fan servir i qui reutilitza les dades. Encara no n&#39;hi ha cap: l&#39;observatori es va publicar el {fecha_larga(S.PUBLICADA, 'va')}.", f"Aquí recogeremos los medios que hablan de él, las entidades que lo usan y quién reutiliza los datos. Todavía no hay ninguno: el observatorio se publicó el {fecha_larga(S.PUBLICADA, 'es')}.")} {T(f"De moment, l&#39;hem presentat a {len(PRES)} entitats i administracions.", f"De momento, lo hemos presentado a {len(PRES)} entidades y administraciones.") if PRES else ""}</p>')
     c = collections.Counter("entidad" if r["tipo"] == "administracion" else r["tipo"] for r in RESSO)
     nom = {"medio": (("mitjà", "mitjans"), ("medio", "medios")), "entidad": (("entitat o administració", "entitats o administracions"), ("entidad o administración", "entidades o administraciones")),
            "reutilizacion": (("reutilització", "reutilitzacions"), ("reutilización", "reutilizaciones"))}
@@ -474,6 +487,25 @@ def resso_resumen():
     y = lambda xs, c_: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + f" {c_} " + xs[-1]
     u = RESSO[0]
     return (f'<p>{T(f"Fins ara: {y(parts(0), 'i')}. L&#39;última entrada és del {fecha_larga(u['fecha'], 'va')} ({ESC(u['quien'])}).", f"Hasta ahora: {y(parts(1), 'y')}. La última entrada es del {fecha_larga(u['fecha'], 'es')} ({ESC(u['quien'])}).")}</p>')
+
+
+def presentaciones():
+    """Sección de «Ressò»: a quién hemos presentado el observatorio, qué le pedimos y en qué está."""
+    if not PRES:
+        return ""
+    li = []
+    for r in PRES:
+        qui = f'<a href="{ESC(r["url"])}" rel="noopener">{ESC(r["quien"])}</a>' if r["url"] else ESC(r["quien"])
+        est = PRES_ESTADOS[r["estado"]]
+        nota = T(ESC(r["nota_va"]), ESC(r["nota_es"])) if r["nota_va"] or r["nota_es"] else ""
+        li.append(f'<li><span class="data">{T(fecha_larga(r["fecha"], "va"), fecha_larga(r["fecha"], "es"))}</span> · '
+                  f'<span class="qui">{qui}</span>. {T(ESC(r["que_va"]), ESC(r["que_es"]))}{(" " + nota) if nota else ""} '
+                  f'<span class="pres-estat pres-{r["estado"]}">{T(*est)}</span></li>')
+    return (f'''<section class="res-grup" aria-labelledby="h-pres">
+<h2 id="h-pres">{T("On hem presentat l'observatori", "Dónde hemos presentado el observatorio")}</h2>
+<p>{T("No són col·laboracions, però volem que es veja el camí: a qui hem escrit, què li hem demanat i en quin punt està cada petició.", "No son colaboraciones, pero queremos que se vea el camino: a quién hemos escrito, qué le hemos pedido y en qué punto está cada petición.")}</p>
+<ul class="res-lista">{"".join(li)}</ul>
+</section>''')
 
 
 def p_resso():
@@ -512,6 +544,7 @@ def p_resso():
 {lista({"reutilizacion"}, "Encara no en coneixem cap. Les dades de cada sinistre situat en el mapa es poden descarregar amb llicència CC BY 4.0.", "Todavía no conocemos ninguna. Los datos de cada siniestro situado en el mapa se pueden descargar con licencia CC BY 4.0.",
        "Cada entrada portarà el nom del projecte, qui el fa, què hi fa amb les dades i l'enllaç.", "Cada entrada llevará el nombre del proyecto, quién lo hace, qué hace con los datos y el enlace.")}
 </section>
+{presentaciones()}
 <section class="res-grup" aria-labelledby="h-cita">
 <h2 id="h-cita">{T("Com citar-lo", "Cómo citarlo")}</h2>
 <p>{T("Si fas servir les xifres o els mapes, et demanem que cites l'observatori i la font original de les dades:", "Si usas las cifras o los mapas, te pedimos que cites el observatorio y la fuente original de los datos:")}</p>

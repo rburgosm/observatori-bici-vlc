@@ -585,3 +585,5 @@ a.tc:hover{box-shadow:0 0 0 1px var(--ink),var(--sombra)}
 .kit .pendiente{font-family:var(--display);font-weight:700;font-size:var(--t-meta);border:1.5px dashed var(--ink2);border-radius:8px;padding:4px 10px;white-space:nowrap}
 @media (max-width:520px){.kit li{grid-template-columns:1fr}}
 .escribe > .tarjeta{margin:0}
+.pres-estat{display:inline-block;margin-left:6px;font-family:var(--display);font-weight:700;font-size:var(--t-meta);border:1.5px dashed var(--ink2);border-radius:8px;padding:2px 10px;white-space:nowrap;color:var(--ink)}
+.pres-respondida,.pres-publicada{border-style:solid}
