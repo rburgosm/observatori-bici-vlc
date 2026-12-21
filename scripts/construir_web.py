@@ -53,7 +53,7 @@ CAMPOS = {"pla": {"acts": "una actuación del Plan por fila (data/processed/plan
                           "(hecha, en_marcha, anunciada, sin_info = sin información pública), fecha de la prueba, fuente [n] de "
                           "«fuentes», cita del Plan, nota y fecha de comprobación"},
           "observatori": {"pts": "un siniestro geolocalizado por fila: [lon, lat, año, vehículo (b bici, p patinete, a los dos), "
-                          "gravedad (0 sin heridos, 1 leves, 2 baja gravedad, 3 graves, 4 fallecidos, -1 otra), tipo de accidente "
+                          "gravedad (0 sin heridos, 1 leves, 2 baja gravedad, 3 graves, 4 fallecidos, -1 otra), tipo de siniestro "
                           "(solo el último año con el campo fiable; si no, vacío), UBICACION del portal, método de situación "
                           "(c cruce, p portal, q portal cercano, o otro), fecha y hora (dd/mm/aaaa hh:mm), UNIDADES_IMPLICADAS, "
                           "FACTORES CONCURRENTES, lugar (índice en negros o -1), Jardín del Turia (0 no, 1 sí, 2 sí y dentro de la zona)]",

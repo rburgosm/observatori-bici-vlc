@@ -1,0 +1,74 @@
+{
+  "version": "1.1",
+  "mes": "2026-12",
+  "fecha": "2026-12-21",
+  "nombre": "siniestros_geo_v1.1_2026-12",
+  "filas_csv": 34244,
+  "features_geojson": 30225,
+  "columnas": [
+    "id_portal",
+    "fecha_hora",
+    "anyo",
+    "gravedad",
+    "tipo_accidente",
+    "vehiculos_implicados",
+    "factores",
+    "ubicacion",
+    "con_bici",
+    "con_patinete",
+    "metodo",
+    "lon",
+    "lat",
+    "incertidumbre_m",
+    "codvia",
+    "codvia_2",
+    "duplicado_de",
+    "mismo_lugar_y_hora",
+    "fila_incompleta",
+    "en_analisis",
+    "incidencias"
+  ],
+  "ficheros": {
+    "siniestros_geo_v1.1_2026-12.csv": {
+      "sha256": "3eda4e067db55e43b925f5ae1e2e0a58a5cae738c5c904195eb4bdfad1f92321",
+      "bytes": 6886442
+    },
+    "siniestros_geo_v1.1_2026-12.geojson": {
+      "sha256": "94da15652df703fbeac977f911b876bfcde0cd5107194c838888f6a1ab8008d1",
+      "bytes": 17399120
+    },
+    "siniestros_geo_v1.1_2026-12_LLEGIU-ME_LEEME.txt": {
+      "sha256": "87a8a80a2f32476c9283e40b49931d511d09ef847685fad8a86e9511e196e17a",
+      "bytes": 20755
+    },
+    "siniestros_geo_v1.1_2026-12_datapackage.json": {
+      "sha256": "1e2cd13ee1defb0ef118ec1fbdfcc3685d6a2d8a4cc49bc7aecba85bafd053f5",
+      "bytes": 12896
+    }
+  },
+  "nota_va": "Mateixes dades que la v1.0. La documentació parla de «sinistres» i no d'«accidents»: la majoria no són casuals ni fortuïts.",
+  "nota_es": "Mismos datos que la v1.0. La documentación habla de «siniestros» y no de «accidentes»: la mayoría no son casuales ni fortuitos.",
+  "fuentes": {
+    "conjunto": "siniestros-de-trafico-2022-2025",
+    "fecha_descarga": "2026-10-30",
+    "data/raw/siniestros/siniestros-de-trafico-2022-2025.json": "852689c21907d023333ed513ff10aac91f686a9ae46beea6e86543147869c04c",
+    "data/processed/siniestros_geo.csv": "fdf1118b282661d122bfbf037dae5e0e329f3314b0c42982877139ab845604fe"
+  },
+  "parametros": {
+    "sep_portales_m": 13.9,
+    "radio_cruce_m": 30
+  },
+  "marcas": {
+    "INC-001": 18,
+    "INC-002": 58,
+    "INC-003": 25,
+    "INC-004": 17,
+    "INC-027": 44
+  },
+  "cobertura": {
+    "2022": 0.7157,
+    "2023": 0.8642,
+    "2024": 0.9359,
+    "2025": 0.9826
+  }
+}

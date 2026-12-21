@@ -30,18 +30,18 @@ ICONO = ("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewB
 # ruta de cada página (relativa a la raíz) y su nombre en el menú y en las migas
 RUTA = {"inici": "", "mapa": "mapa/", "ajuntament": "ajuntament/", "informes": "informe/", "informe": "informe/2025/",
         "dades": "dades/", "lloc": "lloc/", "carrer": "carrer/", "resso": "resso/"}
-NOM = {"inici": ("Inici", "Inicio"), "mapa": ("Mapa d'accidents", "Mapa de accidentes"),
+NOM = {"inici": ("Inici", "Inicio"), "mapa": ("Mapa de sinistres", "Mapa de siniestros"),
        "ajuntament": ("Què està fent l'Ajuntament?", "¿Qué está haciendo el Ayuntamiento?"),
        "informes": ("Informes", "Informes"), "informe": ("Informe 2025", "Informe 2025"),
        "dades": ("Dades i mètode", "Datos y método"), "lloc": ("Llocs", "Lugares"), "carrer": ("Carrers", "Calles"),
        "resso": ("Ressò", "Repercusión")}
 MENU = ["inici", "mapa", "ajuntament", "informe", "dades"]
-TITULO = ("Accidents de bici i patinet a València", "Accidentes de bici y patinete en València")
+TITULO = ("Sinistres de bici i patinet a València", "Siniestros de bici y patinete en València")
 APOYO = ("Dades obertes per a veure què passa al teu carrer, on actua l'Ajuntament i què hi canvia.",
          "Datos abiertos para ver qué pasa en tu calle, dónde actúa el Ayuntamiento y qué cambia allí.")
 # titular de la portada (rediseño del 07/11/2026, opción A del boceto los bocetos de diseño (internos)/, aprobada por el usuario)
-FRASE = ("Seguim el Pla de Seguretat Viària de València mesura a mesura i mostrem on es registren els accidents amb bici i patinet.",
-         "Seguimos el Plan de Seguridad Vial de València medida a medida y mostramos dónde se registran los accidentes con bici y patinete.")
+FRASE = ("Seguim el Pla de Seguretat Viària de València mesura a mesura i mostrem on es registren els sinistres amb bici i patinet.",
+         "Seguimos el Plan de Seguridad Vial de València medida a medida y mostramos dónde se registran los siniestros con bici y patinete.")
 # fecha en que la web se publicó (servidor propio, 07/11/2026): la usan los estados vacíos de «Ressò / Repercusión»
 PUBLICADA = "2026-11-07"
 MARCA = ("Observatori de la bici i el patinet de València", "Observatorio de la bici y el patinete de València")
@@ -236,7 +236,7 @@ def pie(R, info):
           f"<p>Font de les dades: Ajuntament de València – Dades Obertes ({portal}), CC BY 4.0: sinistres de trànsit ({c}), carrerer, "
           f"carril bici i punts de comptatge, obtinguts el {dma(info.get('descarga'))}. Intensitats del carril bici: web de Mobilitat "
           f"(valencia.es). Pla Director de Seguretat Viària 2026-2030. Semàfors complementaris: © col·laboradors d'OpenStreetMap (ODbL). "
-          f"<b>Dades modificades</b> per l'observatori: situem els accidents en el mapa amb el carrerer. L'Ajuntament de València no "
+          f"<b>Dades modificades</b> per l'observatori: situem els sinistres en el mapa amb el carrerer. L'Ajuntament de València no "
           f"participa en aquest treball ni l'avala. Està prohibit reidentificar persones creuant aquestes dades amb altres fonts.</p>"
           f"<p>Textos i gràfics: <a href=\"https://creativecommons.org/licenses/by/4.0/deed.ca\" rel=\"license\">CC BY 4.0</a>. "
           f"El codi és lliure (llicència MIT): <a href=\"{REPO}\" rel=\"noopener\">codi font a GitHub</a>. "
@@ -246,7 +246,7 @@ def pie(R, info):
           f"<p>Fuente de los datos: Ajuntament de València – Dades Obertes ({portal}), CC BY 4.0: siniestros de tráfico ({c}), callejero, "
           f"carril bici y puntos de conteo, obtenidos el {dma(info.get('descarga'))}. Intensidades del carril bici: web de Movilidad "
           f"(valencia.es). Plan Director de Seguridad Vial 2026-2030. Semáforos complementarios: © colaboradores de OpenStreetMap (ODbL). "
-          f"<b>Datos modificados</b> por el observatorio: situamos los accidentes en el mapa con el callejero. El Ayuntamiento de València "
+          f"<b>Datos modificados</b> por el observatorio: situamos los siniestros en el mapa con el callejero. El Ayuntamiento de València "
           f"no participa en este trabajo ni lo avala. Está prohibido reidentificar personas cruzando estos datos con otras fuentes.</p>"
           f"<p>Textos y gráficos: <a href=\"https://creativecommons.org/licenses/by/4.0/deed.es\" rel=\"license\">CC BY 4.0</a>. "
           f"El código es libre (licencia MIT): <a href=\"{REPO}\" rel=\"noopener\">código fuente en GitHub</a>. "

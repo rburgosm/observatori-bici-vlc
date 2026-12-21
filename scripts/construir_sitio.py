@@ -233,9 +233,9 @@ def mapas():
 
 
 # ---------------------------------------------------------------- imagen de concepto de la portada (rediseño del 07/11/2026)
-# «La ciudad dibujada por sus accidentes» (boceto los bocetos de diseño (internos)/_concepte.py, aprobado): la red de calles del
-# callejero municipal (ejes.geojson) y, encima, los lugares con accidentes de bici o patinete (tabla lugar de la base:
-# nudos de cruce y tramos de calle) con tamaño según el número de accidentes y color según el vehículo que domina; anillos
+# «La ciudad dibujada por sus siniestros» (boceto los bocetos de diseño (internos)/_concepte.py, aprobado): la red de calles del
+# callejero municipal (ejes.geojson) y, encima, los lugares con siniestros de bici o patinete (tabla lugar de la base:
+# nudos de cruce y tramos de calle) con tamaño según el número de siniestros y color según el vehículo que domina; anillos
 # en los 30 con más y rombos en las actuaciones del Plan con lugar (O["pla"]["pts"]). geopandas + shapely (EPSG:25830,
 # recorte y simplificación). Va en línea en la portada: los colores son clases de comun.css (.concepte), así que sigue al
 # tema claro u oscuro y al botón de tema. Devuelve el SVG y los recuentos para el texto alternativo.
@@ -284,10 +284,10 @@ def concepte():
         x, y = xy(g.x, g.y)
         rombos.append(f'<rect class="m" x="{x - 7:.0f}" y="{y - 7:.0f}" width="14" height="14" transform="rotate(45 {x:.0f} {y:.0f})"/>')
     k = {"lug": len(lug), "top": len(top), "pla": len(rombos), "acc": int(lug.n.sum())}
-    t = (f"Mapa de concepte: {num(k['lug'])} llocs amb accidents de bici o patinet de {A0} a {A1} dibuixen els carrers de València. "
-         f"{k['top']} anells marquen els llocs amb més accidents i {k['pla']} rombes, les actuacions del Pla amb lloc concret.",
-         f"Mapa de concepto: {num(k['lug'])} lugares con accidentes de bici o patinete de {A0} a {A1} dibujan las calles de València. "
-         f"{k['top']} anillos marcan los lugares con más accidentes y {k['pla']} rombos, las actuaciones del Plan con lugar concreto.")
+    t = (f"Mapa de concepte: {num(k['lug'])} llocs amb sinistres de bici o patinet de {A0} a {A1} dibuixen els carrers de València. "
+         f"{k['top']} anells marquen els llocs amb més sinistres i {k['pla']} rombes, les actuacions del Pla amb lloc concret.",
+         f"Mapa de concepto: {num(k['lug'])} lugares con siniestros de bici o patinete de {A0} a {A1} dibujan las calles de València. "
+         f"{k['top']} anillos marcan los lugares con más siniestros y {k['pla']} rombos, las actuaciones del Plan con lugar concreto.")
     svg = (f'<svg class="concepte" viewBox="0 0 {CONC_ANCHO} {CONC_ALTO}" role="img" aria-label="{ESC(t[0])}" '
            f'data-aria-va="{ESC(t[0])}" data-aria-es="{ESC(t[1])}">'
            f'<path class="c0" d="{d0}"/><path class="c1" d="{d1}"/>'
@@ -372,10 +372,10 @@ def p_inicio():
     calle_top = max((f for f in FICHAS if f[0] == "carrer"), key=lambda f: f[4])
     maxim = R["meta"]["max"]
     # la conclusión de la tarjeta (08/11/2026): el total de la ciudad no sirve de comparación, porque casi toda su subida son
-    # accidentes sin heridos, que dependen de cómo se registran (saltan de golpe de 2022 a 2023). Se compara con heridos.
+    # siniestros sin heridos, que dependen de cómo se registran (saltan de golpe de 2022 a 2023). Se compara con heridos.
     her = sube_her()
-    ritmo = T(f"Si es compten només els accidents amb ferits, que depenen menys de com es registren, els de bici o patinet han pujat un {pct(her['bv'])} i els de la resta del trànsit, un {pct(her['r'])}." + ("" if her["p"] < 0.05 else " Amb quatre anys, la diferència encara pot ser casual."),
-              f"Si se cuentan solo los accidentes con heridos, que dependen menos de cómo se registran, los de bici o patinete han subido un {pct(her['bv'])} y los del resto del tráfico, un {pct(her['r'])}." + ("" if her["p"] < 0.05 else " Con cuatro años, la diferencia todavía puede ser casual."))
+    ritmo = T(f"Si es compten només els sinistres amb ferits, que depenen menys de com es registren, els de bici o patinet han pujat un {pct(her['bv'])} i els de la resta del trànsit, un {pct(her['r'])}." + ("" if her["p"] < 0.05 else " Amb quatre anys, la diferència encara pot ser casual."),
+              f"Si se cuentan solo los siniestros con heridos, que dependen menos de cómo se registran, los de bici o patinete han subido un {pct(her['bv'])} y los del resto del tráfico, un {pct(her['r'])}." + ("" if her["p"] < 0.05 else " Con cuatro años, la diferencia todavía puede ser casual."))
     aprob = P["plan_doc"]["aprob"]
     conc_svg, ck = CONCEPTE
     n_res = len(RESSO)
@@ -383,7 +383,7 @@ def p_inicio():
 <div>
 <p class="kicker">{T("Observatori ciutadà independent", "Observatorio ciudadano independiente")}</p>
 <h1 id="titol">{T(*S.FRASE)}</h1>
-<p class="apoyo">{T(f"Partim de les dades obertes de l'Ajuntament. Quan es publiquen les de {R['meta']['pendiente']}, direm si els accidents baixen al ritme que demana el Pla.", f"Partimos de los datos abiertos del Ayuntamiento. Cuando se publiquen los de {R['meta']['pendiente']}, diremos si los accidentes bajan al ritmo que pide el Plan.")}</p>
+<p class="apoyo">{T(f"Partim de les dades obertes de l'Ajuntament. Quan es publiquen les de {R['meta']['pendiente']}, direm si els sinistres baixen al ritme que demana el Pla.", f"Partimos de los datos abiertos del Ayuntamiento. Cuando se publiquen los de {R['meta']['pendiente']}, diremos si los siniestros bajan al ritmo que pide el Plan.")}</p>
 <form class="gran-busca" role="search" data-busca action="mapa/">
 <label for="busca-portada">{T("Busca el teu carrer o una cruïlla", "Busca tu calle o un cruce")}</label>
 <div class="caja"><input id="busca-portada" name="cerca" type="search" autocomplete="off" aria-controls="sug-portada" placeholder="Pérez Galdós"><button type="submit">{T("Cerca", "Buscar")}</button><ul class="sug" id="sug-portada" hidden></ul></div>
@@ -393,19 +393,19 @@ def p_inicio():
 <figure class="concepte-fig">
 <p class="ley-una" aria-hidden="true"><span><i class="pt b"></i>{T("Més amb bici", "Más con bici")}</span><span><i class="pt p"></i>{T("Més amb patinet", "Más con patinete")}</span><span><i class="pt a"></i>{T("Bici contra patinet", "Bici contra patinete")}</span><span><i class="anell"></i>{T(f"{ck['top']} llocs amb més", f"{ck['top']} lugares con más")}</span><span><i class="romb"></i>{T("Actuació del Pla", "Actuación del Plan")}</span></p>
 {conc_svg}
-<figcaption>{T(f"Cada punt és una cruïlla o un tram de carrer on hi va haver accidents amb bici o patinet de {A0} a {A1}; com més gran, més accidents. El color diu quin vehicle hi apareix més. Font: Ajuntament de València – Dades Obertes (sinistres de trànsit {PER} i carrerer, CC BY 4.0), descarregades el {fecha(INFO['descarga'])}.", f"Cada punto es un cruce o un tramo de calle donde hubo accidentes con bici o patinete de {A0} a {A1}; cuanto mayor, más accidentes. El color dice qué vehículo aparece más. Fuente: Ajuntament de València – Dades Obertes (siniestros de tráfico {PER} y callejero, CC BY 4.0), descargados el {fecha(INFO['descarga'])}.")} <a href="mapa/">{T("Obri el mapa →", "Abrir el mapa →")}</a></figcaption>
+<figcaption>{T(f"Cada punt és una cruïlla o un tram de carrer on hi va haver sinistres amb bici o patinet de {A0} a {A1}; com més gran, més sinistres. El color diu quin vehicle hi apareix més. Font: Ajuntament de València – Dades Obertes (sinistres de trànsit {PER} i carrerer, CC BY 4.0), descarregades el {fecha(INFO['descarga'])}.", f"Cada punto es un cruce o un tramo de calle donde hubo siniestros con bici o patinete de {A0} a {A1}; cuanto mayor, más siniestros. El color dice qué vehículo aparece más. Fuente: Ajuntament de València – Dades Obertes (siniestros de tráfico {PER} y callejero, CC BY 4.0), descargados el {fecha(INFO['descarga'])}.")} <a href="mapa/">{T("Obri el mapa →", "Abrir el mapa →")}</a></figcaption>
 </figure>
 </section>
 <section class="bloque" aria-labelledby="h-tres">
 <h2 id="h-tres">{T("Tres preguntes, en aquest ordre", "Tres preguntas, en este orden")}</h2>
-<p class="intro">{T("Primer, on passen els accidents; després, què fa l'Ajuntament i on; i, amb el temps, què canvia en aquests llocs.", "Primero, dónde ocurren los accidentes; después, qué hace el Ayuntamiento y dónde; y, con el tiempo, qué cambia en esos lugares.")}</p>
+<p class="intro">{T("Primer, on passen els sinistres; després, què fa l'Ajuntament i on; i, amb el temps, què canvia en aquests llocs.", "Primero, dónde ocurren los siniestros; después, qué hace el Ayuntamiento y dónde; y, con el tiempo, qué cambia en esos lugares.")}</p>
 <ul class="puertas rej-cifras preg-num">
 <li><div class="tc">
 <h3 class="tc-preg">{T("Què està passant?", "¿Qué está pasando?")}</h3>
-<span class="tc-etq">{T(f"Accidents amb bici o patinet en {A1}", f"Accidentes con bici o patinete en {A1}")}</span>
+<span class="tc-etq">{T(f"Sinistres amb bici o patinet en {A1}", f"Siniestros con bici o patinete en {A1}")}</span>
 <span class="tc-cifra">{num(tot[-1])}</span>
 <span class="tc-texto"><span class="tc-frase">{T(f"És la xifra més alta de la sèrie ({A0}-{A1}); en {A0} n'hi va haver {num(tot[0])}." if maxim else f"En {A0} n'hi va haver {num(tot[0])}.", f"Es la cifra más alta de la serie ({A0}-{A1}); en {A0} hubo {num(tot[0])}." if maxim else f"En {A0} hubo {num(tot[0])}.")} {ritmo}</span>
-<span class="tc-nota">{T(f"El total d'accidents de la ciutat no servix per a comparar: els que no tenen ferits pugen un {pct(her['salto_sin'])} d'un any a l'altre, de {A0} a {int(A0) + 1}, segurament per com es registren. A més, al {MESES['va'][int(SIASV[5:7]) - 1]} de {SIASV[:4]} la Policia Local va canviar el seu sistema de registre.", f"El total de accidentes de la ciudad no sirve para comparar: los que no tienen heridos suben un {pct(her['salto_sin'])} de un año a otro, de {A0} a {int(A0) + 1}, seguramente por cómo se registran. Además, en {mes_any(SIASV, 'es')} la Policía Local cambió su sistema de registro.")}</span></span>
+<span class="tc-nota">{T(f"El total de sinistres de la ciutat no servix per a comparar: els que no tenen ferits pugen un {pct(her['salto_sin'])} d'un any a l'altre, de {A0} a {int(A0) + 1}, segurament per com es registren. A més, al {MESES['va'][int(SIASV[5:7]) - 1]} de {SIASV[:4]} la Policia Local va canviar el seu sistema de registre.", f"El total de siniestros de la ciudad no sirve para comparar: los que no tienen heridos suben un {pct(her['salto_sin'])} de un año a otro, de {A0} a {int(A0) + 1}, seguramente por cómo se registran. Además, en {mes_any(SIASV, 'es')} la Policía Local cambió su sistema de registro.")}</span></span>
 <a class="mas" href="mapa/">{T("Mira en el mapa on passen →", "Ver en el mapa dónde ocurren →")}</a></div></li>
 <li><div class="tc">
 <h3 class="tc-preg">{T("Què està fent l'Ajuntament?", "¿Qué está haciendo el Ayuntamiento?")}</h3>
@@ -418,26 +418,26 @@ def p_inicio():
 <h3 class="tc-preg">{T("Què canvia on s'actua?", "¿Qué cambia donde se actúa?")}</h3>
 <span class="tc-etq">{T("Polítiques que comparem", "Políticas que comparamos")}</span>
 <span class="tc-cifra">2<small> {T("carril bici i zona 30", "carril bici y zona 30")}</small></span>
-<span class="tc-texto"><span class="tc-frase">{T("Compararem els accidents en els carrers que guanyen carril bici o passen a zona 30 amb els de carrers semblants que no canvien. Així es veu l'efecte de cada política en conjunt, no obra a obra, que amb tan pocs accidents per lloc no es pot separar de l'atzar.", "Compararemos los accidentes en las calles que ganan carril bici o pasan a zona 30 con los de calles parecidas que no cambian. Así se ve el efecto de cada política en conjunto, no obra a obra, que con tan pocos accidentes por lugar no se puede separar del azar.")}</span>
+<span class="tc-texto"><span class="tc-frase">{T("Compararem els sinistres en els carrers que guanyen carril bici o passen a zona 30 amb els de carrers semblants que no canvien. Així es veu l'efecte de cada política en conjunt, no obra a obra, que amb tan pocs sinistres per lloc no es pot separar de l'atzar.", "Compararemos los siniestros en las calles que ganan carril bici o pasan a zona 30 con los de calles parecidas que no cambian. Así se ve el efecto de cada política en conjunto, no obra a obra, que con tan pocos siniestros por lugar no se puede separar del azar.")}</span>
 <span class="tc-nota">{T("El portal no diu quan es va fer cada tram ni quan un carrer va passar a 30. El carril bici el datem amb l'històric d'OpenStreetMap; la zona 30, amb la foto mensual de la capa de velocitats del portal que guardem des de novembre de 2026.", "El portal no dice cuándo se hizo cada tramo ni cuándo una calle pasó a 30. El carril bici lo fechamos con el histórico de OpenStreetMap; la zona 30, con la foto mensual de la capa de velocidades del portal que guardamos desde noviembre de 2026.")}</span></span>
 <a class="mas" href="ajuntament/">{T("Mira les mesures de l'Ajuntament →", "Ver las medidas del Ayuntamiento →")}</a></div></li>
 </ul>
 </section>
 <section class="bloque" aria-labelledby="h-quatre">
-<h2 id="h-quatre">{T("Quatre dades sobre els accidents de bici i patinet", "Cuatro datos sobre los accidentes de bici y patinete")}</h2>
+<h2 id="h-quatre">{T("Quatre dades sobre els sinistres de bici i patinet", "Cuatro datos sobre los siniestros de bici y patinete")}</h2>
 <ul class="datos4 rej-cifras">
-<li class="tc"><span class="tc-etq">{T(f"Accidents amb un vehicle de motor, {PER}", f"Accidentes con un vehículo de motor, {PER}")}</span>
+<li class="tc"><span class="tc-etq">{T(f"Sinistres amb un vehicle de motor, {PER}", f"Siniestros con un vehículo de motor, {PER}")}</span>
 <span class="tc-cifra">{pct(k['m'] / ntot)}</span>
-<span class="tc-texto"><span class="tc-frase">{T(f"{motor[0][0].upper() + motor[0][1:]} accidents amb bici o patinet impliquen un cotxe, una moto o un altre vehicle de motor.", f"{motor[1][0].upper() + motor[1][1:]} accidentes con bici o patinete implican a un coche, una moto u otro vehículo de motor.")}</span></span>
+<span class="tc-texto"><span class="tc-frase">{T(f"{motor[0][0].upper() + motor[0][1:]} sinistres amb bici o patinet impliquen un cotxe, una moto o un altre vehicle de motor.", f"{motor[1][0].upper() + motor[1][1:]} siniestros con bici o patinete implican a un coche, una moto u otro vehículo de motor.")}</span></span>
 <a class="mas" href="lloc/{s1}/">{T("Amb qui xoquen en cada lloc →", "Con quién chocan en cada lugar →")}</a></li>
-<li class="tc"><span class="tc-etq">{T(f"Accidents amb patinet en {A1}", f"Accidentes con patinete en {A1}")}</span>
+<li class="tc"><span class="tc-etq">{T(f"Sinistres amb patinet en {A1}", f"Siniestros con patinete en {A1}")}</span>
 <span class="tc-cifra">{num(R['vmp'][-1])}</span>
 <span class="tc-texto"><span class="tc-frase">{T(f"Són {num(abs(dv))} {'més' if dv > 0 else 'menys'} que en {A0}. Els de bici gairebé no han canviat: de {num(R['bici'][0])} a {num(R['bici'][-1])}.", f"Son {num(abs(dv))} {'más' if dv > 0 else 'menos'} que en {A0}. Los de bici apenas cambiaron: de {num(R['bici'][0])} a {num(R['bici'][-1])}.")}</span>
 <span class="tc-nota">{T(f"Un xoc entre bici i patinet compta en les dues xifres ({num(amb_ult)} en {A1}).", f"Un choque entre bici y patinete cuenta en las dos cifras ({num(amb_ult)} en {A1}).")}</span></span>
 <a class="mas" href="informe/2025/#patinet">{T("Mira com canvien any a any →", "Ver cómo cambian año a año →")}</a></li>
-<li class="tc"><span class="tc-etq">{T(f"Accidents en els 30 llocs amb més, {PER}", f"Accidentes en los 30 lugares con más, {PER}")}</span>
+<li class="tc"><span class="tc-etq">{T(f"Sinistres en els 30 llocs amb més, {PER}", f"Siniestros en los 30 lugares con más, {PER}")}</span>
 <span class="tc-cifra">{num(top30)}</span>
-<span class="tc-texto"><span class="tc-frase">{T(f"Només 30 cruïlles i trams de carrer reuneixen 1 de cada {uno_de} accidents dels que hi ha en el mapa.", f"Solo 30 cruces y tramos de calle reúnen 1 de cada {uno_de} accidentes de los que hay en el mapa.")}</span></span>
+<span class="tc-texto"><span class="tc-frase">{T(f"Només 30 cruïlles i trams de carrer reuneixen 1 de cada {uno_de} sinistres dels que hi ha en el mapa.", f"Solo 30 cruces y tramos de calle reúnen 1 de cada {uno_de} siniestros de los que hay en el mapa.")}</span></span>
 <a class="mas" href="mapa/#llocs">{T("Mira els 30 llocs →", "Ver los 30 lugares →")}</a></li>
 <li class="tc"><span class="tc-etq">{T(f"Xocs amb una persona a peu, {PER} (almenys)", f"Choques con una persona a pie, {PER} (al menos)")}</span>
 <span class="tc-cifra">{num(k['w'])}</span>
@@ -453,7 +453,7 @@ def p_inicio():
 </div>
 <aside class="capa-sig" aria-labelledby="h-capa">
 <h2 id="h-capa">{T("Vols saber-ne més?", "¿Quieres saber más?")}</h2>
-<a href="informe/2025/">{T(f"Informe {A1}: què ha passat i si els accidents baixen al ritme necessari per a {R['meta']['año_meta']} →", f"Informe {A1}: qué ha pasado y si los accidentes bajan al ritmo necesario para {R['meta']['año_meta']} →")}</a>
+<a href="informe/2025/">{T(f"Informe {A1}: què ha passat i si els sinistres baixen al ritme necessari per a {R['meta']['año_meta']} →", f"Informe {A1}: qué ha pasado y si los siniestros bajan al ritmo necesario para {R['meta']['año_meta']} →")}</a>
 <a href="dades/">{T("Dades i mètode: d'on ixen les dades i com les tractem →", "Datos y método: de dónde salen los datos y cómo los tratamos →")}</a>
 <p class="nota">{T("Dades del portal de dades obertes de l'Ajuntament de València.", "Datos del portal de datos abiertos del Ayuntamiento de València.")}</p>
 </aside>'''
@@ -509,7 +509,7 @@ def p_resso():
 </section>
 <section class="res-grup" aria-labelledby="h-reu">
 <h2 id="h-reu">{T("Reutilitzacions de les dades", "Reutilizaciones de los datos")}</h2>
-{lista({"reutilizacion"}, "Encara no en coneixem cap. Les dades de cada accident situat en el mapa es poden descarregar amb llicència CC BY 4.0.", "Todavía no conocemos ninguna. Los datos de cada accidente situado en el mapa se pueden descargar con licencia CC BY 4.0.",
+{lista({"reutilizacion"}, "Encara no en coneixem cap. Les dades de cada sinistre situat en el mapa es poden descarregar amb llicència CC BY 4.0.", "Todavía no conocemos ninguna. Los datos de cada siniestro situado en el mapa se pueden descargar con licencia CC BY 4.0.",
        "Cada entrada portarà el nom del projecte, qui el fa, què hi fa amb les dades i l'enllaç.", "Cada entrada llevará el nombre del proyecto, quién lo hace, qué hace con los datos y el enlace.")}
 </section>
 <section class="res-grup" aria-labelledby="h-cita">
@@ -517,7 +517,7 @@ def p_resso():
 <p>{T("Si fas servir les xifres o els mapes, et demanem que cites l'observatori i la font original de les dades:", "Si usas las cifras o los mapas, te pedimos que cites el observatorio y la fuente original de los datos:")}</p>
 <p class="cita-blk">{T(f"{S.MARCA[0]} ({any_}), a partir de dades obertes de l'Ajuntament de València (CC BY 4.0). {web}", f"{S.MARCA[1]} ({any_}), a partir de datos abiertos del Ayuntamiento de València (CC BY 4.0). {web}")}</p>
 <ul class="kit">
-<li>{T("Les dades de cada accident situat, en CSV i GeoJSON, amb la seua descripció", "Los datos de cada accidente situado, en CSV y GeoJSON, con su descripción")}<a class="btn claro" href="{R_}dades/#accidents-geo">{T("Descarrega", "Descargar")}</a></li>
+<li>{T("Les dades de cada sinistre situat, en CSV i GeoJSON, amb la seua descripció", "Los datos de cada siniestro situado, en CSV y GeoJSON, con su descripción")}<a class="btn claro" href="{R_}dades/#accidents-geo">{T("Descarrega", "Descargar")}</a></li>
 <li>{T("Imatges dels mapes i dels gràfics per a premsa, amb la font i la data", "Imágenes de los mapas y de los gráficos para prensa, con la fuente y la fecha")}<span class="pendiente">{T("Aviat", "Pronto")}</span></li>
 </ul>
 </section>
@@ -590,15 +590,6 @@ def css_viejo(plantilla, ambito):
 def enlaces_viejos(txt, R_):
     txt = txt.replace("observatori.html", f"{R_}mapa/").replace("metode.html", f"{R_}metode/").replace("pla.html", f"{R_}ajuntament/")
     txt = txt.replace("informe.html", f"{R_}informe/2025/").replace("cambios.html", f"{R_}sobre/#canvis")
-    return txt
-
-
-def accidentes(txt):
-    """Vocabulario de la web pública (la guía interna de estilo, decisiones confirmadas): «accidentes / accidents» en el texto
-    público; «siniestros / sinistres» solo en el método. Para el mapa, que hereda los textos de la web anterior."""
-    txt = re.sub(r"\b([Dd])e (sinistres?)\b", lambda m: m.group(1) + "'accident" + ("s" if m.group(2).endswith("s") else ""), txt)
-    txt = re.sub(r"(?<![\w-])([Ss])inistre(s?)(?![\w-])", lambda m: ("A" if m.group(1) == "S" else "a") + "ccident" + m.group(2), txt)
-    txt = re.sub(r"(?<![\w-])([Ss])iniestro(s?)(?![\w-])", lambda m: ("A" if m.group(1) == "S" else "a") + "ccidente" + m.group(2), txt)
     return txt
 
 
@@ -709,15 +700,15 @@ def antes_mapa(R_):
     vp, vb = zip(*CON.execute("SELECT v_p, v_b FROM lugar").fetchall())
     mas_p = de_cada(sum(p > b for p, b in zip(vp, vb)) / len(vp))
     return (f'<div class="antes-mapa">'
-            f'<p>{T(f"El mapa situa {num(geo)} dels {num(tot)} accidents amb bici o patinet que la Policia Local va registrar de {A0} a {A1}. Cada cercle és una cruïlla o un tram de carrer: com més gran, més accidents hi ha hagut. El color diu qui hi estava implicat: blau si era una bici, taronja si era un patinet i verd si van xocar una bici i un patinet.", f"El mapa sitúa {num(geo)} de los {num(tot)} accidentes con bici o patinete que la Policía Local registró de {A0} a {A1}. Cada círculo es un cruce o un tramo de calle: cuanto más grande, más accidentes ha habido. El color dice quién estaba implicado: azul si era una bici, naranja si era un patinete y verde si chocaron una bici y un patinete.")}</p>'
-            f'<p>{T(f"El que se&#39;n desprén és que els accidents no es reparteixen a l&#39;atzar: {n_top} cruïlles i trams de carrer reuneixen 1 de cada {uno_de} dels que hi ha en el mapa, i {vias} d&#39;aquests {n_top} són en avingudes, passejos o grans vies. A més, en {mas_p[0]} llocs hi ha hagut més accidents amb patinet que amb bici. Són els llocs on convé mirar primer, però no necessàriament els més perillosos, perquè no sabem quanta gent hi passa.", f"Lo que se desprende es que los accidentes no se reparten al azar: {n_top} cruces y tramos de calle reúnen 1 de cada {uno_de} de los que hay en el mapa, y {vias} de esos {n_top} están en avenidas, paseos o grandes vías. Además, en {mas_p[1]} lugares ha habido más accidentes con patinete que con bici. Son los lugares donde conviene mirar primero, pero no necesariamente los más peligrosos, porque no sabemos cuánta gente pasa por ellos.")}</p>'
+            f'<p>{T(f"El mapa situa {num(geo)} dels {num(tot)} sinistres amb bici o patinet que la Policia Local va registrar de {A0} a {A1}. Cada cercle és una cruïlla o un tram de carrer: com més gran, més sinistres hi ha hagut. El color diu qui hi estava implicat: blau si era una bici, taronja si era un patinet i verd si van xocar una bici i un patinet.", f"El mapa sitúa {num(geo)} de los {num(tot)} siniestros con bici o patinete que la Policía Local registró de {A0} a {A1}. Cada círculo es un cruce o un tramo de calle: cuanto más grande, más siniestros ha habido. El color dice quién estaba implicado: azul si era una bici, naranja si era un patinete y verde si chocaron una bici y un patinete.")}</p>'
+            f'<p>{T(f"El que se&#39;n desprén és que els sinistres no es reparteixen a l&#39;atzar: {n_top} cruïlles i trams de carrer reuneixen 1 de cada {uno_de} dels que hi ha en el mapa, i {vias} d&#39;aquests {n_top} són en avingudes, passejos o grans vies. A més, en {mas_p[0]} llocs hi ha hagut més sinistres amb patinet que amb bici. Són els llocs on convé mirar primer, però no necessàriament els més perillosos, perquè no sabem quanta gent hi passa.", f"Lo que se desprende es que los siniestros no se reparten al azar: {n_top} cruces y tramos de calle reúnen 1 de cada {uno_de} de los que hay en el mapa, y {vias} de esos {n_top} están en avenidas, paseos o grandes vías. Además, en {mas_p[1]} lugares ha habido más siniestros con patinete que con bici. Son los lugares donde conviene mirar primero, pero no necesariamente los más peligrosos, porque no sabemos cuánta gente pasa por ellos.")}</p>'
             f'<p class="nota">{T("Toca un punt per a veure què passa en aquell lloc; filtra per any, vehicle o gravetat i descarrega el que veus. També hi ha la llista de", "Toca un punto para ver qué pasa en ese lugar; filtra por año, vehículo o gravedad y descarga lo que ves. También está la lista de")} <a href="{R_}lloc/">{T("tots els llocs", "todos los lugares")}</a> {T("i de", "y de")} <a href="{R_}carrer/">{T("tots els carrers", "todas las calles")}</a> {T("amb fitxa.", "con ficha.")}</p></div>')
 
 
 def pie_mapa(R_):
     """Pie del mapa: qué se ve, conjunto, licencia, fecha de descarga, cuándo se actualiza y enlace de descarga."""
     f = fecha(INFO["descarga"]); c = ESC(INFO["conjunto"]); sig = R["meta"]["pendiente"]
-    return (f'<p class="pie-mapa">{T(f"<b>Accidents amb almenys una bici o un patinet, {PER}.</b> Font: Ajuntament de València – Dades Obertes, conjunt «Sinistres de trànsit» (<code>{c}</code>, CC BY 4.0), situats amb el carrerer municipal. Dades descarregades el {f}. S&#39;actualitzen una vegada l&#39;any, quan l&#39;Ajuntament publica les de l&#39;any anterior; les pròximes seran les de {sig}.", f"<b>Accidentes con al menos una bici o un patinete, {PER}.</b> Fuente: Ajuntament de València – Dades Obertes, conjunto «Siniestros de tráfico» (<code>{c}</code>, CC BY 4.0), situados con el callejero municipal. Datos descargados el {f}. Se actualizan una vez al año, cuando el Ayuntamiento publica los del año anterior; los próximos serán los de {sig}.")} '
+    return (f'<p class="pie-mapa">{T(f"<b>Sinistres amb almenys una bici o un patinet, {PER}.</b> Font: Ajuntament de València – Dades Obertes, conjunt «Sinistres de trànsit» (<code>{c}</code>, CC BY 4.0), situats amb el carrerer municipal. Dades descarregades el {f}. S&#39;actualitzen una vegada l&#39;any, quan l&#39;Ajuntament publica les de l&#39;any anterior; les pròximes seran les de {sig}.", f"<b>Siniestros con al menos una bici o un patinete, {PER}.</b> Fuente: Ajuntament de València – Dades Obertes, conjunto «Siniestros de tráfico» (<code>{c}</code>, CC BY 4.0), situados con el callejero municipal. Datos descargados el {f}. Se actualizan una vez al año, cuando el Ayuntamiento publica los del año anterior; los próximos serán los de {sig}.")} '
             f'<a href="{R_}dades/#accidents-geo">{T("Descarrega les dades", "Descarga los datos")}</a></p>')
 
 
@@ -729,20 +720,20 @@ def com_llegir(R_):
     tipo = (f"en {A1}", f"en {A1}") if tipo_desde >= A1 else (f"des de {tipo_desde}", f"desde {tipo_desde}")
     sube = (" Per això, si compares anys en el mapa, els més recents hi pesen més del que els toca.", " Por eso, si comparas años en el mapa, los más recientes pesan más de lo que les corresponde.") if c1 > c0 else ("", "")
     lis = [
-        T("<b>Més accidents no vol dir més perill.</b> Un lloc pot tindre&#39;n molts perquè hi passa molta gent. Hi ha comptadors de bicis en part del carril bici, però cap no compta patinets, així que no podem calcular el risc de cada lloc.",
-          "<b>Más accidentes no quiere decir más peligro.</b> Un lugar puede tener muchos porque pasa mucha gente. Hay contadores de bicis en parte del carril bici, pero ninguno cuenta patinetes, así que no podemos calcular el riesgo de cada lugar."),
-        T("<b>Només hi ha els accidents que va registrar la Policia Local.</b> Els que no es van comunicar a la policia no hi apareixen.",
-          "<b>Solo están los accidentes que registró la Policía Local.</b> Los que no se comunicaron a la policía no aparecen."),
-        T(f"<b>{num(tot - geo)} accidents no es veuen</b> perquè l&#39;adreça anotada no és prou precisa. En {A0} se&#39;n van poder situar {c0} de cada 100 i en {A1}, {c1}.{sube[0]}",
-          f"<b>{num(tot - geo)} accidentes no se ven</b> porque la dirección anotada no es lo bastante precisa. En {A0} se pudieron situar {c0} de cada 100 y en {A1}, {c1}.{sube[1]}"),
-        T(f"<b>Al {MESES['va'][int(SIASV[5:7]) - 1]} de {SIASV[:4]} la policia va canviar la manera de registrar-los.</b> Per això el tipus d&#39;accident només és fiable {tipo[0]} i la gravetat no es pot comparar entre anys.",
-          f"<b>En {mes_any(SIASV, 'es')} la policía cambió su forma de registrarlos.</b> Por eso el tipo de accidente solo es fiable {tipo[1]} y la gravedad no se puede comparar entre años."),
-        T("<b>Cada punt està on la policia va anotar l&#39;adreça,</b> no on va passar exactament. En una cruïlla, l&#39;accident pot haver passat en qualsevol dels seus costats.",
-          "<b>Cada punto está donde la policía anotó la dirección,</b> no donde ocurrió exactamente. En un cruce, el accidente puede haber ocurrido en cualquiera de sus lados."),
+        T("<b>Més sinistres no vol dir més perill.</b> Un lloc pot tindre&#39;n molts perquè hi passa molta gent. Hi ha comptadors de bicis en part del carril bici, però cap no compta patinets, així que no podem calcular el risc de cada lloc.",
+          "<b>Más siniestros no quiere decir más peligro.</b> Un lugar puede tener muchos porque pasa mucha gente. Hay contadores de bicis en parte del carril bici, pero ninguno cuenta patinetes, así que no podemos calcular el riesgo de cada lugar."),
+        T("<b>Només hi ha els sinistres que va registrar la Policia Local.</b> Els que no es van comunicar a la policia no hi apareixen.",
+          "<b>Solo están los siniestros que registró la Policía Local.</b> Los que no se comunicaron a la policía no aparecen."),
+        T(f"<b>{num(tot - geo)} sinistres no es veuen</b> perquè l&#39;adreça anotada no és prou precisa. En {A0} se&#39;n van poder situar {c0} de cada 100 i en {A1}, {c1}.{sube[0]}",
+          f"<b>{num(tot - geo)} siniestros no se ven</b> porque la dirección anotada no es lo bastante precisa. En {A0} se pudieron situar {c0} de cada 100 y en {A1}, {c1}.{sube[1]}"),
+        T(f"<b>Al {MESES['va'][int(SIASV[5:7]) - 1]} de {SIASV[:4]} la policia va canviar la manera de registrar-los.</b> Per això el tipus d&#39;sinistre només és fiable {tipo[0]} i la gravetat no es pot comparar entre anys.",
+          f"<b>En {mes_any(SIASV, 'es')} la policía cambió su forma de registrarlos.</b> Por eso el tipo de siniestro solo es fiable {tipo[1]} y la gravedad no se puede comparar entre años."),
+        T("<b>Cada punt està on la policia va anotar l&#39;adreça,</b> no on va passar exactament. En una cruïlla, l&#39;sinistre pot haver passat en qualsevol dels seus costats.",
+          "<b>Cada punto está donde la policía anotó la dirección,</b> no donde ocurrió exactamente. En un cruce, el siniestro puede haber ocurrido en cualquiera de sus lados."),
     ]
     return (f'<section class="interpretar" aria-labelledby="h-int"><h2 id="h-int">{T("Com llegir el mapa", "Cómo leer el mapa")}</h2>'
             f'<ol>{"".join(f"<li>{x}</li>" for x in lis)}</ol>'
-            f'<p class="nota"><a href="{R_}dades/#limits">{T("Com situem els accidents i totes les limitacions de les dades →", "Cómo situamos los accidentes y todas las limitaciones de los datos →")}</a></p></section>')
+            f'<p class="nota"><a href="{R_}dades/#limits">{T("Com situem els sinistres i totes les limitacions de les dades →", "Cómo situamos los siniestros y todas las limitaciones de los datos →")}</a></p></section>')
 
 
 def p_mapa():
@@ -750,7 +741,6 @@ def p_mapa():
     css, cuerpo = derivar("observatori.plantilla.html", "observatori.js", "web-mapa", R_, aparte={"calles": "mapa"}, ocultar=(
         '<section class="wrap entrada" aria-labelledby="t-entrada">', '<section class="wrap meta" id="funciona" aria-labelledby="t-meta">',
         '<section class="wrap" aria-labelledby="t-hall">', '<section class="wrap" aria-labelledby="t-dades">'))
-    cuerpo = accidentes(cuerpo)
     # nombres de lugares y direcciones como los escribe una persona (scripts/nombres.py, los mismos que las fichas) y
     # títulos de las actuaciones del Plan en va y es (sitio_textos_plan.py): un recurso con SRI tras los datos del mapa
     noms = {}
@@ -785,19 +775,19 @@ def p_mapa():
         lis.append(f'<li><a href="{R_}lloc/{slug}/">{T(ESC(limpio(nom[0])), ESC(limpio(nom[1])))}</a> · {num(n["n"])}</li>' if slug else f'<li>{ESC(n["nom"])} · {n["n"]}</li>')
     cob = O["kpi"]["cob_any"]
     top = f'''<section class="bloque" id="llocs">
-<h2>{T(f"Els 10 llocs amb més accidents de bici i patinet ({PER})", f"Los 10 lugares con más accidentes de bici y patinete ({PER})")}</h2>
+<h2>{T(f"Els 10 llocs amb més sinistres de bici i patinet ({PER})", f"Los 10 lugares con más siniestros de bici y patinete ({PER})")}</h2>
 <ol class="lista-pts" style="font-size:var(--t-body)">{"".join(lis)}</ol>
-<p class="nota">{T(f"El lloc en la llista té en compte que els primers anys es van poder situar en el mapa menys accidents ({round(cob[str(A0)] * 100)} de cada 100 en {A0} i {round(cob[str(A1)] * 100)} en {A1}): els d'aquells anys compten una mica més. Per això un lloc amb menys accidents pot anar per davant d'un altre.", f"El puesto tiene en cuenta que en los primeros años se pudieron situar en el mapa menos accidentes ({round(cob[str(A0)] * 100)} de cada 100 en {A0} y {round(cob[str(A1)] * 100)} en {A1}): los de esos años cuentan un poco más. Por eso un lugar con menos accidentes puede ir por delante de otro.")}</p>
+<p class="nota">{T(f"El lloc en la llista té en compte que els primers anys es van poder situar en el mapa menys sinistres ({round(cob[str(A0)] * 100)} de cada 100 en {A0} i {round(cob[str(A1)] * 100)} en {A1}): els d'aquells anys compten una mica més. Per això un lloc amb menys sinistres pot anar per davant d'un altre.", f"El puesto tiene en cuenta que en los primeros años se pudieron situar en el mapa menos siniestros ({round(cob[str(A0)] * 100)} de cada 100 en {A0} y {round(cob[str(A1)] * 100)} en {A1}): los de esos años cuentan un poco más. Por eso un lugar con menos siniestros puede ir por delante de otro.")}</p>
 <p><a class="mas" href="{R_}lloc/">{T("Tots els llocs amb fitxa →", "Todos los lugares con ficha →")}</a> &nbsp; <a class="mas" href="{R_}carrer/">{T("Tots els carrers amb fitxa →", "Todas las calles con ficha →")}</a></p>
 </section>'''
-    cab = (f'<h1 class="h1-pag">{T("On hi ha més accidents de bici i patinet a València", "Dónde hay más accidentes de bici y patinete en València")}</h1>'
+    cab = (f'<h1 class="h1-pag">{T("On hi ha més sinistres de bici i patinet a València", "Dónde hay más siniestros de bici y patinete en València")}</h1>'
            + antes_mapa(R_))
     # los scripts de la lógica van al final, tras el contenido: se separan del cuerpo
     i = cuerpo.index("<script>")
     html_, scr = cuerpo[:i], cuerpo[i:]
-    t = ("Mapa d'accidents de bici i patinet · " + S.MARCA[0], "Mapa de accidentes de bici y patinete · " + S.MARCA[1])
-    d = (f"On hi ha més accidents de bici i patinet a València ({PER}): mapa amb filtres per any, vehicle i gravetat, fitxa de cada lloc i descàrrega del que veus.",
-         f"Dónde hay más accidentes de bici y patinete en València ({PER}): mapa con filtros por año, vehículo y gravedad, ficha de cada lugar y descarga de lo que ves.")
+    t = ("Mapa de sinistres de bici i patinet · " + S.MARCA[0], "Mapa de siniestros de bici y patinete · " + S.MARCA[1])
+    d = (f"On hi ha més sinistres de bici i patinet a València ({PER}): mapa amb filtres per any, vehicle i gravetat, fitxa de cada lloc i descàrrega del que veus.",
+         f"Dónde hay más siniestros de bici y patinete en València ({PER}): mapa con filtros por año, vehículo y gravedad, ficha de cada lugar y descarga de lo que ves.")
     pasos = [("inici", S.NOM["inici"]), (None, S.NOM["mapa"])]
     # conjunto, fecha de descarga y versión para el LLEGIU-ME / LEEME del ZIP de descarga (descargarCSV)
     pie_info = ("<script>window.PIE_INFO = "
@@ -826,7 +816,7 @@ def fuente_de(a):
 
 def mapa_medidas_datos():
     """Datos del mapa de las medidas: calles del callejero (las de O['calles'], fundidas, simplificadas a ~8 m y con 4
-    decimales: ~75 kB con gzip, en vez de 1,9 MB), red ciclista (capa 189, la misma que el mapa de accidentes) y las
+    decimales: ~75 kB con gzip, en vez de 1,9 MB), red ciclista (capa 189, la misma que el mapa de siniestros) y las
     medidas con punto, numeradas como la lista. build/datos/ajuntament-mapa.<hash8>.js con SRI."""
     from shapely.geometry import shape, MultiLineString
     from shapely.ops import linemerge
@@ -896,7 +886,7 @@ MAPA_MED_JS = """<script>
     // el mapa» le da el foco por programa.
     b.setAttribute("aria-label", "n.º " + m[4] + ": " + nom); b.tabIndex = -1;
   });
-  // abrir la medida en la lista y desplazarse a ella (mismo criterio que el mapa de accidentes)
+  // abrir la medida en la lista y desplazarse a ella (mismo criterio que el mapa de siniestros)
   function obrir(id){
     var li = document.getElementById("a-" + id); if (!li) return;
     document.querySelectorAll(".filtro-lista .chip[data-f='']").forEach(function(c){ c.click(); });
@@ -1010,9 +1000,9 @@ def p_ajuntament():
 
     npub_sin = sum(1 for a in pub if a["est"] == "sin_info" and a["id"] not in TP.AUN_NO)
     lpub = "".join(f'<li>{(f"<span class=\"est aun_no\"><i aria-hidden=\"true\"></i>{T(TP.AUN_NO[a["id"]]["va"], TP.AUN_NO[a["id"]]["es"])}</span>" if a["id"] in TP.AUN_NO else f"<span class=\"est {a["est"]}\"><i aria-hidden=\"true\"></i>{T(*EST[a["est"]])}</span>")}<span>{T(ESC(TP.PUBLICA[a["id"]]["va"]), ESC(TP.PUBLICA[a["id"]]["es"]))}</span></li>' for a in pub)
-    cuerpo = f'''<h1 class="h1-pag">{T("El que està fent l'Ajuntament per a reduir els accidents de bici i patinet", "Lo que está haciendo el Ayuntamiento para reducir los accidentes de bici y patinete")}</h1>
+    cuerpo = f'''<h1 class="h1-pag">{T("El que està fent l'Ajuntament per a reduir els sinistres de bici i patinet", "Lo que está haciendo el Ayuntamiento para reducir los siniestros de bici y patinete")}</h1>
 <p class="sub">{T("Seguim una a una les mesures de l'Ajuntament que afecten la bici i el patinet. Quasi totes són del Pla Director de Seguretat Viària 2026-2030; les que no ho són, obres municipals, van assenyalades. De cadascuna diem en quin punt està i quina font ho avala.", "Seguimos una a una las medidas del Ayuntamiento que afectan a la bici y el patinete. Casi todas son del Plan Director de Seguridad Vial 2026-2030; las que no lo son, obras municipales, van señaladas. De cada una decimos en qué punto está y qué fuente lo respalda.")}</p>
-<p class="nota">{T(f"L'objectiu de reduir a la meitat els accidents de bici i patinet per a {R['meta']['año_meta']} (indicador de l'acció 3.2.2 del Pla) no és una mesura com les altres: es comprova amb les dades d'accidents, i el seguim en l'", f"El objetivo de reducir a la mitad los accidentes de bici y patinete para {R['meta']['año_meta']} (indicador de la acción 3.2.2 del Plan) no es una medida como las demás: se comprueba con los datos de accidentes, y lo seguimos en el ")}<a href="{R_}informe/2025/#objectiu">Informe {A1}</a>.</p>
+<p class="nota">{T(f"L'objectiu de reduir a la meitat els sinistres de bici i patinet per a {R['meta']['año_meta']} (indicador de l'acció 3.2.2 del Pla) no és una mesura com les altres: es comprova amb les dades de sinistres, i el seguim en l'", f"El objetivo de reducir a la mitad los siniestros de bici y patinete para {R['meta']['año_meta']} (indicador de la acción 3.2.2 del Plan) no es una medida como las demás: se comprueba con los datos de siniestros, y lo seguimos en el ")}<a href="{R_}informe/2025/#objectiu">Informe {A1}</a>.</p>
 <section class="estado" aria-labelledby="h-estado">
 <div class="total"><h2 id="h-estado" class="sr">{T(f"En quin punt estan les {n} mesures", f"En qué punto están las {n} medidas")}</h2>
 <p class="tc-etq">{T("Mesures que seguim", "Medidas que seguimos")}</p>
@@ -1122,8 +1112,8 @@ def nom_punto2(s):
 
 
 def sube_her():
-    """Subida de los accidentes con heridos (bici o patinete frente al resto) del primer al último año, con la prueba
-    exacta de Fisher sobre la tabla 2×2 (scipy), y el salto de los accidentes sin heridos de toda la ciudad el segundo año."""
+    """Subida de los siniestros con heridos (bici o patinete frente al resto) del primer al último año, con la prueba
+    exacta de Fisher sobre la tabla 2×2 (scipy), y el salto de los siniestros sin heridos de toda la ciudad el segundo año."""
     from scipy.stats import fisher_exact
     b0, b1, r0, r1 = CT["bv_her"][0], CT["bv_her"][-1], CT["resto_her"][0], CT["resto_her"][-1]
     sin = [x + y for x, y in zip(CT["bv_sin"], CT["resto_sin"])]
@@ -1153,9 +1143,9 @@ def p_informe():
         reales = list(zip(ANYS, tot)); senda = [(int(a), v) for a, v in E0["senda"].items()]
         banda = [(ab, base, base)] + [(int(a), lo_, hi_) for a, (lo_, hi_) in E0["banda"].items()]
         serie = ", ".join(f"{num(v)} {'en' if l == 'va' else 'en'} {a}" for a, v in zip(ANYS, tot))
-        etq = (f"Accidents amb bici o patinet per any: {serie}. Ritme necessari: baixar fins a {num(meta)} en {am}; en {des}, uns {num(sen)}, amb un marge de {num(lo)} a {num(hi)}. Les dades de {des} encara no estan publicades."
+        etq = (f"Sinistres amb bici o patinet per any: {serie}. Ritme necessari: baixar fins a {num(meta)} en {am}; en {des}, uns {num(sen)}, amb un marge de {num(lo)} a {num(hi)}. Les dades de {des} encara no estan publicades."
                if l == "va" else
-               f"Accidentes con bici o patinete por año: {serie}. Ritmo necesario: bajar hasta {num(meta)} en {am}; en {des}, unos {num(sen)}, con un margen de {num(lo)} a {num(hi)}. Los datos de {des} todavía no están publicados.")
+               f"Siniestros con bici o patinete por año: {serie}. Ritmo necesario: bajar hasta {num(meta)} en {am}; en {des}, unos {num(sen)}, con un margen de {num(lo)} a {num(hi)}. Los datos de {des} todavía no están publicados.")
         sp = "sense publicar" if l == "va" else "sin publicar"
         ymax = math.ceil(max(tot) * 1.15 / 100) * 100
         if movil:
@@ -1177,21 +1167,21 @@ def p_informe():
     def g_veh(l, movil):
         p, b = ("Amb patinet", "Amb bici") if l == "va" else ("Con patinete", "Con bici")
         ymax = math.ceil(max(R["vmp"]) * 1.1 / 100) * 100
-        etq = (("Accidents amb patinet i amb bici per any. " if l == "va" else "Accidentes con patinete y con bici por año. ")
+        etq = (("Sinistres amb patinet i amb bici per any. " if l == "va" else "Siniestros con patinete y con bici por año. ")
                + f"{p}: " + ", ".join(f"{num(v)} ({x})" for x, v in zip(ANYS, R["vmp"])) + f". {b}: " + ", ".join(f"{num(v)} ({x})" for x, v in zip(ANYS, R["bici"])) + ".")
 
         ser = [("lp", list(zip(ANYS, R["vmp"])), f"{p}: {num(R['vmp'][-1])}"), ("lb", list(zip(ANYS, R["bici"])), f"{b}: {num(R['bici'][-1])}")]
         return (lineas_svg(ANYS, ser, etq, ymin=0, ymax=ymax, ancho=360, alto=260, mr=14, fin_dentro=True) if movil
                 else lineas_svg(ANYS, ser, etq, ymin=0, ymax=ymax, ancho=600, alto=280, mr=190))
 
-    ala_barras = graf_lang(lambda l: barras_apiladas(ANYS, n0["vy3"], ("Accidents cada any" if l == "va" else "Accidentes cada año")))
+    ala_barras = graf_lang(lambda l: barras_apiladas(ANYS, n0["vy3"], ("Sinistres cada any" if l == "va" else "Siniestros cada año")))
     tits = [
-            ("pujada", (f"De {A0} a {A1}, els accidents registrats amb bici o patinet van pujar un {pct(tot[-1] / tot[0] - 1)}; amb ferits, un {pct(sube_her()['bv'])}", f"De {A0} a {A1}, los accidentes registrados con bici o patinete subieron un {pct(tot[-1] / tot[0] - 1)}; con heridos, un {pct(sube_her()['bv'])}")),
-            ("patinet", ("Cada vegada hi ha més accidents amb patinet; els de bici es mantenen", "Cada vez hay más accidentes con patinete; los de bici se mantienen")),
-            ("llocs", ("Els accidents es repetixen en els mateixos llocs", "Los accidentes se repiten en los mismos lugares")),
+            ("pujada", (f"De {A0} a {A1}, els sinistres registrats amb bici o patinet van pujar un {pct(tot[-1] / tot[0] - 1)}; amb ferits, un {pct(sube_her()['bv'])}", f"De {A0} a {A1}, los siniestros registrados con bici o patinete subieron un {pct(tot[-1] / tot[0] - 1)}; con heridos, un {pct(sube_her()['bv'])}")),
+            ("patinet", ("Cada vegada hi ha més sinistres amb patinet; els de bici es mantenen", "Cada vez hay más siniestros con patinete; los de bici se mantienen")),
+            ("llocs", ("Els sinistres es repetixen en els mateixos llocs", "Los siniestros se repiten en los mismos lugares")),
             ("actua", ("Per a veure què canvia on s'actua, compararem els carrers que guanyen carril bici o passen a zona 30 amb els que no", "Para ver qué cambia donde se actúa, compararemos las calles que ganan carril bici o pasan a zona 30 con las que no")),
-            ("transit", (f"En {len(alto)} dels {len(uso)} punts on es compten bicis hi ha clarament més accidents que en altres amb un trànsit semblant", f"En {len(alto)} de los {len(uso)} puntos donde se cuentan bicis hay claramente más accidentes que en otros con un tráfico parecido")),
-            ("objectiu", (f"Un indicador del Pla de Seguretat Viària demana reduir a la meitat els accidents de bici i patinet per a {am}", f"Un indicador del Plan de Seguridad Vial pide reducir a la mitad los accidentes de bici y patinete para {am}")),
+            ("transit", (f"En {len(alto)} dels {len(uso)} punts on es compten bicis hi ha clarament més sinistres que en altres amb un trànsit semblant", f"En {len(alto)} de los {len(uso)} puntos donde se cuentan bicis hay claramente más siniestros que en otros con un tráfico parecido")),
+            ("objectiu", (f"Un indicador del Pla de Seguretat Viària demana reduir a la meitat els sinistres de bici i patinet per a {am}", f"Un indicador del Plan de Seguridad Vial pide reducir a la mitad los siniestros de bici y patinete para {am}")),
             ("ajudaria", ("Què ens ajudaria a veure què canvia on s'actua", "Qué nos ayudaría a ver qué cambia donde se actúa")),
             ("sabem", ("El que ja sabem i el que encara no", "Lo que ya sabemos y lo que todavía no"))]
     nt = len(tits)
@@ -1206,41 +1196,41 @@ def p_informe():
         sl, nf = ficha_top(n["rank"]); nv, ne = (limpio(nf[0]), limpio(nf[1])) if nf else (n["nom"], n.get("nom_es") or n["nom"])
         x, y = pr(n["lon"], n["lat"]); pl = n.get("pl", 0) or 0
         it_lug.append([x, y, round(5 + 2.1 * math.sqrt(n["n"]), 1), f'{n["rank"]}. {nv} · {num(n["n"])}', f'{n["rank"]}. {ne} · {num(n["n"])}',
-                       f'{n["rank"]}. {nv}: {num(n["n"])} accidents amb bici o patinet de {A0} a {A1}. {PL[0][pl]}',
-                       f'{n["rank"]}. {ne}: {num(n["n"])} accidentes con bici o patinete de {A0} a {A1}. {PL[1][pl]}',
+                       f'{n["rank"]}. {nv}: {num(n["n"])} sinistres amb bici o patinet de {A0} a {A1}. {PL[0][pl]}',
+                       f'{n["rank"]}. {ne}: {num(n["n"])} siniestros con bici o patinete de {A0} a {A1}. {PL[1][pl]}',
                        f"{R_}lloc/{sl}/" if sl else f"{R_}mapa/#lloc={slug_js(n['nom'])}"])
     top3 = "; ".join(f"{i[3]}" for i in it_lug[:3]), "; ".join(f"{i[4]}" for i in it_lug[:3])
-    alt_lug = (f"Mapa de València amb els 30 llocs amb més accidents amb bici o patinet de {A0} a {A1}: com més gran el cercle, més accidents. Els tres primers: {top3[0]}.",
-               f"Mapa de València con los 30 lugares con más accidentes con bici o patinete de {A0} a {A1}: cuanto mayor el círculo, más accidentes. Los tres primeros: {top3[1]}.")
+    alt_lug = (f"Mapa de València amb els 30 llocs amb més sinistres amb bici o patinet de {A0} a {A1}: com més gran el cercle, més sinistres. Els tres primers: {top3[0]}.",
+               f"Mapa de València con los 30 lugares con más siniestros con bici o patinete de {A0} a {A1}: cuanto mayor el círculo, más siniestros. Los tres primeros: {top3[1]}.")
     NV = (("Sense indicis de tindre'n més que els punts semblants.", "Potser per damunt de la mitjana.", "Clarament per damunt de la mitjana."),
           ("Sin indicios de tener más que los puntos parecidos.", "Quizá por encima de la media.", "Claramente por encima de la media."))
     it_uso = []
     for u in sorted(uso, key=lambda u: u["lon"]):                                                   # de oeste a este
         x, y = pr(u["lon"], u["lat"]); nv, ne = nom_punto2(u["nom"]); pid = (re.match(r"^P\d+", u["nom"]) or [slug_js(u["nom"])])[0]
-        it_uso.append([x, y, 12 if u["lv"] == 2 else 9 if u["lv"] else 6, f'{nv} · {u["N"]} accidents; se n’esperaven {num(u["mu"], 1)}', f'{ne} · {u["N"]} accidentes; se esperaban {num(u["mu"], 1)}',
-                       f'{nv}: {u["N"]} accidents; en punts amb un trànsit semblant se n’esperarien uns {num(u["mu"], 1)}. {NV[0][u["lv"]]}',
-                       f'{ne}: {u["N"]} accidentes; en puntos con un tráfico parecido se esperarían unos {num(u["mu"], 1)}. {NV[1][u["lv"]]}',
+        it_uso.append([x, y, 12 if u["lv"] == 2 else 9 if u["lv"] else 6, f'{nv} · {u["N"]} sinistres; se n’esperaven {num(u["mu"], 1)}', f'{ne} · {u["N"]} siniestros; se esperaban {num(u["mu"], 1)}',
+                       f'{nv}: {u["N"]} sinistres; en punts amb un trànsit semblant se n’esperarien uns {num(u["mu"], 1)}. {NV[0][u["lv"]]}',
+                       f'{ne}: {u["N"]} siniestros; en puntos con un tráfico parecido se esperarían unos {num(u["mu"], 1)}. {NV[1][u["lv"]]}',
                        f"{R_}mapa/#punt={pid}"])
-    alt_uso = (f"Mapa dels {len(uso)} punts de comptatge del carril bici: {len(alto)} amb clarament més accidents que la mitjana dels punts semblants, {quiza} potser per damunt i {resto} amb els que cal esperar.",
-               f"Mapa de los {len(uso)} puntos de conteo del carril bici: {len(alto)} con claramente más accidentes que la media de los puntos parecidos, {quiza} quizá por encima y {resto} con los que cabe esperar.")
+    alt_uso = (f"Mapa dels {len(uso)} punts de comptatge del carril bici: {len(alto)} amb clarament més sinistres que la mitjana dels punts semblants, {quiza} potser per damunt i {resto} amb els que cal esperar.",
+               f"Mapa de los {len(uso)} puntos de conteo del carril bici: {len(alto)} con claramente más siniestros que la media de los puntos parecidos, {quiza} quizá por encima y {resto} con los que cabe esperar.")
     x1, y1 = pr(O["negros"][0]["lon"], O["negros"][0]["lat"]); r1 = 5 + 2.1 * math.sqrt(O["negros"][0]["n"])
     m_lug = mapa_explora("mapa_lugares.svg", R_, alt_lug, it_lug, (x1 + r1, y1 - r1, "1"))
     m_uso = mapa_explora("mapa_uso.svg", R_, alt_uso, it_uso)
-    pts_alto = "".join(f'<li>{T(ESC(nom_punto2(u["nom"])[0]), ESC(nom_punto2(u["nom"])[1]))} · {T(f"{u["N"]} accidents; en serien d’esperar uns {num(u["mu"], 1)}", f"{u["N"]} accidentes; se esperarían unos {num(u["mu"], 1)}")}{T(" (l’excés és només de patinet)", " (el exceso es solo de patinete)") if u["sv"] else ""}</li>' for u in sorted(alto, key=lambda u: -u["N"]))
+    pts_alto = "".join(f'<li>{T(ESC(nom_punto2(u["nom"])[0]), ESC(nom_punto2(u["nom"])[1]))} · {T(f"{u["N"]} sinistres; en serien d’esperar uns {num(u["mu"], 1)}", f"{u["N"]} siniestros; se esperarían unos {num(u["mu"], 1)}")}{T(" (l’excés és només de patinet)", " (el exceso es solo de patinete)") if u["sv"] else ""}</li>' for u in sorted(alto, key=lambda u: -u["N"]))
     cuerpo = f'''<section class="inf-cab" id="inici-informe">
-<p class="kicker">{T(f"Informe {A1}: què va passar amb els accidents de bici i patinet a València ({PER})", f"Informe {A1}: qué pasó con los accidentes de bici y patinete en València ({PER})")}</p>
-<h1>{T("On s'acumulen els accidents amb bici i patinet i què canvia on s'actua", "Dónde se acumulan los accidentes con bici y patinete y qué cambia donde se actúa")}</h1>
-<p class="frase par-frase">{T(f"En {A1} hi va haver <b class=\"cg\">{num(tot[-1])}</b> accidents amb bici o patinet" + (f", la xifra més alta de la sèrie ({A0}-{A1})." if maxim else ".") + " Mirem on s'acumulen i què passa en els carrers on l'Ajuntament posa carril bici o zona 30.", f"En {A1} hubo <b class=\"cg\">{num(tot[-1])}</b> accidentes con bici o patinete" + (f", la cifra más alta de la serie ({A0}-{A1})." if maxim else ".") + " Miramos dónde se acumulan y qué pasa en las calles donde el Ayuntamiento pone carril bici o zona 30.")}</p>
+<p class="kicker">{T(f"Informe {A1}: què va passar amb els sinistres de bici i patinet a València ({PER})", f"Informe {A1}: qué pasó con los siniestros de bici y patinete en València ({PER})")}</p>
+<h1>{T("On s'acumulen els sinistres amb bici i patinet i què canvia on s'actua", "Dónde se acumulan los siniestros con bici y patinete y qué cambia donde se actúa")}</h1>
+<p class="frase par-frase">{T(f"En {A1} hi va haver <b class=\"cg\">{num(tot[-1])}</b> sinistres amb bici o patinet" + (f", la xifra més alta de la sèrie ({A0}-{A1})." if maxim else ".") + " Mirem on s'acumulen i què passa en els carrers on l'Ajuntament posa carril bici o zona 30.", f"En {A1} hubo <b class=\"cg\">{num(tot[-1])}</b> siniestros con bici o patinete" + (f", la cifra más alta de la serie ({A0}-{A1})." if maxim else ".") + " Miramos dónde se acumulan y qué pasa en las calles donde el Ayuntamiento pone carril bici o zona 30.")}</p>
 <nav class="indice" aria-labelledby="h-indice"><h2 id="h-indice">{T("En aquest informe", "En este informe")}</h2><ol>{ind}</ol></nav>
 </section>
 <section class="seccion" id="pujada">{num_s(1)}{h2(1)}
 <div class="cols"><div>
-<p>{T(f"Els accidents amb bici o patinet van passar de {num(tot[0])} en {A0} a {num(tot[-1])} en {A1}.", f"Los accidentes con bici o patinete pasaron de {num(tot[0])} en {A0} a {num(tot[-1])} en {A1}.")}</p>
-<p>{T(f"Tots els accidents de trànsit registrats a València, amb bici o sense, van passar de {num(CT['ciudad'][0])} en {A0} a {num(CT['ciudad'][-1])} en {A1}. Però tres quartes parts d'eixa pujada són accidents sense ferits, que pugen un {pct(sube_her()['salto_sin'])} només de {A0} a {int(A0) + 1}: és més probable que canviara com es registren que no el nombre d'accidents.", f"Todos los accidentes de tráfico registrados en València, con bici o sin ella, pasaron de {num(CT['ciudad'][0])} en {A0} a {num(CT['ciudad'][-1])} en {A1}. Pero tres cuartas partes de esa subida son accidentes sin heridos, que suben un {pct(sube_her()['salto_sin'])} solo de {A0} a {int(A0) + 1}: es más probable que cambiara cómo se registran que el número de accidentes.")}</p>
-<p>{T(f"Els accidents amb bici o patinet continuen sent uns {round(cuota * 100)} de cada 100 accidents de trànsit de la ciutat.", f"Los accidentes con bici o patinete siguen siendo unos {round(cuota * 100)} de cada 100 accidentes de tráfico de la ciudad.")}</p>
-<p>{T(f"Si es compten només els accidents amb ferits, els de bici i patinet pugen una mica més: un {pct(her_bv)}, davant d'un {pct(her_r)} de la resta. Però la diferència pot ser casual, i el canvi de registre de 2024 pot haver canviat qui es compta com a ferit.", f"Si se cuentan solo los accidentes con heridos, los de bici y patinete suben algo más: un {pct(her_bv)}, frente a un {pct(her_r)} del resto. Pero la diferencia puede ser casual, y el cambio de registro de 2024 puede haber cambiado a quién se cuenta como herido.")}</p>
-<p class="nota">{T(f"La Policia Local va canviar el seu sistema de registre {mes_any(SIASV, 'va')}. Per això comparem amb la resta d'accidents, que van passar pel mateix canvi, i sobretot amb els que tenen ferits.", f"En {mes_any(SIASV, 'es')} la Policía Local cambió su sistema de registro. Por eso comparamos con el resto de accidentes, que pasaron por el mismo cambio, y sobre todo con los que tienen heridos.")}</p>
-</div><div class="graf-caja"><p class="graf-t">{T(f"Com canvien els accidents des de {A0} ({A0} = 100; {ib[-1]} vol dir un {ib[-1] - 100} % més)", f"Cómo cambian los accidentes desde {A0} ({A0} = 100; {ib[-1]} quiere decir un {ib[-1] - 100} % más)")}</p>
+<p>{T(f"Els sinistres amb bici o patinet van passar de {num(tot[0])} en {A0} a {num(tot[-1])} en {A1}.", f"Los siniestros con bici o patinete pasaron de {num(tot[0])} en {A0} a {num(tot[-1])} en {A1}.")}</p>
+<p>{T(f"Tots els sinistres de trànsit registrats a València, amb bici o sense, van passar de {num(CT['ciudad'][0])} en {A0} a {num(CT['ciudad'][-1])} en {A1}. Però tres quartes parts d'eixa pujada són sinistres sense ferits, que pugen un {pct(sube_her()['salto_sin'])} només de {A0} a {int(A0) + 1}: és més probable que canviara com es registren que no el nombre de sinistres.", f"Todos los siniestros de tráfico registrados en València, con bici o sin ella, pasaron de {num(CT['ciudad'][0])} en {A0} a {num(CT['ciudad'][-1])} en {A1}. Pero tres cuartas partes de esa subida son siniestros sin heridos, que suben un {pct(sube_her()['salto_sin'])} solo de {A0} a {int(A0) + 1}: es más probable que cambiara cómo se registran que el número de siniestros.")}</p>
+<p>{T(f"Els sinistres amb bici o patinet continuen sent uns {round(cuota * 100)} de cada 100 sinistres de trànsit de la ciutat.", f"Los siniestros con bici o patinete siguen siendo unos {round(cuota * 100)} de cada 100 siniestros de tráfico de la ciudad.")}</p>
+<p>{T(f"Si es compten només els sinistres amb ferits, els de bici i patinet pugen una mica més: un {pct(her_bv)}, davant d'un {pct(her_r)} de la resta. Però la diferència pot ser casual, i el canvi de registre de 2024 pot haver canviat qui es compta com a ferit.", f"Si se cuentan solo los siniestros con heridos, los de bici y patinete suben algo más: un {pct(her_bv)}, frente a un {pct(her_r)} del resto. Pero la diferencia puede ser casual, y el cambio de registro de 2024 puede haber cambiado a quién se cuenta como herido.")}</p>
+<p class="nota">{T(f"La Policia Local va canviar el seu sistema de registre {mes_any(SIASV, 'va')}. Per això comparem amb la resta de sinistres, que van passar pel mateix canvi, i sobretot amb els que tenen ferits.", f"En {mes_any(SIASV, 'es')} la Policía Local cambió su sistema de registro. Por eso comparamos con el resto de siniestros, que pasaron por el mismo cambio, y sobre todo con los que tienen heridos.")}</p>
+</div><div class="graf-caja"><p class="graf-t">{T(f"Com canvien els sinistres des de {A0} ({A0} = 100; {ib[-1]} vol dir un {ib[-1] - 100} % més)", f"Cómo cambian los siniestros desde {A0} ({A0} = 100; {ib[-1]} quiere decir un {ib[-1] - 100} % más)")}</p>
 <div class="solo-esc">{graf_lang(lambda l: g_ind(l, False))}</div><div class="solo-mov">{graf_lang(lambda l: g_ind(l, True))}</div>
 <div class="ley-l"><span><i></i>{T("Amb bici o patinet", "Con bici o patinete")}</span><span><i class="disc"></i>{T("Tots els de la ciutat", "Todos los de la ciudad")}</span></div>
 <p class="graf-f">{T("L'eix vertical no comença en 0, perquè el que importa és la diferència entre les dues línies. Font: portal de dades obertes de l'Ajuntament de València.", "El eje vertical no empieza en 0, porque lo que importa es la diferencia entre las dos líneas. Fuente: portal de datos abiertos del Ayuntamiento de València.")}</p></div></div>
@@ -1248,37 +1238,37 @@ def p_informe():
 </section>
 <section class="seccion" id="patinet">{num_s(2)}{h2(2)}
 <div class="cols"><div>
-<p>{T(f"Els accidents amb patinet van passar de {num(R['vmp'][0])} en {A0} a {num(R['vmp'][-1])} en {A1}.", f"Los accidentes con patinete pasaron de {num(R['vmp'][0])} en {A0} a {num(R['vmp'][-1])} en {A1}.")}</p>
-<p>{T(f"Els accidents amb bici van passar de {num(R['bici'][0])} en {A0} a {num(R['bici'][-1])} en {A1}.", f"Los accidentes con bici pasaron de {num(R['bici'][0])} en {A0} a {num(R['bici'][-1])} en {A1}.")}</p>
-<p class="nota">{T("Pot ser que hi haja més accidents de patinet perquè hi ha més patinets. Per a saber-ho caldria comptar-los, i cap comptador de la ciutat els separa de les bicis.", "Puede que haya más accidentes de patinete porque hay más patinetes. Para saberlo habría que contarlos, y ningún contador de la ciudad los separa de las bicis.")}</p>
-</div><div class="graf-caja"><p class="graf-t">{T(f"Accidents amb patinet i amb bici per any, {PER}", f"Accidentes con patinete y con bici por año, {PER}")}</p>
+<p>{T(f"Els sinistres amb patinet van passar de {num(R['vmp'][0])} en {A0} a {num(R['vmp'][-1])} en {A1}.", f"Los siniestros con patinete pasaron de {num(R['vmp'][0])} en {A0} a {num(R['vmp'][-1])} en {A1}.")}</p>
+<p>{T(f"Els sinistres amb bici van passar de {num(R['bici'][0])} en {A0} a {num(R['bici'][-1])} en {A1}.", f"Los siniestros con bici pasaron de {num(R['bici'][0])} en {A0} a {num(R['bici'][-1])} en {A1}.")}</p>
+<p class="nota">{T("Pot ser que hi haja més sinistres de patinet perquè hi ha més patinets. Per a saber-ho caldria comptar-los, i cap comptador de la ciutat els separa de les bicis.", "Puede que haya más siniestros de patinete porque hay más patinetes. Para saberlo habría que contarlos, y ningún contador de la ciudad los separa de las bicis.")}</p>
+</div><div class="graf-caja"><p class="graf-t">{T(f"Sinistres amb patinet i amb bici per any, {PER}", f"Siniestros con patinete y con bici por año, {PER}")}</p>
 <div class="solo-esc">{graf_lang(lambda l: g_veh(l, False))}</div><div class="solo-mov">{graf_lang(lambda l: g_veh(l, True))}</div>
 <p class="graf-f">{T("Un xoc entre bici i patinet compta en les dues línies. Font: portal de dades obertes de l'Ajuntament.", "Un choque entre bici y patinete cuenta en las dos líneas. Fuente: portal de datos abiertos del Ayuntamiento.")}</p></div></div>
 </section>
 <section class="seccion con-ejemplo" id="llocs">{num_s(3)}{h2(3)}
 <div class="cols"><div>
-<p>{T(f"En només 30 llocs hi va haver {num(top30)} accidents de {A0} a {A1}: 1 de cada {round(ngeo / top30)} dels situats en el mapa.", f"En solo 30 lugares hubo {num(top30)} accidentes de {A0} a {A1}: 1 de cada {round(ngeo / top30)} de los situados en el mapa.")}</p>
-<p>{T(f"Els llocs que més accidents tenien en {'-'.join(map(str, [ANYS[0], ANYS[1]]))} en van continuar tenint molts en {'-'.join(map(str, [ANYS[2], ANYS[3]]))}.", f"Los lugares que más accidentes tenían en {'-'.join(map(str, [ANYS[0], ANYS[1]]))} siguieron teniendo muchos en {'-'.join(map(str, [ANYS[2], ANYS[3]]))}.")}</p>
-<p class="nota">{T("Són llocs amb molts accidents. Sense comptar quanta gent hi passa, no es pot dir que siguen més perillosos.", "Son lugares con muchos accidentes. Sin contar cuánta gente pasa, no se puede decir que sean más peligrosos.")}</p>
+<p>{T(f"En només 30 llocs hi va haver {num(top30)} sinistres de {A0} a {A1}: 1 de cada {round(ngeo / top30)} dels situats en el mapa.", f"En solo 30 lugares hubo {num(top30)} siniestros de {A0} a {A1}: 1 de cada {round(ngeo / top30)} de los situados en el mapa.")}</p>
+<p>{T(f"Els llocs que més sinistres tenien en {'-'.join(map(str, [ANYS[0], ANYS[1]]))} en van continuar tenint molts en {'-'.join(map(str, [ANYS[2], ANYS[3]]))}.", f"Los lugares que más siniestros tenían en {'-'.join(map(str, [ANYS[0], ANYS[1]]))} siguieron teniendo muchos en {'-'.join(map(str, [ANYS[2], ANYS[3]]))}.")}</p>
+<p class="nota">{T("Són llocs amb molts sinistres. Sense comptar quanta gent hi passa, no es pot dir que siguen més perillosos.", "Son lugares con muchos siniestros. Sin contar cuánta gente pasa, no se puede decir que sean más peligrosos.")}</p>
 </div>{m_lug}</div>
 <div class="ejemplo"><span class="etiqueta">{T(f"Exemple: el primer dels 30 llocs ({PER})", f"Ejemplo: el primero de los 30 lugares ({PER})")}</span>
 <p class="donde">{T(ESC(limpio(nom1[0])), ESC(limpio(nom1[1])))}</p>
-<div class="cols"><div><p class="frase" style="margin:0 0 12px">{T(f"Ací hi va haver <b class=\"cg\">{n0['n']}</b> accidents amb bici o patinet de {A0} a {A1}. En {n0['k']['m']} hi havia un cotxe, una moto o un altre vehicle.", f"Aquí hubo <b class=\"cg\">{n0['n']}</b> accidentes con bici o patinete de {A0} a {A1}. En {n0['k']['m']} había un coche, una moto u otro vehículo.")}</p>
-<p>{T(f"És el n.º 1 dels 30 llocs del mapa de dalt. Els seus accidents van baixar en {ANYS[2]} i {ANYS[3]}, però en tot el passeig de l'Albereda gairebé no canvien ({', '.join(num(x) for x in paseo[:-1])} i {num(paseo[-1])}).", f"Es el n.º 1 de los 30 lugares del mapa de arriba. Sus accidentes bajaron en {ANYS[2]} y {ANYS[3]}, pero en todo el paseo de la Alameda apenas cambian ({', '.join(num(x) for x in paseo[:-1])} y {num(paseo[-1])}).")}</p>
-<p class="nota">{T(f"Des {mes_any(SIASV, 'va')} la policia anota més accidents pel número de portal i menys «en la cruïlla»: una cruïlla pot perdre casos sense que hi canvie res. Amb aquestes dades no es pot saber si les mesures de l'Ajuntament hi han influït:", f"Desde {mes_any(SIASV, 'es')} la policía anota más accidentes por número de portal y menos «en el cruce»: un cruce puede perder casos sin que cambie nada. Con estos datos no se puede saber si las medidas del Ayuntamiento han influido:")}</p>
+<div class="cols"><div><p class="frase" style="margin:0 0 12px">{T(f"Ací hi va haver <b class=\"cg\">{n0['n']}</b> sinistres amb bici o patinet de {A0} a {A1}. En {n0['k']['m']} hi havia un cotxe, una moto o un altre vehicle.", f"Aquí hubo <b class=\"cg\">{n0['n']}</b> siniestros con bici o patinete de {A0} a {A1}. En {n0['k']['m']} había un coche, una moto u otro vehículo.")}</p>
+<p>{T(f"És el n.º 1 dels 30 llocs del mapa de dalt. Els seus sinistres van baixar en {ANYS[2]} i {ANYS[3]}, però en tot el passeig de l'Albereda gairebé no canvien ({', '.join(num(x) for x in paseo[:-1])} i {num(paseo[-1])}).", f"Es el n.º 1 de los 30 lugares del mapa de arriba. Sus siniestros bajaron en {ANYS[2]} y {ANYS[3]}, pero en todo el paseo de la Alameda apenas cambian ({', '.join(num(x) for x in paseo[:-1])} y {num(paseo[-1])}).")}</p>
+<p class="nota">{T(f"Des {mes_any(SIASV, 'va')} la policia anota més sinistres pel número de portal i menys «en la cruïlla»: una cruïlla pot perdre casos sense que hi canvie res. Amb aquestes dades no es pot saber si les mesures de l'Ajuntament hi han influït:", f"Desde {mes_any(SIASV, 'es')} la policía anota más siniestros por número de portal y menos «en el cruce»: un cruce puede perder casos sin que cambie nada. Con estos datos no se puede saber si las medidas del Ayuntamiento han influido:")}</p>
 <ul class="lista-pts">{medid}</ul>
 <a class="mas" href="{R_}lloc/{s1}/">{T("Mira la fitxa d'aquest lloc →", "Ver la ficha de este lugar →")}</a></div>
-<div><p class="graf-t">{T("Accidents cada any en aquest lloc", "Accidentes cada año en este lugar")}</p>{ala_barras}
+<div><p class="graf-t">{T("Sinistres cada any en aquest lloc", "Siniestros cada año en este lugar")}</p>{ala_barras}
 <div class="ley"><span><i class="pt b"></i>{T("Només bici", "Solo bici")}</span><span><i class="pt p"></i>{T("Només patinet", "Solo patinete")}</span><span><i class="pt a"></i>{T("Bici i patinet", "Bici y patinete")}</span></div></div></div></div>
-<p class="vuelta">{T(f"Dels 30 llocs amb més accidents en {ANYS[0]}-{ANYS[1]}, {top_ab} continuen entre els 30 primers en {ANYS[2]}-{ANYS[3]}. ", f"De los 30 lugares con más accidentes en {ANYS[0]}-{ANYS[1]}, {top_ab} siguen entre los 30 primeros en {ANYS[2]}-{ANYS[3]}. ")}<a href="{R_}mapa/#llocs">{T("Mira els 30 llocs en el mapa →", "Ver los 30 lugares en el mapa →")}</a></p>
+<p class="vuelta">{T(f"Dels 30 llocs amb més sinistres en {ANYS[0]}-{ANYS[1]}, {top_ab} continuen entre els 30 primers en {ANYS[2]}-{ANYS[3]}. ", f"De los 30 lugares con más siniestros en {ANYS[0]}-{ANYS[1]}, {top_ab} siguen entre los 30 primeros en {ANYS[2]}-{ANYS[3]}. ")}<a href="{R_}mapa/#llocs">{T("Mira els 30 llocs en el mapa →", "Ver los 30 lugares en el mapa →")}</a></p>
 <details class="saber"><summary>{T("Vols saber-ne més? Com comprovem que es repetixen", "¿Quieres saber más? Cómo comprobamos que se repiten")}</summary>
-<div><p>{T(f"Triem els 30 llocs amb les dades de {ANYS[0]}-{ANYS[1]}. Com que aquells anys es situaven en el mapa menys accidents, comptem cada accident amb un pes que corregix la cobertura: així hi van tindre uns {num(pers['A'])} accidents, i en {ANYS[2]}-{ANYS[3]} uns {num(pers['obs'])}. Van baixar, com és d'esperar quan es trien en el seu pitjor moment, perquè part d'aquell mal moment era atzar. Si el nivell de fons de cada lloc no haguera canviat, n'esperaríem entre {num(pers['perf_lo'])} i {num(pers['perf_hi'])}, i {num(pers['obs'])} hi cap. Llocs qualssevol del mateix barri en sumarien uns {num(pers['loc'])}. Si dibuixem cada lloc una mica més gran o més xicotet, la llista quasi no canvia: continuen entre {rmin} i {rmax} dels 30.", f"Elegimos los 30 lugares con los datos de {ANYS[0]}-{ANYS[1]}. Como esos años se situaban en el mapa menos accidentes, contamos cada accidente con un peso que corrige la cobertura: así tuvieron unos {num(pers['A'])} accidentes, y en {ANYS[2]}-{ANYS[3]} unos {num(pers['obs'])}. Bajaron, lo esperable al elegirlos en su peor momento, porque parte de ese mal momento era azar. Si el nivel de fondo de cada lugar no hubiera cambiado, esperaríamos entre {num(pers['perf_lo'])} y {num(pers['perf_hi'])}, y {num(pers['obs'])} cabe ahí. Lugares cualesquiera del mismo barrio sumarían unos {num(pers['loc'])}. Si dibujamos cada lugar un poco más grande o más pequeño, la lista apenas cambia: siguen entre {rmin} y {rmax} de los 30.")}</p>
+<div><p>{T(f"Triem els 30 llocs amb les dades de {ANYS[0]}-{ANYS[1]}. Com que aquells anys es situaven en el mapa menys sinistres, comptem cada sinistre amb un pes que corregix la cobertura: així hi van tindre uns {num(pers['A'])} sinistres, i en {ANYS[2]}-{ANYS[3]} uns {num(pers['obs'])}. Van baixar, com és d'esperar quan es trien en el seu pitjor moment, perquè part d'aquell mal moment era atzar. Si el nivell de fons de cada lloc no haguera canviat, n'esperaríem entre {num(pers['perf_lo'])} i {num(pers['perf_hi'])}, i {num(pers['obs'])} hi cap. Llocs qualssevol del mateix barri en sumarien uns {num(pers['loc'])}. Si dibuixem cada lloc una mica més gran o més xicotet, la llista quasi no canvia: continuen entre {rmin} i {rmax} dels 30.", f"Elegimos los 30 lugares con los datos de {ANYS[0]}-{ANYS[1]}. Como esos años se situaban en el mapa menos siniestros, contamos cada siniestro con un peso que corrige la cobertura: así tuvieron unos {num(pers['A'])} siniestros, y en {ANYS[2]}-{ANYS[3]} unos {num(pers['obs'])}. Bajaron, lo esperable al elegirlos en su peor momento, porque parte de ese mal momento era azar. Si el nivel de fondo de cada lugar no hubiera cambiado, esperaríamos entre {num(pers['perf_lo'])} y {num(pers['perf_hi'])}, y {num(pers['obs'])} cabe ahí. Lugares cualesquiera del mismo barrio sumarían unos {num(pers['loc'])}. Si dibujamos cada lugar un poco más grande o más pequeño, la lista apenas cambia: siguen entre {rmin} y {rmax} de los 30.")}</p>
 <p><a href="{R_}metode/#lugares">{T("El mètode complet →", "El método completo →")}</a></p></div></details>
 </section>
 <section class="seccion" id="actua">{num_s(4)}{h2(4)}
 <div class="texto">
-<p>{T(f"Una obra sola no basta per a saber si funciona. Fins i tot el lloc amb més accidents, {ESC(limpio(nom1[0]))}, en té uns {por_año_1} l'any, i una baixada després d'una obra no es pot separar de l'atzar ni de la baixada que tenen sempre els llocs que es trien per tindre molts accidents.", f"Una obra sola no basta para saber si funciona. Incluso el lugar con más accidentes, {ESC(limpio(nom1[1]))}, tiene unos {por_año_1} al año, y una bajada después de una obra no se puede separar del azar ni de la bajada que tienen siempre los lugares que se eligen por tener muchos accidentes.")}</p>
-<p>{T("Per això mirem les polítiques en conjunt. Les dues que es poden situar en el mapa són el carril bici i la zona 30: compararem els accidents abans i després en els carrers que canvien amb els de carrers semblants que no canvien en els mateixos anys. Així, el canvi de registre de la policia de 2024 i la millora en la localització dels accidents afecten igual els dos grups.", "Por eso miramos las políticas en conjunto. Las dos que se pueden situar en el mapa son el carril bici y la zona 30: compararemos los accidentes antes y después en las calles que cambian con los de calles parecidas que no cambian en los mismos años. Así, el cambio de registro de la policía de 2024 y la mejora en la localización de los accidentes afectan igual a los dos grupos.")}</p>
+<p>{T(f"Una obra sola no basta per a saber si funciona. Fins i tot el lloc amb més sinistres, {ESC(limpio(nom1[0]))}, en té uns {por_año_1} l'any, i una baixada després d'una obra no es pot separar de l'atzar ni de la baixada que tenen sempre els llocs que es trien per tindre molts sinistres.", f"Una obra sola no basta para saber si funciona. Incluso el lugar con más siniestros, {ESC(limpio(nom1[1]))}, tiene unos {por_año_1} al año, y una bajada después de una obra no se puede separar del azar ni de la bajada que tienen siempre los lugares que se eligen por tener muchos siniestros.")}</p>
+<p>{T("Per això mirem les polítiques en conjunt. Les dues que es poden situar en el mapa són el carril bici i la zona 30: compararem els sinistres abans i després en els carrers que canvien amb els de carrers semblants que no canvien en els mateixos anys. Així, el canvi de registre de la policia de 2024 i la millora en la localització dels sinistres afecten igual els dos grups.", "Por eso miramos las políticas en conjunto. Las dos que se pueden situar en el mapa son el carril bici y la zona 30: compararemos los siniestros antes y después en las calles que cambian con los de calles parecidas que no cambian en los mismos años. Así, el cambio de registro de la policía de 2024 y la mejora en la localización de los siniestros afectan igual a los dos grupos.")}</p>
 <p>{T("El portal no diu quan es va fer cada tram de carril bici ni quan un carrer va passar a 30. El carril bici de 2022 a 2025 el datem amb l'històric d'OpenStreetMap, que cal contrastar. La zona 30 no hi apareix carrer a carrer, així que la datarem amb la foto de la capa de velocitats del portal que guardem cada mes des de novembre de 2026: la comparació de la zona 30 arribarà quan hi haja uns quants anys de fotos.", "El portal no dice cuándo se hizo cada tramo de carril bici ni cuándo una calle pasó a 30. El carril bici de 2022 a 2025 lo fechamos con el histórico de OpenStreetMap, que hay que contrastar. La zona 30 no aparece ahí calle a calle, así que la fecharemos con la foto de la capa de velocidades del portal que guardamos cada mes desde noviembre de 2026: la comparación de la zona 30 llegará cuando haya varios años de fotos.")}</p>
 <p class="nota">{T("Altres mesures, com els controls de patinets, no tenen un lloc: només es poden mirar en tota la ciutat.", "Otras medidas, como los controles de patinetes, no tienen un lugar: solo se pueden mirar en toda la ciudad.")}</p>
 <p><a class="mas" href="{R_}ajuntament/">{T("Mira les mesures de l'Ajuntament →", "Ver las medidas del Ayuntamiento →")}</a></p>
@@ -1286,31 +1276,31 @@ def p_informe():
 </section>
 <section class="seccion" id="transit">{num_s(5)}{h2(5)}
 <div class="cols"><div>
-<p>{T(f"En {len(uso)} punts del carril bici es compten les bicis que hi passen. Allí podem comparar els accidents amb el trànsit: els comparem amb altres punts amb un trànsit semblant de bicis i de cotxes i amb un nombre semblant de cruïlles.", f"En {len(uso)} puntos del carril bici se cuentan las bicis que pasan. Allí podemos comparar los accidentes con el tráfico: los comparamos con otros puntos con un tráfico parecido de bicis y de coches y con un número parecido de cruces.")}</p>
-<p>{T(f"{len(alto)} punts tenen clarament més accidents que la mitjana dels punts semblants. En {solo_p} d'ells l'excés és només de patinet, que el comptador pot no comptar. En {quiza} més podria haver-hi més accidents, però no es pot assegurar; en els altres {resto} no hi ha indicis que en tinguen més.", f"{len(alto)} puntos tienen claramente más accidentes que la media de los puntos parecidos. En {solo_p} de ellos el exceso es solo de patinete, que el contador puede no contar. En {quiza} más podría haber más accidentes, pero no se puede asegurar; en los otros {resto} no hay indicios de que tengan más.")}</p>
+<p>{T(f"En {len(uso)} punts del carril bici es compten les bicis que hi passen. Allí podem comparar els sinistres amb el trànsit: els comparem amb altres punts amb un trànsit semblant de bicis i de cotxes i amb un nombre semblant de cruïlles.", f"En {len(uso)} puntos del carril bici se cuentan las bicis que pasan. Allí podemos comparar los siniestros con el tráfico: los comparamos con otros puntos con un tráfico parecido de bicis y de coches y con un número parecido de cruces.")}</p>
+<p>{T(f"{len(alto)} punts tenen clarament més sinistres que la mitjana dels punts semblants. En {solo_p} d'ells l'excés és només de patinet, que el comptador pot no comptar. En {quiza} més podria haver-hi més sinistres, però no es pot assegurar; en els altres {resto} no hi ha indicis que en tinguen més.", f"{len(alto)} puntos tienen claramente más siniestros que la media de los puntos parecidos. En {solo_p} de ellos el exceso es solo de patinete, que el contador puede no contar. En {quiza} más podría haber más siniestros, pero no se puede asegurar; en los otros {resto} no hay indicios de que tengan más.")}</p>
 <ol class="lista-pts">{pts_alto}</ol>
-<p class="nota">{T("És un senyal per a mirar amb més detall, no un diagnòstic. Que un punt tinga més accidents que altres semblants no diu per què. I la llista només és estable en part: amb uns altres anys o un altre radi, alguns punts entren o ixen.", "Es una señal para mirar con más detalle, no un diagnóstico. Que un punto tenga más accidentes que otros parecidos no dice por qué. Y la lista solo es estable en parte: con otros años u otro radio, algunos puntos entran o salen.")}</p>
+<p class="nota">{T("És un senyal per a mirar amb més detall, no un diagnòstic. Que un punt tinga més sinistres que altres semblants no diu per què. I la llista només és estable en part: amb uns altres anys o un altre radi, alguns punts entren o ixen.", "Es una señal para mirar con más detalle, no un diagnóstico. Que un punto tenga más siniestros que otros parecidos no dice por qué. Y la lista solo es estable en parte: con otros años u otro radio, algunos puntos entran o salen.")}</p>
 </div><div>{m_uso}
 <div class="ley"><span><i class="pt x pt-g" style="background:var(--warn);box-shadow:0 0 0 1.5px var(--ink)"></i>{T("Clarament per damunt", "Claramente por encima")}</span><span><i class="pt x pt-m" style="background:var(--surface);box-shadow:inset 0 0 0 3px var(--ink)"></i>{T("Potser per damunt", "Quizá por encima")}</span><span><i class="pt x" style="background:var(--surface);box-shadow:0 0 0 1.5px var(--ink2)"></i>{T("Sense indicis d'excés", "Sin indicios de exceso")}</span></div>
 
 <p><a class="mas" href="{R_}mapa/#vista=uso">{T("Mira'ls en el mapa →", "Verlos en el mapa →")}</a></p></div></div>
 </section>
 <section class="seccion" id="objectiu">{num_s(6)}{h2(6)}
-<p>{T("És una xifra de tota la ciutat: ens dirà si els accidents baixen al ritme que demana el Pla, però no quina mesura ha funcionat. Per això la seguim com a referència, al costat del que passa en cada lloc on s'actua.", "Es una cifra de toda la ciudad: nos dirá si los accidentes bajan al ritmo que pide el Plan, pero no qué medida ha funcionado. Por eso la seguimos como referencia, junto a lo que pasa en cada lugar donde se actúa.")}</p>
-<p class="frase par-frase">{T(f"Partim dels <b class=\"cg\">{num(base)}</b> accidents de {ab}. La meitat serien <b class=\"cg\">{num(meta)}</b> en {am}.", f"Partimos de los <b class=\"cg\">{num(base)}</b> accidentes de {ab}. La mitad serían <b class=\"cg\">{num(meta)}</b> en {am}.")}</p>
+<p>{T("És una xifra de tota la ciutat: ens dirà si els sinistres baixen al ritme que demana el Pla, però no quina mesura ha funcionat. Per això la seguim com a referència, al costat del que passa en cada lloc on s'actua.", "Es una cifra de toda la ciudad: nos dirá si los siniestros bajan al ritmo que pide el Plan, pero no qué medida ha funcionado. Por eso la seguimos como referencia, junto a lo que pasa en cada lugar donde se actúa.")}</p>
+<p class="frase par-frase">{T(f"Partim dels <b class=\"cg\">{num(base)}</b> sinistres de {ab}. La meitat serien <b class=\"cg\">{num(meta)}</b> en {am}.", f"Partimos de los <b class=\"cg\">{num(base)}</b> siniestros de {ab}. La mitad serían <b class=\"cg\">{num(meta)}</b> en {am}.")}</p>
 <div class="texto"><p>{T(f"El Pla no indica des de quin any es compta. Per a poder seguir-lo any a any, prenem com a punt de partida {ab}, l'últim any amb dades.", f"El Plan no indica desde qué año se cuenta. Para poder seguirlo año a año, tomamos como punto de partida {ab}, el último año con datos.")}</p>
-<p>{T(f"Per a arribar a {num(meta)}, cada any hauria d'haver-hi uns {round(baja * 100)} de cada 100 accidents menys que l'any anterior.", f"Para llegar a {num(meta)}, cada año tendría que haber unos {round(baja * 100)} de cada 100 accidentes menos que el año anterior.")}</p></div>
-<div class="graf-caja" style="margin-top:20px"><p class="graf-t">{T(f"Accidents amb bici o patinet per any, i el ritme necessari fins a {am}", f"Accidentes con bici o patinete por año, y el ritmo necesario hasta {am}")}</p>
+<p>{T(f"Per a arribar a {num(meta)}, cada any hauria d'haver-hi uns {round(baja * 100)} de cada 100 sinistres menys que l'any anterior.", f"Para llegar a {num(meta)}, cada año tendría que haber unos {round(baja * 100)} de cada 100 siniestros menos que el año anterior.")}</p></div>
+<div class="graf-caja" style="margin-top:20px"><p class="graf-t">{T(f"Sinistres amb bici o patinet per any, i el ritme necessari fins a {am}", f"Siniestros con bici o patinete por año, y el ritmo necesario hasta {am}")}</p>
 <div class="solo-esc">{graf_lang(lambda l: g_obj(l, False))}</div><div class="solo-mov">{graf_lang(lambda l: g_obj(l, True))}</div>
 <div class="ley-l"><span><i></i>{T(f"El que va passar ({PER})", f"Lo que pasó ({PER})")}</span><span><i class="disc"></i>{T(f"Ritme necessari per a arribar a {num(meta)}", f"Ritmo necesario para llegar a {num(meta)}")}</span><span><i class="ban"></i>{T("Marge per atzar: el que varia d'un any a l'altre sense que canvie res", "Margen por azar: lo que varía de un año a otro sin que nada cambie")}</span></div>
-<p class="graf-f">{T("Font: portal de dades obertes de l'Ajuntament de València. Accidents amb almenys una bici o un patinet.", "Fuente: portal de datos abiertos del Ayuntamiento de València. Accidentes con al menos una bici o un patinete.")}</p></div>
+<p class="graf-f">{T("Font: portal de dades obertes de l'Ajuntament de València. Sinistres amb almenys una bici o un patinet.", "Fuente: portal de datos abiertos del Ayuntamiento de València. Siniestros con al menos una bici o un patinete.")}</p></div>
 <div class="ritmo">
-<div class="tarjeta"><p class="frase">{T(f"Si va al ritme necessari, en {des} hi haurà uns <b class=\"cg\">{num(sen)}</b> accidents.", f"Si va al ritmo necesario, en {des} habrá unos <b class=\"cg\">{num(sen)}</b> accidentes.")}</p><p class="nota" style="margin-top:6px">{T(f"Amb qualsevol xifra entre {num(lo)} i {num(hi)} direm que <b>no es pot descartar</b> que vaja al ritme, però tampoc que no hi vaja: els accidents varien cada any per atzar, i el punt de partida també.", f"Con cualquier cifra entre {num(lo)} y {num(hi)} diremos que <b>no se puede descartar</b> que vaya al ritmo, pero tampoco que no vaya: los accidentes varían cada año por azar, y el punto de partida también.")}</p></div>
+<div class="tarjeta"><p class="frase">{T(f"Si va al ritme necessari, en {des} hi haurà uns <b class=\"cg\">{num(sen)}</b> sinistres.", f"Si va al ritmo necesario, en {des} habrá unos <b class=\"cg\">{num(sen)}</b> siniestros.")}</p><p class="nota" style="margin-top:6px">{T(f"Amb qualsevol xifra entre {num(lo)} i {num(hi)} direm que <b>no es pot descartar</b> que vaja al ritme, però tampoc que no hi vaja: els sinistres varien cada any per atzar, i el punt de partida també.", f"Con cualquier cifra entre {num(lo)} y {num(hi)} diremos que <b>no se puede descartar</b> que vaya al ritmo, pero tampoco que no vaya: los siniestros varían cada año por azar, y el punto de partida también.")}</p></div>
 <div class="tarjeta"><p class="frase">{T(f"El primer any que podrem comparar amb el punt de partida serà <b class=\"cg\">{des}</b>.", f"El primer año que podremos comparar con el punto de partida será <b class=\"cg\">{des}</b>.")}</p><p class="nota" style="margin-top:6px">{T("Les seues dades encara no estan en el portal.", "Sus datos todavía no están en el portal.")}</p></div>
-<div class="tarjeta"><p class="frase">{T(f"De {MED['etq']} hi va haver una mitjana de <b class=\"cg\">{num(MED['base'])}</b> accidents l'any. És la nostra segona referència: amb ella, la meitat serien {num(MED['meta'])}.", f"De {MED['etq']} hubo una media de <b class=\"cg\">{num(MED['base'])}</b> accidentes al año. Es nuestra segunda referencia: con ella, la mitad serían {num(MED['meta'])}.")}</p><p class="nota" style="margin-top:6px">{T(f"La fem servir perquè {ab} és l'any amb més accidents de la sèrie ({PER}).", f"La usamos porque {ab} es el año con más accidentes de la serie ({PER}).") if m["max"] else ""}</p></div>
+<div class="tarjeta"><p class="frase">{T(f"De {MED['etq']} hi va haver una mitjana de <b class=\"cg\">{num(MED['base'])}</b> sinistres l'any. És la nostra segona referència: amb ella, la meitat serien {num(MED['meta'])}.", f"De {MED['etq']} hubo una media de <b class=\"cg\">{num(MED['base'])}</b> siniestros al año. Es nuestra segunda referencia: con ella, la mitad serían {num(MED['meta'])}.")}</p><p class="nota" style="margin-top:6px">{T(f"La fem servir perquè {ab} és l'any amb més sinistres de la sèrie ({PER}).", f"La usamos porque {ab} es el año con más siniestros de la serie ({PER}).") if m["max"] else ""}</p></div>
 </div>
 <details class="saber"><summary>{T(f"Vols saber-ne més? D'on ix l'objectiu i per què {ab}", f"¿Quieres saber más? De dónde sale el objetivo y por qué {ab}")}</summary>
-<div><p>{T(f"És l'indicador de l'acció 3.2.2 del Pla Director de Seguretat Viària 2026-2030: reduir un 50 % els accidents amb bici o patinet en {am}. El Pla no fixa l'any de partida; l'elecció de {ab} és nostra. La meta general del Pla és una altra: reduir a la meitat les persones mortes i ferides greus.", f"Es el indicador de la acción 3.2.2 del Plan Director de Seguridad Vial 2026-2030: reducir un 50 % los accidentes con bici o patinete en {am}. El Plan no fija el año de partida; la elección de {ab} es nuestra. La meta general del Plan es otra: reducir a la mitad las personas fallecidas y heridas graves.")}</p>
+<div><p>{T(f"És l'indicador de l'acció 3.2.2 del Pla Director de Seguretat Viària 2026-2030: reduir un 50 % els sinistres amb bici o patinet en {am}. El Pla no fixa l'any de partida; l'elecció de {ab} és nostra. La meta general del Pla és una altra: reduir a la meitat les persones mortes i ferides greus.", f"Es el indicador de la acción 3.2.2 del Plan Director de Seguridad Vial 2026-2030: reducir un 50 % los siniestros con bici o patinete en {am}. El Plan no fija el año de partida; la elección de {ab} es nuestra. La meta general del Plan es otra: reducir a la mitad las personas fallecidas y heridas graves.")}</p>
 <p>{T(f"Cada any direm una de tres coses: que baixa més del necessari, que no es pot descartar que vaja al ritme, o que no baixa al ritme necessari. Només direm que baixa més o que no baixa prou si la diferència és massa gran per a ser casualitat (amb un {round(m['nivel'] * 100)} % de confiança). El marge té en compte l'atzar de l'any i el del punt de partida, però no altres variacions d'un any a l'altre (pluja, obres, festes). Per això un sol any dins del marge no vol dir que el Pla funcione, i ho direm també amb la segona referència ({MED['etq']}).", f"Cada año diremos una de tres cosas: que baja más de lo necesario, que no se puede descartar que vaya al ritmo, o que no baja al ritmo necesario. Solo diremos que baja más o que no baja lo suficiente si la diferencia es demasiado grande para ser casualidad (con un {round(m['nivel'] * 100)} % de confianza). El margen tiene en cuenta el azar del año y el del punto de partida, pero no otras variaciones de un año a otro (lluvia, obras, fiestas). Por eso un solo año dentro del margen no quiere decir que el Plan funcione, y lo diremos también con la segunda referencia ({MED['etq']}).")}</p>
 <p><a href="{R_}metode/#meta">{T("El mètode complet →", "El método completo →")}</a></p></div></details>
 </section>
@@ -1320,20 +1310,20 @@ def p_informe():
 <li>{T("La data en què s'obri cada tram de carril bici i en què cada carrer passa a zona 30, en el mateix portal: ara les capes no tenen data.", "La fecha en que se abre cada tramo de carril bici y en que cada calle pasa a zona 30, en el propio portal: ahora las capas no tienen fecha.")}</li>
 <li>{T("La línia base de l'indicador de l'acció 3.2.2, fixada per l'Ajuntament: si en tria una altra, l'observatori la farà servir.", "La línea base del indicador de la acción 3.2.2, fijada por el Ayuntamiento: si elige otra, el observatorio la usará.")}</li>
 <li>{T("Un criteri de gravetat estable: des de 2023 es compta com a ferit greu qui passa més de 24 hores a l'hospital. Per a comparar els anys, caldria mantindre'l o avisar quan canvie.", "Un criterio de gravedad estable: desde 2023 se cuenta como herido grave a quien pasa más de 24 horas en el hospital. Para comparar los años, habría que mantenerlo o avisar cuando cambie.")}</li>
-<li>{T("Les coordenades de cada accident en el portal: ara només ve l'adreça escrita.", "Las coordenadas de cada accidente en el portal: ahora solo viene la dirección escrita.")}</li>
-<li>{T("Comptadors que separen patinets i bicis, per a poder saber si el patinet té més accidents per viatge.", "Contadores que separen patinetes y bicis, para poder saber si el patinete tiene más accidentes por viaje.")}</li>
+<li>{T("Les coordenades de cada sinistre en el portal: ara només ve l'adreça escrita.", "Las coordenadas de cada siniestro en el portal: ahora solo viene la dirección escrita.")}</li>
+<li>{T("Comptadors que separen patinets i bicis, per a poder saber si el patinet té més sinistres per viatge.", "Contadores que separen patinetes y bicis, para poder saber si el patinete tiene más siniestros por viaje.")}</li>
 <li>{T("Els informes i el quadre de comandament que el Pla preveu publicar.", "Los informes y el cuadro de mando que el Plan prevé publicar.")} <a href="{R_}ajuntament/#publicacions">{T("Així anem →", "Así vamos →")}</a></li>
 </ul>
 </section>
 <section class="seccion" id="sabem">{num_s(8)}{h2(8)}
 <div class="cols"><div><h3>{T("Ja ho sabem", "Ya lo sabemos")}</h3><ul class="limites">
-<li>{T("Que els accidents amb bici o patinet registrats pugen, també els que tenen ferits.", "Que los accidentes con bici o patinete registrados suben, también los que tienen heridos.")}</li>
-<li>{T("Que cada vegada hi ha més accidents amb patinet.", "Que cada vez hay más accidentes con patinete.")}</li>
-<li>{T("On s'acumulen, i que els llocs amb més accidents en continuen tenint molts.", "Dónde se acumulan, y que los lugares con más accidentes siguen teniendo muchos.")}</li>
+<li>{T("Que els sinistres amb bici o patinet registrats pugen, també els que tenen ferits.", "Que los siniestros con bici o patinete registrados suben, también los que tienen heridos.")}</li>
+<li>{T("Que cada vegada hi ha més sinistres amb patinet.", "Que cada vez hay más siniestros con patinete.")}</li>
+<li>{T("On s'acumulen, i que els llocs amb més sinistres en continuen tenint molts.", "Dónde se acumulan, y que los lugares con más siniestros siguen teniendo muchos.")}</li>
 </ul></div><div><h3>{T("Encara no ho sabem", "Todavía no lo sabemos")}</h3><ul class="limites">
 <li>{T("Què canvia en els carrers amb carril bici nou o zona 30: estem preparant la comparació.", "Qué cambia en las calles con carril bici nuevo o zona 30: estamos preparando la comparación.")}</li>
-<li>{T("Si un lloc és perillós: sense saber quanta gent hi passa, només veiem on s'acumulen els accidents.", "Si un lugar es peligroso: sin saber cuánta gente pasa, solo vemos dónde se acumulan los accidentes.")}</li>
-<li>{T("Si el patinet té més accidents per viatge: cap comptador el separa de la bici.", "Si el patinete tiene más accidentes por viaje: ningún contador lo separa de la bici.")}</li>
+<li>{T("Si un lloc és perillós: sense saber quanta gent hi passa, només veiem on s'acumulen els sinistres.", "Si un lugar es peligroso: sin saber cuánta gente pasa, solo vemos dónde se acumulan los siniestros.")}</li>
+<li>{T("Si el patinet té més sinistres per viatge: cap comptador el separa de la bici.", "Si el patinete tiene más siniestros por viaje: ningún contador lo separa de la bici.")}</li>
 <li>{T("Si els ferits greus pugen o baixen: el criteri de gravetat va canviar.", "Si los heridos graves suben o bajan: el criterio de gravedad cambió.")}</li>
 </ul></div></div>
 </section>
@@ -1342,8 +1332,8 @@ def p_informe():
 <a href="{R_}dades/">{T("Dades i mètode: d'on ixen les dades i com les tractem →", "Datos y método: de dónde salen los datos y cómo los tratamos →")}</a>
 <p class="nota">{T(f"Com citar-lo: Observatori de la bici i el patinet de València, Informe {A1}. Versió del {fecha(INFO['version'])}. CC BY 4.0.", f"Cómo citarlo: Observatorio de la bici y el patinete de València, Informe {A1}. Versión del {fecha(INFO['version'])}. CC BY 4.0.")}</p></aside>'''
     t = (f"Informe {A1} · " + S.MARCA[0], f"Informe {A1} · " + S.MARCA[1])
-    d = (f"Què va passar amb els accidents de bici i patinet a València de {A0} a {A1}, on s'acumulen i què canvia on s'actua.",
-         f"Qué pasó con los accidentes de bici y patinete en València de {A0} a {A1}, dónde se acumulan y qué cambia donde se actúa.")
+    d = (f"Què va passar amb els sinistres de bici i patinet a València de {A0} a {A1}, on s'acumulen i què canvia on s'actua.",
+         f"Qué pasó con los siniestros de bici y patinete en València de {A0} a {A1}, dónde se acumulan y qué cambia donde se actúa.")
     pasos = [("inici", S.NOM["inici"]), ("informes", S.NOM["informes"]), (None, (f"Informe {A1}", f"Informe {A1}"))]
     S.escribir(BUILD / "informe/2025/index.html", S.pagina("informe", "informe/2025/", R_, t, d, cuerpo, INFO, pasos, "og/informe.png"))
     # índice de ediciones
@@ -1354,7 +1344,7 @@ def p_informe():
           f'<p class="nota" style="margin:6px 0 0">{T(f"Dades de {PER}. Versió del {fecha(INFO["version"])} (edició en preparació; es congelarà en publicar-se).", f"Datos de {PER}. Versión del {fecha(INFO["version"])} (edición en preparación; se congelará al publicarse).")}</p></li></ul>'
           f'<p class="nota" style="margin-top:14px"><a href="{R2}metode/#informes">{T("Com es fan i es congelen els informes →", "Cómo se hacen y se congelan los informes →")}</a></p>')
     t2 = ("Informes · " + S.MARCA[0], "Informes · " + S.MARCA[1])
-    d2 = ("Informes anuals de l'observatori sobre els accidents de bici i patinet a València.", "Informes anuales del observatorio sobre los accidentes de bici y patinete en València.")
+    d2 = ("Informes anuals de l'observatori sobre els sinistres de bici i patinet a València.", "Informes anuales del observatorio sobre los siniestros de bici y patinete en València.")
     S.escribir(BUILD / "informe/index.html", S.pagina("informe", "informe/", R2, t2, d2, c2, INFO, [("inici", S.NOM["inici"]), (None, S.NOM["informes"])], "og/informe.png"))
 
 
@@ -1406,7 +1396,7 @@ def p_dm(pag):
         toc_viejo = f'<p>{T("El mètode, tema a tema", "El método, tema a tema")}</p><ol id="toc"></ol>'
     if pag == "sobre":
         qui = (f'<section class="dades-sec" id="qui"><h2>{T("Qui som", "Quiénes somos")}</h2>'
-               f'<p>{T("L&#39;Observatori de la bici i el patinet de València és una iniciativa ciutadana independent. Seguix amb les dades obertes de l&#39;Ajuntament on passen els accidents amb bici i patinet, què fa l&#39;Ajuntament per a reduir-los, on ho fa i què hi canvia. No depén de l&#39;Ajuntament, que no participa en aquest treball ni l&#39;avala.", "El Observatorio de la bici y el patinete de València es una iniciativa ciudadana independiente. Sigue con los datos abiertos del Ayuntamiento dónde ocurren los accidentes con bici y patinete, qué hace el Ayuntamiento para reducirlos, dónde lo hace y qué cambia allí. No depende del Ayuntamiento, que no participa en este trabajo ni lo avala.")}</p>'
+               f'<p>{T("L&#39;Observatori de la bici i el patinet de València és una iniciativa ciutadana independent. Seguix amb les dades obertes de l&#39;Ajuntament on passen els sinistres amb bici i patinet, què fa l&#39;Ajuntament per a reduir-los, on ho fa i què hi canvia. No depén de l&#39;Ajuntament, que no participa en aquest treball ni l&#39;avala.", "El Observatorio de la bici y el patinete de València es una iniciativa ciudadana independiente. Sigue con los datos abiertos del Ayuntamiento dónde ocurren los siniestros con bici y patinete, qué hace el Ayuntamiento para reducirlos, dónde lo hace y qué cambia allí. No depende del Ayuntamiento, que no participa en este trabajo ni lo avala.")}</p>'
                f'<p>{T("Per a qualsevol cosa, escriu-nos a", "Para cualquier cosa, escríbenos a")} <a href="mailto:{S.CORREU}">{S.CORREU}</a>.</p></section>')
         toc.insert(0, ("qui", ("Qui som", "Quiénes somos")))
         tipos = {"datos": ("Dades", "Datos"), "metode": ("Mètode", "Método"), "web": ("Web", "Web")}
@@ -1455,10 +1445,10 @@ def p_dm(pag):
 </script>
 '''
     marca = (TIT_DM[pag][0][0] + " · " + S.MARCA[0], TIT_DM[pag][0][1] + " · " + S.MARCA[1])
-    desc = {"dades": ("Descarrega els accidents de trànsit de València situats en el mapa, en CSV i GeoJSON amb versions: què hi ha, què no permeten saber, privacitat i com citar-ho.",
-                      "Descarga los accidentes de tráfico de València situados en el mapa, en CSV y GeoJSON con versiones: qué hay, qué no permiten saber, privacidad y cómo citarlo."),
-            "metode": ("Com situem els accidents en el mapa, com fem els llocs i els carrers, com seguim l'objectiu del Pla i les mesures de l'Ajuntament.",
-                       "Cómo situamos los accidentes en el mapa, cómo hacemos los lugares y las calles, cómo seguimos el objetivo del Plan y las medidas del Ayuntamiento."),
+    desc = {"dades": ("Descarrega els sinistres de trànsit de València situats en el mapa, en CSV i GeoJSON amb versions: què hi ha, què no permeten saber, privacitat i com citar-ho.",
+                      "Descarga los siniestros de tráfico de València situados en el mapa, en CSV y GeoJSON con versiones: qué hay, qué no permiten saber, privacidad y cómo citarlo."),
+            "metode": ("Com situem els sinistres en el mapa, com fem els llocs i els carrers, com seguim l'objectiu del Pla i les mesures de l'Ajuntament.",
+                       "Cómo situamos los siniestros en el mapa, cómo hacemos los lugares y las calles, cómo seguimos el objetivo del Plan y las medidas del Ayuntamiento."),
             "sobre": ("Qui fa l'observatori, com es manté i s'actualitza, codi obert, privacitat, accessibilitat i registre de canvis.", "Quién hace el observatorio, cómo se mantiene y actualiza, código abierto, privacidad, accesibilidad y registro de cambios.")}[pag]
     pasos = [("inici", S.NOM["inici"]), ("dades", S.NOM["dades"]), (None, TIT_DM[pag][0])] if pag != "dades" else [("inici", S.NOM["inici"]), (None, S.NOM["dades"])]
     if pag == "dades":
@@ -1467,9 +1457,9 @@ def p_dm(pag):
         # metadatos estándar del conjunto (schema.org/Dataset, que leen Google Dataset Search y los catálogos; criterio 3 de
         # las bases: «estándares abiertos y buenas prácticas»). El de los CSV del mapa; el del dataset versionado, debajo
         ds = {"@context": "https://schema.org", "@type": "Dataset",
-              "name": "Accidents amb bici i patinet a València situats en el mapa / Accidentes con bici y patinete en València situados en el mapa",
-              "description": ("Accidents de trànsit amb almenys una bici o un patinet a València, del portal de dades obertes de l'Ajuntament, "
-                              "situats en el mapa amb el carrerer municipal i agrupats en cruïlles i trams de carrer. / Accidentes de tráfico con "
+              "name": "Sinistres amb bici i patinet a València situats en el mapa / Siniestros con bici y patinete en València situados en el mapa",
+              "description": ("Sinistres de trànsit amb almenys una bici o un patinet a València, del portal de dades obertes de l'Ajuntament, "
+                              "situats en el mapa amb el carrerer municipal i agrupats en cruïlles i trams de carrer. / Siniestros de tráfico con "
                               "al menos una bici o un patinete en València, del portal de datos abiertos del Ayuntamiento, situados en el mapa "
                               "con el callejero municipal y agrupados en cruces y tramos de calle."),
               "url": f"{S.DOMINIO}/dades/", "sameAs": f"{S.DOMINIO}/mapa/",
@@ -1480,7 +1470,7 @@ def p_dm(pag):
               "creator": {"@type": "Organization", "name": "Observatori de la bici i el patinet de València", "email": S.CORREU, "url": S.DOMINIO},
               "isBasedOn": {"@type": "Dataset", "name": INFO["conjunto"], "url": "https://opendata.vlci.valencia.es",
                             "creator": {"@type": "Organization", "name": "Ajuntament de València"}},
-              "keywords": ["seguretat viària", "seguridad vial", "bicicleta", "patinet elèctric", "VMP", "accidents", "València", "dades obertes"],
+              "keywords": ["seguretat viària", "seguridad vial", "bicicleta", "patinet elèctric", "VMP", "sinistres", "València", "dades obertes"],
               "variableMeasured": ["data i hora", "vehicles implicats", "gravetat", "factors concurrents", "coordenades (WGS 84)"]}
         css += '<script type="application/ld+json">' + json.dumps(ds, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
         # el dataset geolocalizado versionado (pendiente 74; scripts/exportar_dataset.py), con sus ficheros como «distribution»
@@ -1488,9 +1478,9 @@ def p_dm(pag):
         if vs:
             u = vs[0]; F = u["ficheros"]
             dg = {"@context": "https://schema.org", "@type": "Dataset",
-                  "name": "Accidents de trànsit de València geolocalitzats / Accidentes de tráfico de València geolocalizados",
-                  "description": (f"Tots els accidents de trànsit del portal de dades obertes de l'Ajuntament de València ({A0}-{A1}), situats en el mapa amb el "
-                                  "carrerer municipal, amb el mètode i la incertesa de cada posició. / Todos los accidentes de tráfico del portal de datos "
+                  "name": "Sinistres de trànsit de València geolocalitzats / Siniestros de tráfico de València geolocalizados",
+                  "description": (f"Tots els sinistres de trànsit del portal de dades obertes de l'Ajuntament de València ({A0}-{A1}), situats en el mapa amb el "
+                                  "carrerer municipal, amb el mètode i la incertesa de cada posició. / Todos los siniestros de tráfico del portal de datos "
                                   f"abiertos del Ayuntamiento de València ({A0}-{A1}), situados en el mapa con el callejero municipal, con el método y la "
                                   "incertidumbre de cada posición."),
                   "url": f"{S.DOMINIO}/dades/#accidents-geo", "version": u["version"], "datePublished": u["fecha"],
@@ -1524,7 +1514,7 @@ def p_indice(clase):
     R_ = "../"
     fs = [f for f in FICHAS if f[0] == clase]
     tot = len(fs)
-    acc = lambda n, l: (f"{num(n)} accident" + ("" if n == 1 else "s")) if l == "va" else (f"{num(n)} accidente" + ("" if n == 1 else "s"))
+    acc = lambda n, l: (f"{num(n)} sinistre" + ("" if n == 1 else "s")) if l == "va" else (f"{num(n)} siniestro" + ("" if n == 1 else "s"))
     li = lambda f, l: f'<li><a href="{f[1]}/">{ESC(f[2] if l == "va" else f[3])}</a><b>{acc(f[4], l)}</b></li>'
     bloques = []
     for l in ("va", "es"):
@@ -1550,21 +1540,21 @@ def p_indice(clase):
     ctrl = (f'<div class="idx-ctrl" data-indice data-orden-def="{d_ord}"><label><span class="sr">{T("Filtra", "Filtrar")}</span>'
             f'<input type="search" autocomplete="off" placeholder="Filtra per nom" data-ph-va="Filtra per nom" data-ph-es="Filtrar por nombre"></label>'
             f'<span role="group" aria-label="Ordena / Ordenar"><button class="chip" type="button" data-orden="nom" aria-pressed="{str(d_ord == "nom").lower()}">{T("Per nom", "Por nombre")}</button> '
-            f'<button class="chip" type="button" data-orden="n" aria-pressed="{str(d_ord == "n").lower()}">{T("Per accidents", "Por accidentes")}</button></span>'
+            f'<button class="chip" type="button" data-orden="n" aria-pressed="{str(d_ord == "n").lower()}">{T("Per sinistres", "Por siniestros")}</button></span>'
             f'<span class="cuenta" aria-live="polite" data-va="{{n}} de {tot}" data-es="{{n}} de {tot}">{tot}</span></div>')
     mn = META["min_ficha"]
     if clase == "lloc":
         h1 = T("Tots els llocs amb fitxa", "Todos los lugares con ficha")
-        sub = T(f"Les {tot} cruïlles, places i trams de carrer amb {mn} accidents o més amb bici o patinet de {A0} a {A1}. Comptem cada cruïlla amb 30 metres al voltant.", f"Los {tot} cruces, plazas y tramos de calle con {mn} accidentes o más con bici o patinete de {A0} a {A1}. Contamos cada cruce con 30 metros alrededor.")
-        t = ("Llocs amb accidents de bici i patinet · " + S.MARCA[0], "Lugares con accidentes de bici y patinete · " + S.MARCA[1])
-        d = (f"Llista dels {tot} llocs de València amb {mn} accidents o més amb bici o patinet ({PER}), amb la seua fitxa.", f"Lista de los {tot} lugares de València con {mn} accidentes o más con bici o patinete ({PER}), con su ficha.")
+        sub = T(f"Les {tot} cruïlles, places i trams de carrer amb {mn} sinistres o més amb bici o patinet de {A0} a {A1}. Comptem cada cruïlla amb 30 metres al voltant.", f"Los {tot} cruces, plazas y tramos de calle con {mn} siniestros o más con bici o patinete de {A0} a {A1}. Contamos cada cruce con 30 metros alrededor.")
+        t = ("Llocs amb sinistres de bici i patinet · " + S.MARCA[0], "Lugares con siniestros de bici y patinete · " + S.MARCA[1])
+        d = (f"Llista dels {tot} llocs de València amb {mn} sinistres o més amb bici o patinet ({PER}), amb la seua fitxa.", f"Lista de los {tot} lugares de València con {mn} siniestros o más con bici o patinete ({PER}), con su ficha.")
     else:
         h1 = T("Tots els carrers amb fitxa", "Todas las calles con ficha")
-        sub = T(f"Els {tot} carrers amb {mn} accidents o més amb bici o patinet de {A0} a {A1}, segons l'adreça escrita en el comunicat de la policia. Un accident en una cruïlla compta en els dos carrers.", f"Las {tot} calles con {mn} accidentes o más con bici o patinete de {A0} a {A1}, según la dirección escrita en el parte de la policía. Un accidente en un cruce cuenta en las dos calles.")
-        t = ("Carrers amb accidents de bici i patinet · " + S.MARCA[0], "Calles con accidentes de bici y patinete · " + S.MARCA[1])
-        d = (f"Llista dels {tot} carrers de València amb {mn} accidents o més amb bici o patinet ({PER}), amb la seua fitxa.", f"Lista de las {tot} calles de València con {mn} accidentes o más con bici o patinete ({PER}), con su ficha.")
+        sub = T(f"Els {tot} carrers amb {mn} sinistres o més amb bici o patinet de {A0} a {A1}, segons l'adreça escrita en el comunicat de la policia. Un sinistre en una cruïlla compta en els dos carrers.", f"Las {tot} calles con {mn} siniestros o más con bici o patinete de {A0} a {A1}, según la dirección escrita en el parte de la policía. Un siniestro en un cruce cuenta en las dos calles.")
+        t = ("Carrers amb sinistres de bici i patinet · " + S.MARCA[0], "Calles con siniestros de bici y patinete · " + S.MARCA[1])
+        d = (f"Llista dels {tot} carrers de València amb {mn} sinistres o més amb bici o patinet ({PER}), amb la seua fitxa.", f"Lista de las {tot} calles de València con {mn} siniestros o más con bici o patinete ({PER}), con su ficha.")
     cuerpo = (f'<h1 class="h1-pag">{h1}</h1><p class="sub">{sub}</p>'
-              f'<p class="nota">{T("Són llocs amb accidents registrats, no un índex de risc: no sabem quanta gent hi passa.", "Son lugares con accidentes registrados, no un índice de riesgo: no sabemos cuánta gente pasa.")} '
+              f'<p class="nota">{T("Són llocs amb sinistres registrats, no un índex de risc: no sabem quanta gent hi passa.", "Son lugares con siniestros registrados, no un índice de riesgo: no sabemos cuánta gente pasa.")} '
               f'<a href="{R_}dades/#fitxes">{T("Com fem les fitxes →", "Cómo hacemos las fichas →")}</a></p>{ctrl}{"".join(bloques)}')
     pasos = [("inici", S.NOM["inici"]), ("mapa", S.NOM["mapa"]), (None, S.NOM[clase])]
     S.escribir(BUILD / clase / "index.html", S.pagina("mapa", f"{clase}/", R_, t, d, cuerpo, INFO, pasos, "og/observatori.png"))

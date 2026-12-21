@@ -337,8 +337,8 @@ const volverY=()=>{ if (tocado) return; const h=location.hash.length>1&&document
 const T = {
 va:{
 fac:{prio:"No respectar la prioritat",dist:"Distracció",via:"Estat de la via",vel:"Velocitat inadequada"},
-fac_any:(a,n)=>`Només ${a} (${n} ${n===1?"accident":"accidents"}): abans, en un de cada tres comunicats no hi consta cap motiu.`,
-fac_pocs:a=>`En ${a} hi va haver massa pocs accidents ací per a comparar els motius amb la ciutat.`,
+fac_any:(a,n)=>`Només ${a} (${n} ${n===1?"sinistre":"sinistres"}): abans, en un de cada tres comunicats no hi consta cap motiu.`,
+fac_pocs:a=>`En ${a} hi va haver massa pocs sinistres ací per a comparar els motius amb la ciutat.`,
 fr:["0-7 h","7-10 h","10-14 h","14-17 h","17-21 h","21-24 h"],ciutat:"mitjana de la ciutat",
 lab:(x)=>`${x} % en dies feiners`,cb:(m)=>m<=15?"Carril bici al mateix punt":`Carril bici a ${m} m`,
 inclou:"Encreuaments inclosos",t_ult:(a,n)=>`Tipus en ${a} (${n} sinistres)`,
@@ -352,7 +352,7 @@ acc3:"Funciona? <span aria-hidden=\"true\">→</span>",acc3_s:"{fun}",
 fun0:"<b>{nb}</b> sinistres amb bici o patinet en {ab}. El Pla demana reduir-los a la meitat per a {ameta}: amb {ab} com a base, <b>{meta}</b>. Les dades de {apend} encara no estan publicades.",
 fun_ev:"<b>{t1}</b> sinistres amb bici o patinet en {a1}: <b>{jult}</b>. El Pla demana reduir-los a la meitat per a {ameta}: amb {ab} com a base ({nb}), la meta és <b>{meta}</b>.",
 comp:"Compartir",comp_aria:"Compartir l'enllaç a aquesta fitxa",comp_neg:"lloc amb més sinistres amb bici i patinet a València",comp_uso:"punt de comptatge del carril bici a València",
-sin_res:q=>`No hi ha res amb «${q}» en el mapa. Només hi ha fitxa dels llocs i carrers amb 5 accidents o més; prova amb un altre nom o mou el mapa fins a la zona.`,
+sin_res:q=>`No hi ha res amb «${q}» en el mapa. Només hi ha fitxa dels llocs i carrers amb 5 sinistres o més; prova amb un altre nom o mou el mapa fins a la zona.`,
 copiat:"Enllaç copiat",copia_no:"No s'ha pogut copiar: copia l'adreça del navegador",
 h_lista:"Què hi ha passat",th:["Data","Vehicles","Tipus ({tany})","Gravetat"],
 ey_meta:"Indicador de l'acció 3.2.2 del Pla Director de Seguretat Viària 2026-2030",
@@ -375,8 +375,8 @@ d2_t:"Limitacions",
 d3_t:"Mètode"},
 es:{
 fac:{prio:"No respetar la prioridad",dist:"Distracción",via:"Estado de la vía",vel:"Velocidad inadecuada"},
-fac_any:(a,n)=>`Solo ${a} (${n} ${n===1?"accidente":"accidentes"}): antes, en uno de cada tres partes no consta ningún motivo.`,
-fac_pocs:a=>`En ${a} hubo demasiado pocos accidentes aquí para comparar los motivos con la ciudad.`,
+fac_any:(a,n)=>`Solo ${a} (${n} ${n===1?"siniestro":"siniestros"}): antes, en uno de cada tres partes no consta ningún motivo.`,
+fac_pocs:a=>`En ${a} hubo demasiado pocos siniestros aquí para comparar los motivos con la ciudad.`,
 
 fr:["0-7 h","7-10 h","10-14 h","14-17 h","17-21 h","21-24 h"],ciutat:"media de la ciudad",
 lab:(x)=>`${x} % en días laborables`,cb:(m)=>m<=15?"Carril bici en el mismo punto":`Carril bici a ${m} m`,
@@ -391,7 +391,7 @@ acc3:"¿Funciona? <span aria-hidden=\"true\">→</span>",acc3_s:"{fun}",
 fun0:"<b>{nb}</b> siniestros con bici o patinete en {ab}. El Plan pide reducirlos a la mitad para {ameta}: con {ab} como base, <b>{meta}</b>. Los datos de {apend} aún no están publicados.",
 fun_ev:"<b>{t1}</b> siniestros con bici o patinete en {a1}: <b>{jult}</b>. El Plan pide reducirlos a la mitad para {ameta}: con {ab} como base ({nb}), la meta es <b>{meta}</b>.",
 comp:"Compartir",comp_aria:"Compartir el enlace a esta ficha",comp_neg:"lugar con más siniestros con bici y patinete en València",comp_uso:"punto de conteo del carril bici en València",
-sin_res:q=>`No hay nada con «${q}» en el mapa. Solo hay ficha de los lugares y calles con 5 accidentes o más; prueba con otro nombre o mueve el mapa hasta la zona.`,
+sin_res:q=>`No hay nada con «${q}» en el mapa. Solo hay ficha de los lugares y calles con 5 siniestros o más; prueba con otro nombre o mueve el mapa hasta la zona.`,
 copiat:"Enlace copiado",copia_no:"No se ha podido copiar: copia la dirección del navegador",
 h_lista:"Qué ha pasado",th:["Fecha","Vehículos","Tipo ({tany})","Gravedad"],
 ey_meta:"Indicador de la acción 3.2.2 del Plan Director de Seguridad Vial 2026-2030",
@@ -649,7 +649,7 @@ csv_uso_nota:"no es filtra (el model compara tots els anys amb dades de trànsit
 csv_font:(c,d)=>`Font: Ajuntament de València - Dades Obertes (opendata.vlci.valencia.es), conjunt ${c}, obtingut el ${d}, i punts de comptatge del carril bici de Mobilitat. Dades modificades per l'observatori: els sinistres se situen en el mapa amb el carrerer. L'Ajuntament de València no participa en aquest treball ni l'avala.`,
 csv_lic:(v)=>`Llicència: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Cita: Observatori de la bici i el patinet de València, versió ${v}.`,
 csv_avis:"Sense dades de les persones implicades. Està prohibit reidentificar persones creuant aquestes dades amb altres fonts (política d'ús del portal de dades obertes de València).",
-csv_fmt:"Format: CSV estàndard (RFC 4180), separat per comes, UTF-8, dates ISO 8601 (AAAA-MM-DDThh:mm), coordenades WGS 84 (EPSG:4326) amb punt decimal; data, hora, adreça i factors són els del portal per a cada accident; les coordenades les ha situades l'observatori a partir de l'adreça (la cruïlla o el número de portal citat en el comunicat, no un domicili).",
+csv_fmt:"Format: CSV estàndard (RFC 4180), separat per comes, UTF-8, dates ISO 8601 (AAAA-MM-DDThh:mm), coordenades WGS 84 (EPSG:4326) amb punt decimal; data, hora, adreça i factors són els del portal per a cada sinistre; les coordenades les ha situades l'observatori a partir de l'adreça (la cruïlla o el número de portal citat en el comunicat, no un domicili).",
 csv_cols:"Columnes",
 csv_mes:"Més dades i mètode",
 csv_llegiu:"LLEGIU-ME.txt",
@@ -689,7 +689,7 @@ csv_uso_nota:"no se filtra (el modelo compara todos los años con datos de tráf
 csv_font:(c,d)=>`Fuente: Ajuntament de València - Dades Obertes (opendata.vlci.valencia.es), conjunto ${c}, obtenido el ${d}, y puntos de conteo del carril bici de Movilidad. Datos modificados por el observatorio: los siniestros se sitúan en el mapa con el callejero. El Ajuntament de València no participa en este trabajo ni lo avala.`,
 csv_lic:(v)=>`Licencia: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Cita: Observatorio de la bici y el patinete de València, versión ${v}.`,
 csv_avis:"Sin datos de las personas implicadas. Está prohibido reidentificar personas cruzando estos datos con otras fuentes (política de uso del portal de datos abiertos de València).",
-csv_fmt:"Formato: CSV estándar (RFC 4180), separado por comas, UTF-8, fechas ISO 8601 (AAAA-MM-DDThh:mm), coordenadas WGS 84 (EPSG:4326) con punto decimal; fecha, hora, dirección y factores son los del portal para cada accidente; las coordenadas las ha situado el observatorio a partir de la dirección (el cruce o el número de portal citado en el comunicado, no un domicilio).",
+csv_fmt:"Formato: CSV estándar (RFC 4180), separado por comas, UTF-8, fechas ISO 8601 (AAAA-MM-DDThh:mm), coordenadas WGS 84 (EPSG:4326) con punto decimal; fecha, hora, dirección y factores son los del portal para cada siniestro; las coordenadas las ha situado el observatorio a partir de la dirección (el cruce o el número de portal citado en el comunicado, no un domicilio).",
 csv_cols:"Columnas",
 csv_mes:"Más datos y método",
 csv_llegiu:"LEEME.txt",
@@ -1192,7 +1192,7 @@ function apiladas(vy, lab){
   return s;
 }
 // nombres como los escribe una persona (window.NOMS: nombre de los datos → [va, es], de scripts/nombres.py)
-// tipo de accidente del portal (en castellano y en mayúsculas): en valenciano, traducido; en castellano, en minúsculas
+// tipo de siniestro del portal (en castellano y en mayúsculas): en valenciano, traducido; en castellano, en minúsculas
 const TIPO_VA={"ALCANCE":"xoc per darrere","ATROPELLO A ANIMAL":"atropellament d'un animal","ATROPELLO A PERSONA":"atropellament d'una persona","CAÍDA":"caiguda",
   "CHOQUE CONTRA OBSTÁCULO O ELEMENTO DE LA VÍA":"xoc contra un obstacle o un element de la via","COLISIÓN FRONTAL":"col·lisió frontal",
   "COLISIÓN FRONTOLATERAL":"col·lisió frontolateral","COLISIÓN LATERAL":"col·lisió lateral","COLISIÓN MÚLTIPLE":"col·lisió múltiple","OTROS, VMP":"altres (patinet)"};

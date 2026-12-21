@@ -6,7 +6,7 @@ Lo llama `make comprobar` después de comprobar.py. Termina con 1 si hay algún 
 - Recursos con SRI que existen y coinciden; solo scripts de este origen o de cdnjs (MapLibre); ninguna hoja externa.
 - Enlaces internos que existen (carpeta con index.html o fichero) y anclas de la misma página que existen.
 - Nada interno en el texto público: notas de boceto, líneas de pdsv.txt, nombres de scripts, «Preguntar…».
-- Cifras = datos: accidentes del último año, medidas del Plan, fichas de los índices (SQLite).
+- Cifras = datos: siniestros del último año, medidas del Plan, fichas de los índices (SQLite).
 
 Uso: .venv/bin/python -I scripts/comprobar_sitio.py"""
 import base64, hashlib, json, re, sqlite3, sys
@@ -146,7 +146,7 @@ con = sqlite3.connect(ROOT / "data/processed/observatorio.sqlite")
 fich = dict(con.execute("SELECT clase, COUNT(*) FROM ficha GROUP BY clase").fetchall())
 num = lambda n: f"{n:,}".replace(",", ".")
 mal = []
-if f'<span class="tc-cifra">{num(R["tot"][-1])}</span>' not in TXT["index.html"]: mal.append(f"portada: {R['tot'][-1]} accidentes en {R['anys'][-1]}")
+if f'<span class="tc-cifra">{num(R["tot"][-1])}</span>' not in TXT["index.html"]: mal.append(f"portada: {R['tot'][-1]} siniestros en {R['anys'][-1]}")
 if f'<p class="tc-cifra">{P["n"]}</p>' not in TXT["ajuntament/index.html"]: mal.append(f"Ayuntamiento: {P['n']} medidas")
 for e, n in P["por_estado"].items():
     if f'data-f="{e}"' not in TXT["ajuntament/index.html"] or f'<span class="cifra">{n}</span>' not in TXT["ajuntament/index.html"]: mal.append(f"Ayuntamiento: {e} = {n}")
@@ -157,7 +157,7 @@ for c in ("lloc", "carrer"):
     va = re.search(r'<div data-l="va"><div data-lista="nom"[^>]*>(.*?)</div><div data-lista', t, re.S)
     n = len(re.findall(r"<li><a href=\"[a-z0-9-]+/\">", va.group(1))) if va else -1
     if n != fich.get(c): mal.append(f"índice {c}: {n} en la lista, {fich.get(c)} fichas en la base")
-nota("ERROR" if mal else "OK", f"cifras: {mal}" if mal else f"cifras = datos: {R['tot'][-1]} accidentes en {R['anys'][-1]}, {P['n']} medidas y su reparto, "
+nota("ERROR" if mal else "OK", f"cifras: {mal}" if mal else f"cifras = datos: {R['tot'][-1]} siniestros en {R['anys'][-1]}, {P['n']} medidas y su reparto, "
      f"{fich.get('lloc')} lugares y {fich.get('carrer')} calles en los índices")
 
 # avisos ciudadanos (data/processed/avisos_ciudadanos.csv): campos, fechas, resultado, fuente si se incorporó, sin datos

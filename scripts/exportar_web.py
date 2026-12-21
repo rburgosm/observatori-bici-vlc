@@ -91,7 +91,7 @@ s["h"] = s.fecha.dt.hour
 FR = [0, 7, 10, 14, 17, 21, 24]
 s["fr"] = pd.cut(s.h, FR, right=False, labels=False)
 s["lab"] = s.fecha.dt.day_of_week < 5
-# tipo de accidente: el campo solo es fiable desde 2025 (vacío en el 65 %, 69 % y 34 % de 2022 a 2024); se muestra el del último año, no una suma
+# tipo de siniestro: el campo solo es fiable desde 2025 (vacío en el 65 %, 69 % y 34 % de 2022 a 2024); se muestra el del último año, no una suma
 TIPO_AÑO = _ULT
 def perfil(d):
     n = len(d)

@@ -213,7 +213,7 @@ def pagina(D, f, slug_lloc, slug_carrer, ref, ejes_idx):
     por = {a: [sum(s["año"] == a and s["v"] == c for s in ss) for c in "bpa"] for a in A}
     P = perfil(ss)
     con_pt = [s for s in ss if s["lon"] is not None]
-    # minimapa: accidentes agrupados por punto y vehículo; calles del callejero alrededor (la de la ficha resaltada)
+    # minimapa: siniestros agrupados por punto y vehículo; calles del callejero alrededor (la de la ficha resaltada)
     g = collections.Counter((round(s["lon"], 5), round(s["lat"], 5), s["v"]) for s in con_pt)
     pts = [[lo, la, v, k] for (lo, la, v), k in sorted(g.items())]
     xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
@@ -225,7 +225,7 @@ def pagina(D, f, slug_lloc, slug_carrer, ref, ejes_idx):
         mx_ = 0.005           # 07/11/2026: unos 400 m alrededor, para que el minimapa tenga contexto (maxZoom 15,6 en fichas.js)
         caja = shapely.box(bbox[0][0] - mx_, bbox[0][1] - mx_ * .8, bbox[1][0] + mx_, bbox[1][1] + mx_ * .8)
         ejes, arbol = ejes_idx
-        # calle: solo ella y las que la cruzan en las direcciones de sus accidentes (una avenida cruza media ciudad)
+        # calle: solo ella y las que la cruzan en las direcciones de sus siniestros (una avenida cruza media ciudad)
         cerca = {cv for s in ss for cv, _ in D["via_de"][s["id"]]} if f["clase"] == "carrer" else None
         for i in arbol.query(caja):
             cv, geom = ejes[i]
@@ -236,12 +236,12 @@ def pagina(D, f, slug_lloc, slug_carrer, ref, ejes_idx):
             calles["features"].append({"type": "Feature", "properties": {"s": sel}, "geometry": geojson(gg, 0.00002)})
     url = {"lloc": f"{DOMINIO}/lloc/{f['slug']}/", "carrer": f"{DOMINIO}/carrer/{f['slug']}/"}[f["clase"]]
     per = f"{a0}-{a1}"
-    titulo = {"va": f"{nom['va']}: {n} accidents amb bici o patinet ({per}) · Observatori de la bici i el patinet",
-              "es": f"{nom['es']}: {n} accidentes con bici o patinete ({per}) · Observatorio de la bici y el patinete"}
-    desc = {"va": f"{n} accidents amb bici o patinet de {a0} a {a1} " + (f"en {N.con_articulo(nom['va'], 'va')}" if f["clase"] == "carrer" else f"en aquest lloc de València") +
-                  ", segons les dades obertes de l'Ajuntament. Llocs amb molts accidents, sense dades d'ús: no és un índex de risc.",
-            "es": f"{n} accidentes con bici o patinete de {a0} a {a1} " + (f"en {N.con_articulo(nom['es'], 'es')}" if f["clase"] == "carrer" else "en este lugar de València") +
-                  ", según los datos abiertos del Ayuntamiento. Lugares con muchos accidentes, sin datos de uso: no es un índice de riesgo."}
+    titulo = {"va": f"{nom['va']}: {n} sinistres amb bici o patinet ({per}) · Observatori de la bici i el patinet",
+              "es": f"{nom['es']}: {n} siniestros con bici o patinete ({per}) · Observatorio de la bici y el patinete"}
+    desc = {"va": f"{n} sinistres amb bici o patinet de {a0} a {a1} " + (f"en {N.con_articulo(nom['va'], 'va')}" if f["clase"] == "carrer" else f"en aquest lloc de València") +
+                  ", segons les dades obertes de l'Ajuntament. Llocs amb molts sinistres, sense dades d'ús: no és un índex de risc.",
+            "es": f"{n} siniestros con bici o patinete de {a0} a {a1} " + (f"en {N.con_articulo(nom['es'], 'es')}" if f["clase"] == "carrer" else "en este lugar de València") +
+                  ", según los datos abiertos del Ayuntamiento. Lugares con muchos siniestros, sin datos de uso: no es un índice de riesgo."}
     datos = {"titulo": titulo, "url": url, "pts": pts, "bbox": bbox, "calles": calles,
              "zona": geojson(zona, 0.000005) if zona is not None else None}
     mains = []
@@ -251,26 +251,26 @@ def pagina(D, f, slug_lloc, slug_carrer, ref, ejes_idx):
         if f["clase"] == "lloc":
             tipo = T("Cruïlla", "Cruce") if L["tipo"] == "nudo" else T("Tram de carrer", "Tramo de calle")
             if L["plaza"] and L["nom"].startswith("PL ") and " cruce " not in L["nom"]: tipo = T("Plaça o glorieta", "Plaza o glorieta")
-            top = (f'<span class="tipo top">{T("Un dels 30 llocs amb més accidents de València", "Uno de los 30 lugares con más accidentes de València")} · n.º {L["rank"]}</span> '
+            top = (f'<span class="tipo top">{T("Un dels 30 llocs amb més sinistres de València", "Uno de los 30 lugares con más siniestros de València")} · n.º {L["rank"]}</span> '
                    if L["en_top30"] else "")
             ca = D["cob_any"]; a_0, a_1 = min(ca), max(ca)
             nota_puesto = (f'<p class="nota" style="margin:8px 0 0">' + T(
-                f"El lloc en la llista té en compte que els primers anys es van poder situar en el mapa menys accidents ({round(100 * ca[a_0])} de cada 100 en {a_0} i {round(100 * ca[a_1])} en {a_1}): els d'aquells anys compten una mica més. Per això un lloc amb menys accidents pot anar per davant d'un altre amb més.",
-                f"El puesto tiene en cuenta que en los primeros años se pudieron situar en el mapa menos accidentes ({round(100 * ca[a_0])} de cada 100 en {a_0} y {round(100 * ca[a_1])} en {a_1}): los de esos años cuentan un poco más. Por eso un lugar con menos accidentes puede ir por delante de otro con más.") + "</p>"
+                f"El lloc en la llista té en compte que els primers anys es van poder situar en el mapa menys sinistres ({round(100 * ca[a_0])} de cada 100 en {a_0} i {round(100 * ca[a_1])} en {a_1}): els d'aquells anys compten una mica més. Per això un lloc amb menys sinistres pot anar per davant d'un altre amb més.",
+                f"El puesto tiene en cuenta que en los primeros años se pudieron situar en el mapa menos siniestros ({round(100 * ca[a_0])} de cada 100 en {a_0} y {round(100 * ca[a_1])} en {a_1}): los de esos años cuentan un poco más. Por eso un lugar con menos siniestros puede ir por delante de otro con más.") + "</p>"
                 if L["en_top30"] else "")
             cab_tipo = f'{top}<span class="tipo">{tipo}</span>'
         else:
             cab_tipo = f'<span class="tipo">{T("Fitxa de carrer", "Ficha de calle")}</span>'
         o.append('<div class="ficha-cab"><div>' + cab_tipo + f'<h1>{re.sub(r"(\d)-(\d)", "\\1\u2011\\2", ESC(nom[l]))}</h1>' + (nota_puesto if f["clase"] == "lloc" else ""))
-        o.append(f'<div class="grande"><span class="cifra">{mil(n)}</span><p class="etq">{T("accidents amb bici o patinet", "accidentes con bici o patinete")} {T("de", "de")} {a0} {T("a", "a")} {a1}</p></div>')
+        o.append(f'<div class="grande"><span class="cifra">{mil(n)}</span><p class="etq">{T("sinistres amb bici o patinet", "siniestros con bici o patinete")} {T("de", "de")} {a0} {T("a", "a")} {a1}</p></div>')
         o.append('<div class="mix" aria-hidden="true">' + "".join(f'<i style="flex:{x};background:var(--{c})"></i>' for x, c in zip(mix, ("bici", "pat", "amb")) if x) + "</div>")
         cn = lambda x: str(x) if x else T("Cap", "Ninguno")
         o.append(f'<div class="ley" style="margin:0"><span><i class="pt b"></i>{cn(mix[0])} {T("només amb bici", "solo con bici")}</span>'
                  f'<span><i class="pt p"></i>{cn(mix[1])} {T("només amb patinet", "solo con patinete")}</span>'
                  f'<span><i class="pt a"></i>{cn(mix[2])} {T("amb bici i patinet alhora", "con bici y patinete a la vez")}</span></div>')
         if f["clase"] == "lloc":
-            o.append(f'<p class="aviso-exp nota">' + (T("És un lloc amb molts accidents, no un índex de risc: no sabem quantes bicis i patinets hi passen.", "Es un lugar con muchos accidentes, no un índice de riesgo: no sabemos cuántas bicis y patinetes pasan por él.")
-                     if L["en_top30"] else T("És un lloc amb accidents registrats, no un índex de risc: no sabem quantes bicis i patinets hi passen.", "Es un lugar con accidentes registrados, no un índice de riesgo: no sabemos cuántas bicis y patinetes pasan por él.")) + '</p>')
+            o.append(f'<p class="aviso-exp nota">' + (T("És un lloc amb molts sinistres, no un índex de risc: no sabem quantes bicis i patinets hi passen.", "Es un lugar con muchos siniestros, no un índice de riesgo: no sabemos cuántas bicis y patinetes pasan por él.")
+                     if L["en_top30"] else T("És un lloc amb sinistres registrats, no un índex de risc: no sabem quantes bicis i patinets hi passen.", "Es un lugar con siniestros registrados, no un índice de riesgo: no sabemos cuántas bicis y patinetes pasan por él.")) + '</p>')
             enl = []
             for cv in sorted({cv for s in ss for cv, _ in D["via_de"][s["id"]]}, key=lambda c: -sum(c in [x for x, _ in D["via_de"][s["id"]]] for s in ss)):
                 if cv in slug_carrer:
@@ -280,37 +280,37 @@ def pagina(D, f, slug_lloc, slug_carrer, ref, ejes_idx):
             tops = collections.Counter(s["uid"] for s in ss if s["uid"] is not None and D["lug"][s["uid"]]["en_top30"])
             if tops:
                 ls = [f'<a href="../../lloc/{slug_lloc[u]}/">{ESC(nom_lugar(D["lug"][u], l, D))}</a>' for u, _ in tops.most_common() if u in slug_lloc]
-                o.append(f'<p style="margin:14px 0 0">{T("Llocs d&#39;aquest carrer entre els 30 amb més accidents de la ciutat", "Lugares de esta calle entre los 30 con más accidentes de la ciudad")}: {" · ".join(ls)}</p>')
+                o.append(f'<p style="margin:14px 0 0">{T("Llocs d&#39;aquest carrer entre els 30 amb més sinistres de la ciutat", "Lugares de esta calle entre los 30 con más siniestros de la ciudad")}: {" · ".join(ls)}</p>')
             else:
-                o.append(f'<p style="margin:14px 0 0">{T("Cap dels seus encreuaments no està entre els 30 llocs amb més accidents. Un carrer sencer suma tots els seus trams, i els 30 són llocs solts: per això les xifres no es comparen.", "Ninguno de sus cruces está entre los 30 lugares con más accidentes. Una calle entera suma todos sus tramos, y los 30 son lugares sueltos: por eso las cifras no se comparan.")}</p>')
-            o.append(f'<p class="aviso-exp nota">{T("Un carrer llarg suma més accidents que un de curt: no vol dir que siga més perillós.", "Una calle larga suma más accidentes que una corta: no quiere decir que sea más peligrosa.")}</p>')
+                o.append(f'<p style="margin:14px 0 0">{T("Cap dels seus encreuaments no està entre els 30 llocs amb més sinistres. Un carrer sencer suma tots els seus trams, i els 30 són llocs solts: per això les xifres no es comparen.", "Ninguno de sus cruces está entre los 30 lugares con más siniestros. Una calle entera suma todos sus tramos, y los 30 son lugares sueltos: por eso las cifras no se comparan.")}</p>')
+            o.append(f'<p class="aviso-exp nota">{T("Un carrer llarg suma més sinistres que un de curt: no vol dir que siga més perillós.", "Una calle larga suma más siniestros que una corta: no quiere decir que sea más peligrosa.")}</p>')
         o.append(f'<div class="acciones"><button class="btn" type="button" data-compartir data-copiado="{T("Enllaç copiat", "Enlace copiado")}">{T("Compartir aquesta fitxa", "Compartir esta ficha")}</button></div></div>')
         # mapa
         sinpt = n - len(con_pt)
         nota_mapa = (T("Zona comptada: la cruïlla i 30 m al voltant (línia discontínua).", "Zona contada: el cruce y 30 m alrededor (línea discontinua).")
                      if f["clase"] == "lloc" and L["tipo"] == "nudo" else
-                     T("Tram comptat: la línia fosca; cada accident, al tram més pròxim.", "Tramo contado: la línea oscura; cada accidente, al tramo más cercano.")
-                     if f["clase"] == "lloc" else T("En gris fosc, el carrer; en color, els seus accidents situats en el mapa.", "En gris oscuro, la calle; en color, sus accidentes situados en el mapa."))
-        nota_mapa += " " + T("Cercle més gran = més accidents en el mateix punt.", "Círculo más grande = más accidentes en el mismo punto.")
-        if sinpt == 1: nota_mapa += " " + T("1 accident no es pot situar en el mapa (l'adreça no ho permet).", "1 accidente no se puede situar en el mapa (la dirección no lo permite).")
-        elif sinpt: nota_mapa += " " + T(f"{sinpt} accidents no es poden situar en el mapa (l'adreça no ho permet).", f"{sinpt} accidentes no se pueden situar en el mapa (la dirección no lo permite).")
+                     T("Tram comptat: la línia fosca; cada sinistre, al tram més pròxim.", "Tramo contado: la línea oscura; cada siniestro, al tramo más cercano.")
+                     if f["clase"] == "lloc" else T("En gris fosc, el carrer; en color, els seus sinistres situats en el mapa.", "En gris oscuro, la calle; en color, sus siniestros situados en el mapa."))
+        nota_mapa += " " + T("Cercle més gran = més sinistres en el mateix punt.", "Círculo más grande = más siniestros en el mismo punto.")
+        if sinpt == 1: nota_mapa += " " + T("1 sinistre no es pot situar en el mapa (l'adreça no ho permet).", "1 siniestro no se puede situar en el mapa (la dirección no lo permite).")
+        elif sinpt: nota_mapa += " " + T(f"{sinpt} sinistres no es poden situar en el mapa (l'adreça no ho permet).", f"{sinpt} siniestros no se pueden situar en el mapa (la dirección no lo permite).")
         o.append(f'<div><div class="mapa mm" role="img" aria-label="{T("Mapa", "Mapa")}: {ESC(nom[l])}">'
-                 f'<div class="mapa-sin">{T("El mapa necessita JavaScript.", "El mapa necesita JavaScript.") if pts else T("Cap accident d&#39;aquest carrer no es pot situar en el mapa.", "Ningún accidente de esta calle se puede situar en el mapa.")}</div></div>'
+                 f'<div class="mapa-sin">{T("El mapa necessita JavaScript.", "El mapa necesita JavaScript.") if pts else T("Cap sinistre d&#39;aquest carrer no es pot situar en el mapa.", "Ningún siniestro de esta calle se puede situar en el mapa.")}</div></div>'
                  f'<p class="nota" style="margin-top:6px">{nota_mapa}</p></div></div>')
         # tarjetas
         o.append('<div class="rejilla">')
         lugar_txt = T("en aquest lloc", "en este lugar") if f["clase"] == "lloc" else T("en aquest carrer", "en esta calle")
-        o.append(f'<section class="tarjeta" style="min-width:0"><h2>{T("Accidents cada any", "Accidentes cada año")}</h2><p class="intro">{T("Accidents amb bici o patinet", "Accidentes con bici o patinete")} {lugar_txt}, {a0}-{a1}</p>'
+        o.append(f'<section class="tarjeta" style="min-width:0"><h2>{T("Sinistres cada any", "Siniestros cada año")}</h2><p class="intro">{T("Sinistres amb bici o patinet", "Siniestros con bici o patinete")} {lugar_txt}, {a0}-{a1}</p>'
                  + svg_años(A, por) +
                  f'<div class="ley"><span><i class="pt b"></i>{T("Bici", "Bici")}</span><span><i class="pt p"></i>{T("Patinet", "Patinete")}</span><span><i class="pt a"></i>{T("Bici i patinet", "Bici y patinete")}</span></div>'
                  f'<p class="nota" style="margin-top:8px">{T("Amb tan pocs casos, pujar o baixar d&#39;un any a l&#39;altre pot ser casualitat.", "Con tan pocos casos, subir o bajar de un año a otro puede ser casualidad.") if n < 40 else ""} '
-                 f'{T("Des de juliol de 2024 la Policia Local registra els accidents amb un sistema nou (SIASV).", "Desde julio de 2024 la Policía Local registra los accidentes con un sistema nuevo (SIASV).")}'
-                 + (" " + T(f"A més, els primers anys es podien situar en el mapa menys accidents ({round(100 * D['cob_any'][a0])} de cada 100 en {a0} i {round(100 * D['cob_any'][a1])} en {a1}): part de la pujada pot vindre d'això.",
-                            f"Además, los primeros años se podían situar en el mapa menos accidentes ({round(100 * D['cob_any'][a0])} de cada 100 en {a0} y {round(100 * D['cob_any'][a1])} en {a1}): parte de la subida puede venir de ahí.")
+                 f'{T("Des de juliol de 2024 la Policia Local registra els sinistres amb un sistema nou (SIASV).", "Desde julio de 2024 la Policía Local registra los siniestros con un sistema nuevo (SIASV).")}'
+                 + (" " + T(f"A més, els primers anys es podien situar en el mapa menys sinistres ({round(100 * D['cob_any'][a0])} de cada 100 en {a0} i {round(100 * D['cob_any'][a1])} en {a1}): part de la pujada pot vindre d'això.",
+                            f"Además, los primeros años se podían situar en el mapa menos siniestros ({round(100 * D['cob_any'][a0])} de cada 100 en {a0} y {round(100 * D['cob_any'][a1])} en {a1}): parte de la subida puede venir de ahí.")
                     if f["clase"] == "lloc" else "")
 
-                 + (" " + T("Des de llavors la policia anota més accidents pel número de portal i menys “en la cruïlla”: una cruïlla pot perdre casos sense que hi canvie res.",
-                            "Desde entonces la policía anota más accidentes por número de portal y menos “en el cruce”: un cruce puede perder casos sin que cambie nada.")
+                 + (" " + T("Des de llavors la policia anota més sinistres pel número de portal i menys “en la cruïlla”: una cruïlla pot perdre casos sense que hi canvie res.",
+                            "Desde entonces la policía anota más siniestros por número de portal y menos “en el cruce”: un cruce puede perder casos sin que cambie nada.")
                     if f["clase"] == "lloc" and L["tipo"] == "nudo" else "") + '</p></section>')
         # con quién
         rk = ref["k"][L["tipo"]] if f["clase"] == "lloc" else ref["k"]["todo"]
@@ -319,36 +319,36 @@ def pagina(D, f, slug_lloc, slug_carrer, ref, ejes_idx):
                   else T("Resta de trams de la ciutat", "Resto de los tramos de la ciudad") if f["clase"] == "lloc" else T("Mitjana de la ciutat", "Media de la ciudad"))
         filas = [(T(va, es), P["k"][c], n, rk[c] / refn, f"{P['k'][c]} {T('de', 'de')} {n}") for c, va, es in KCAT]
         o.append(f'<section class="tarjeta" style="min-width:0"><h2>{T("Amb qui xoquen les bicis i els patinets?", "¿Con quién chocan las bicis y los patinetes?")}</h2>'
-                 f'<p class="intro">{T("Accidents", "Accidentes")} {lugar_txt}</p>'
+                 f'<p class="intro">{T("Sinistres", "Siniestros")} {lugar_txt}</p>'
                  f'<div class="ley-comp"><span><i style="height:12px;background:var(--ink)"></i>{T("Aquest lloc", "Este lugar") if f["clase"] == "lloc" else T("Aquest carrer", "Esta calle")}</span>'
                  f'<span><i style="height:7px;background:var(--mix)"></i>{et_ref} ({T("de cada 10", "de cada 10")})</span></div>' + comp(filas, "") +
                  f'<p class="nota" style="margin-top:10px">{T("«Una altra bici o un altre patinet» suma els xocs entre dues bicis, entre dos patinets i entre bici i patinet.", "«Otra bici u otro patinete» suma los choques entre dos bicis, entre dos patinetes y entre bici y patinete.")}</p>')
         if f["clase"] == "lloc" and L["pista_holm"]:
             c = L["pista_holm"]; et = dict((k, T(va, es)) for k, va, es in KCAT)[c].lower()
             x10 = de10(P["k"][c], n)[l == "es"]
-            o.append(f'<p class="revisar"><b>{T("Senyal en les dades", "Señal en los datos")}:</b> {T("ací,", "aquí,")} {x10} {T("de cada 10 accidents són amb", "de cada 10 accidentes son con")} «{et}», '
+            o.append(f'<p class="revisar"><b>{T("Senyal en les dades", "Señal en los datos")}:</b> {T("ací,", "aquí,")} {x10} {T("de cada 10 sinistres són amb", "de cada 10 siniestros son con")} «{et}», '
                      f'{T("més que en la resta de", "más que en el resto de")} {T("cruïlles", "cruces") if L["tipo"] == "nudo" else T("trams", "tramos")}. '
                      f'{T("La diferència és massa gran per a ser casualitat (prova binomial amb correcció de Holm, amb 20 casos o més). És un senyal per a mirar aquest lloc amb més detall, no un diagnòstic.", "La diferencia es demasiado grande para ser casualidad (prueba binomial con corrección de Holm, con 20 casos o más). Es una señal para mirar este lugar con más detalle, no un diagnóstico.")}</p>')
         o.append("</section>")
-        # factores: solo el último año (perfil); con menos de 5 accidentes ese año no se comparan
+        # factores: solo el último año (perfil); con menos de 5 siniestros ese año no se comparan
         rf = ref["f"]; nf = P["nf"]
         o.append(f'<section class="tarjeta" style="min-width:0"><h2>{T("Per què, segons la policia?", "¿Por qué, según la policía?")}</h2>'
-                 f'<p class="intro">{T(f"Motius que anota la policia, només en {a1}", f"Motivos que anota la policía, solo en {a1}")} ({nf} {T("accidents", "accidentes") if nf != 1 else T("accident", "accidente")})</p>')
+                 f'<p class="intro">{T(f"Motius que anota la policia, només en {a1}", f"Motivos que anota la policía, solo en {a1}")} ({nf} {T("sinistres", "siniestros") if nf != 1 else T("sinistre", "siniestro")})</p>')
         if nf >= 5:
             filas = [(T(va, es), P["f"][c], nf, rf[c], f"{P['f'][c]} {T('de', 'de')} {nf}") for c, _, va, es in FACT]
             o.append(f'<div class="ley-comp"><span><i style="height:12px;background:var(--ink)"></i>{T("Aquest lloc", "Este lugar") if f["clase"] == "lloc" else T("Aquest carrer", "Esta calle")} ({T("de cada 10", "de cada 10")})</span>'
                      f'<span><i style="height:7px;background:var(--mix)"></i>{T(f"Ciutat en {a1} (de cada 10)", f"Ciudad en {a1} (de cada 10)")}</span></div>' + comp(filas, ""))
-            if nf < 10: o.append(f'<p class="nota" style="margin-top:8px">{T("Amb tan pocs accidents, la comparació amb la ciutat diu poca cosa.", "Con tan pocos accidentes, la comparación con la ciudad dice poco.")}</p>')
+            if nf < 10: o.append(f'<p class="nota" style="margin-top:8px">{T("Amb tan pocs sinistres, la comparació amb la ciutat diu poca cosa.", "Con tan pocos siniestros, la comparación con la ciudad dice poco.")}</p>')
         else:
-            o.append(f'<p>{T(f"En {a1} hi va haver massa pocs accidents ací per a comparar els motius amb la ciutat.", f"En {a1} hubo demasiado pocos accidentes aquí para comparar los motivos con la ciudad.")}</p>')
-        o.append(f'<p class="nota" style="margin-top:10px">{T(f"Només comptem {a1}: abans, en un de cada tres comunicats no hi consta cap motiu, i els anys no es poden comparar. Un accident pot tindre diversos motius. El comunicat policial no diu qui en va tindre la culpa.", f"Solo contamos {a1}: antes, en uno de cada tres partes no consta ningún motivo, y los años no se pueden comparar. Un accidente puede tener varios motivos. El parte policial no dice quién tuvo la culpa.")}</p></section>')
+            o.append(f'<p>{T(f"En {a1} hi va haver massa pocs sinistres ací per a comparar els motius amb la ciutat.", f"En {a1} hubo demasiado pocos siniestros aquí para comparar los motivos con la ciudad.")}</p>')
+        o.append(f'<p class="nota" style="margin-top:10px">{T(f"Només comptem {a1}: abans, en un de cada tres comunicats no hi consta cap motiu, i els anys no es poden comparar. Un sinistre pot tindre diversos motius. El comunicat policial no diu qui en va tindre la culpa.", f"Solo contamos {a1}: antes, en uno de cada tres partes no consta ningún motivo, y los años no se pueden comparar. Un siniestro puede tener varios motivos. El parte policial no dice quién tuvo la culpa.")}</p></section>')
         # hora
         lab = de10(P["lab"], n); labc = de10(ref["lab"], 1)
-        o.append(f'<section class="tarjeta" style="min-width:0"><h2>{T("A quina hora?", "¿A qué hora?")}</h2><p class="intro">{T("Accidents per franja horària", "Accidentes por franja horaria")}, {a0}-{a1}</p>'
+        o.append(f'<section class="tarjeta" style="min-width:0"><h2>{T("A quina hora?", "¿A qué hora?")}</h2><p class="intro">{T("Sinistres per franja horària", "Siniestros por franja horaria")}, {a0}-{a1}</p>'
                  + svg_hora(P["fr"], ref["fr"]) +
                  f'<div class="ley-comp" style="margin-top:6px"><span><i style="height:12px;background:var(--ink)"></i>{T("Aquest lloc", "Este lugar") if f["clase"] == "lloc" else T("Aquest carrer", "Esta calle")}</span>'
                  f'<span><i style="height:0;border-top:2px dashed var(--ink2)"></i>{T("L&#39;esperable si seguira l&#39;horari de la resta de la ciutat", "Lo esperable si siguiera el horario del resto de la ciudad")}</span></div>'
-                 f'<p class="nota">{T("Ací,", "Aquí,")} {lab[l == "es"]} {T("de cada 10 accidents van ser en dia feiner. En tota la ciutat,", "de cada 10 accidentes fueron en día laborable. En toda la ciudad,")} {labc[l == "es"]} {T("de cada 10", "de cada 10")}.</p></section>')
+                 f'<p class="nota">{T("Ací,", "Aquí,")} {lab[l == "es"]} {T("de cada 10 sinistres van ser en dia feiner. En tota la ciutat,", "de cada 10 siniestros fueron en día laborable. En toda la ciudad,")} {labc[l == "es"]} {T("de cada 10", "de cada 10")}.</p></section>')
         # Plan
         ids = D["plan_lug"][f["uid"]] if f["clase"] == "lloc" else D["plan_via"][f["codvia"]]
         o.append(f'<section class="tarjeta ancho" style="min-width:0"><h2>{T("Què hi ha fet o anunciat l&#39;Ajuntament?", "¿Qué ha hecho o anunciado el Ayuntamiento?")}</h2>')
@@ -371,8 +371,8 @@ def pagina(D, f, slug_lloc, slug_carrer, ref, ejes_idx):
                  f'{T("buscarem la font oficial i, si n&#39;hi ha, ho afegirem al seguiment.", "buscaremos la fuente oficial y, si la hay, lo añadiremos al seguimiento.")}</p>')
         o.append("</section>")
         # uno a uno
-        o.append(f'<section class="tarjeta ancho" style="min-width:0"><h2>{T("Els accidents, un a un", "Los accidentes, uno a uno")}</h2>'
-                 f'<p class="intro">{T("Els més recents primer", "Los más recientes primero")} · {n}</p><div style="overflow-x:auto" tabindex="0" role="region" aria-label="{T('Els accidents, un a un', 'Los accidentes, uno a uno')}"><table class="tabla"><thead><tr>'
+        o.append(f'<section class="tarjeta ancho" style="min-width:0"><h2>{T("Els sinistres, un a un", "Los siniestros, uno a uno")}</h2>'
+                 f'<p class="intro">{T("Els més recents primer", "Los más recientes primero")} · {n}</p><div style="overflow-x:auto" tabindex="0" role="region" aria-label="{T('Els sinistres, un a un', 'Los siniestros, uno a uno')}"><table class="tabla"><thead><tr>'
                  f'<th>{T("Quan", "Cuándo")}</th><th>{T("Qui", "Quién")}</th><th>{T("On", "Dónde")}</th><th>{T("Ferits", "Heridos")}</th></tr></thead><tbody>')
         for s in ss:
             o.append(f'<tr><td>{MES[l][int(s["fecha"][5:7]) - 1]} {s["fecha"][:4]}</td><td><span class="v"><i class="pt {s["v"]}"></i>{ESC(vehiculos(s["unidades"], l))}</span></td>'
@@ -380,15 +380,15 @@ def pagina(D, f, slug_lloc, slug_carrer, ref, ejes_idx):
         o.append(f'</tbody></table></div><p class="nota" style="margin-top:8px">{T("Sense dia ni hora en aquesta llista; el mapa de la web té el detall del portal de dades obertes. El número és el del portal citat en el comunicat, no un domicili. La policia classifica els ferits, de menys a més, en lleus, de gravetat baixa i greus. Des de 2023 compta com a ferit greu qui passa més de 24 hores en l&#39;hospital: per això la gravetat no es pot comparar entre anys.", "Sin día ni hora en esta lista; el mapa de la web tiene el detalle del portal de datos abiertos. El número es el del portal citado en el parte, no un domicilio. La policía clasifica a los heridos, de menos a más, en leves, de baja gravedad y graves. Desde 2023 se cuenta como herido grave a quien pasa más de 24 horas en el hospital: por eso la gravedad no se puede comparar entre años.")}</p></section>')
         o.append("</div>")
         # cómo lo sabemos
-        metodo = (T("Comptem els accidents del portal de dades obertes que, situats amb el carrerer municipal, cauen en aquesta cruïlla o a 30 m (o, en un tram, els que tenen aquest tram com el més pròxim). ",
-                    "Contamos los accidentes del portal de datos abiertos que, situados con el callejero municipal, caen en este cruce o a 30 m (o, en un tramo, los que tienen este tramo como el más cercano). ")
+        metodo = (T("Comptem els sinistres del portal de dades obertes que, situats amb el carrerer municipal, cauen en aquesta cruïlla o a 30 m (o, en un tram, els que tenen aquest tram com el més pròxim). ",
+                    "Contamos los siniestros del portal de datos abiertos que, situados con el callejero municipal, caen en este cruce o a 30 m (o, en un tramo, los que tienen este tramo como el más cercano). ")
                   if f["clase"] == "lloc" else
-                  T("Comptem els accidents la direcció escrita dels quals és aquest carrer, en un portal o en una cruïlla (un accident en una cruïlla compta en els dos carrers). ",
-                    "Contamos los accidentes cuya dirección escrita es esta calle, en un portal o en un cruce (un accidente en un cruce cuenta en las dos calles). "))
+                  T("Comptem els sinistres la direcció escrita dels quals és aquest carrer, en un portal o en una cruïlla (un sinistre en una cruïlla compta en els dos carrers). ",
+                    "Contamos los siniestros cuya dirección escrita es esta calle, en un portal o en un cruce (un siniestro en un cruce cuenta en las dos calles). "))
         o.append(f'<details class="saber"><summary>{T("Com ho sabem", "Cómo lo sabemos")}</summary><div><p>{metodo}'
-                 f'{T("Només hi ha fitxa dels llocs i carrers amb 5 accidents o més.", "Solo hay ficha de los lugares y calles con 5 accidentes o más.")}</p>'
-                 f'<p>{(T("Són llocs amb accidents registrats: sense dades d&#39;ús (quantes bicis i patinets hi passen) no es pot dir que siguen més perillosos.", "Son lugares con accidentes registrados: sin datos de uso (cuántas bicis y patinetes pasan) no se puede decir que sean más peligrosos.") if f["clase"] == "lloc" else T("Són carrers amb accidents registrats: sense dades d&#39;ús (quantes bicis i patinets hi passen) no es pot dir que siguen més perillosos.", "Son calles con accidentes registrados: sin datos de uso (cuántas bicis y patinetes pasan) no se puede decir que sean más peligrosas."))} '
-                 f'{T("El tipus d&#39;accident del portal només és fiable des de 2025 i no el fem servir ací.", "El tipo de accidente del portal solo es fiable desde 2025 y no lo usamos aquí.")}</p>'
+                 f'{T("Només hi ha fitxa dels llocs i carrers amb 5 sinistres o més.", "Solo hay ficha de los lugares y calles con 5 siniestros o más.")}</p>'
+                 f'<p>{(T("Són llocs amb sinistres registrats: sense dades d&#39;ús (quantes bicis i patinets hi passen) no es pot dir que siguen més perillosos.", "Son lugares con siniestros registrados: sin datos de uso (cuántas bicis y patinetes pasan) no se puede decir que sean más peligrosos.") if f["clase"] == "lloc" else T("Són carrers amb sinistres registrats: sense dades d&#39;ús (quantes bicis i patinets hi passen) no es pot dir que siguen més perillosos.", "Son calles con siniestros registrados: sin datos de uso (cuántas bicis y patinetes pasan) no se puede decir que sean más peligrosas."))} '
+                 f'{T("El tipus d&#39;sinistre del portal només és fiable des de 2025 i no el fem servir ací.", "El tipo de siniestro del portal solo es fiable desde 2025 y no lo usamos aquí.")}</p>'
                  f'<p><a href="../../metode/#{"lugares" if f["clase"] == "lloc" else "carrers"}">{T("Dades i mètode", "Datos y método")} →</a> · <a href="../../dades/#fitxes">{T("Com fem les fitxes", "Cómo hacemos las fichas")} →</a></p></div></details>')
         mains.append(f'<div data-l="{l}" lang="{"ca" if l == "va" else "es"}">' + "".join(o) + "</div>")
     return titulo, desc, url, datos, "\n".join(mains), nom

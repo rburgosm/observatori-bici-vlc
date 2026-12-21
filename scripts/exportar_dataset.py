@@ -37,23 +37,23 @@ BBOX = (-0.45, 39.27, -0.27, 39.57)          # término municipal de València c
 
 # columnas: (nombre, tipo Frictionless, descripción va, descripción es, unidad va, unidad es)
 COLS = [
-    ("id_portal", "integer", "Identificador de l'accident en el portal (camp _id del conjunt «Accidents de trànsit 2022-2025»). És l'únic identificador que publica el portal.",
-     "Identificador del accidente en el portal (campo _id del conjunto «Accidentes de tráfico 2022-2025»). Es el único identificador que publica el portal.", None, None),
+    ("id_portal", "integer", "Identificador del sinistre en el portal (camp _id del conjunt «Accidents de trànsit 2022-2025»). És l'únic identificador que publica el portal.",
+     "Identificador del siniestro en el portal (campo _id del conjunto «Accidentes de tráfico 2022-2025»). Es el único identificador que publica el portal.", None, None),
     ("fecha_hora", "datetime", "Data i hora (local), tal com la publica el portal. Els segons només hi són des de juliol de 2024; abans valen 00.", "Fecha y hora (local), tal como la publica el portal. Los segundos solo están desde julio de 2024; antes valen 00.", None, None),
-    ("anyo", "year", "Any de l'accident.", "Año del accidente.", None, None),
+    ("anyo", "year", "Any del sinistre.", "Año del siniestro.", None, None),
     ("gravedad", "string", "Gravetat segons el portal. No es pot comparar entre anys: des de 2023 es compta com a ferit greu qui passa més de 24 hores a l'hospital.",
      "Gravedad según el portal. No se puede comparar entre años: desde 2023 se cuenta como herido grave a quien pasa más de 24 horas en el hospital.", None, None),
-    ("tipo_accidente", "string", "Tipus d'accident segons el portal (buit si no consta). Només és fiable des de juliol de 2024: abans falta en moltes files.",
-     "Tipo de accidente según el portal (vacío si no consta). Solo es fiable desde julio de 2024: antes falta en muchas filas.", None, None),
+    ("tipo_accidente", "string", "Tipus de sinistre segons el portal (buit si no consta). Només és fiable des de juliol de 2024: abans falta en moltes files.",
+     "Tipo de siniestro según el portal (vacío si no consta). Solo es fiable desde julio de 2024: antes falta en muchas filas.", None, None),
     ("vehiculos_implicados", "string", "Vehicles implicats, tal com els publica el portal (separats per comes).", "Vehículos implicados, tal como los publica el portal (separados por comas).", None, None),
     ("factores", "string", "Factors concurrents segons la policia, tal com els publica el portal (buit si no consta).", "Factores concurrentes según la policía, tal como los publica el portal (vacío si no consta).", None, None),
     ("ubicacion", "string", "Adreça escrita en el comunicat de la policia, tal com la publica el portal.", "Dirección escrita en el parte de la policía, tal como la publica el portal.", None, None),
     ("con_bici", "boolean", "Hi ha almenys una bicicleta entre els vehicles implicats.", "Hay al menos una bicicleta entre los vehículos implicados.", None, None),
     ("con_patinete", "boolean", "Hi ha almenys un patinet o un altre vehicle de mobilitat personal (VMP) entre els vehicles implicats.",
      "Hay al menos un patinete u otro vehículo de movilidad personal (VMP) entre los vehículos implicados.", None, None),
-    ("metodo", "string", "Com hem situat l'accident: cruce (cruïlla de dos carrers), portal (número de portal), portal_cercano (número de portal proper, de la mateixa banda i a 10 números o menys), "
+    ("metodo", "string", "Com hem situat el sinistre: cruce (cruïlla de dos carrers), portal (número de portal), portal_cercano (número de portal proper, de la mateixa banda i a 10 números o menys), "
      "cruce_fallo i numero_fallo (no s'ha pogut situar) o solo_calle (l'adreça només dona el carrer i no se situa).",
-     "Cómo hemos situado el accidente: cruce (cruce de dos calles), portal (número de portal), portal_cercano (número de portal cercano, del mismo lado y a 10 números o menos), "
+     "Cómo hemos situado el siniestro: cruce (cruce de dos calles), portal (número de portal), portal_cercano (número de portal cercano, del mismo lado y a 10 números o menos), "
      "cruce_fallo y numero_fallo (no se ha podido situar) o solo_calle (la dirección solo da la calle y no se sitúa).", None, None),
     ("lon", "number", "Longitud del punt: la cruïlla o el número de portal citat en el comunicat, no un domicili. Buit si no s'ha pogut situar.",
      "Longitud del punto: el cruce o el número de portal citado en el parte, no un domicilio. Vacío si no se ha podido situar.", "graus (WGS 84, EPSG:4326)", "grados (WGS 84, EPSG:4326)"),
@@ -65,8 +65,8 @@ COLS = [
     ("codvia_2", "integer", "Codi del segon carrer de la cruïlla (només en les cruïlles).", "Código de la segunda calle del cruce (solo en los cruces).", None, None),
     ("duplicado_de", "integer", "Si la fila és idèntica a una altra en tots els camps del portal llevat de l'identificador, l'id_portal de la primera. Buit en la resta.",
      "Si la fila es idéntica a otra en todos los campos del portal salvo el identificador, el id_portal de la primera. Vacío en el resto.", None, None),
-    ("mismo_lugar_y_hora", "boolean", "Hi ha una altra fila amb la mateixa data, hora i adreça però algun altre camp diferent: pot ser el mateix accident registrat dues vegades o dos accidents.",
-     "Hay otra fila con la misma fecha, hora y dirección pero algún otro campo distinto: puede ser el mismo accidente registrado dos veces o dos accidentes.", None, None),
+    ("mismo_lugar_y_hora", "boolean", "Hi ha una altra fila amb la mateixa data, hora i adreça però algun altre camp diferent: pot ser el mateix sinistre registrat dues vegades o dos sinistres.",
+     "Hay otra fila con la misma fecha, hora y dirección pero algún otro campo distinto: puede ser el mismo siniestro registrado dos veces o dos siniestros.", None, None),
     ("fila_incompleta", "boolean", "La fila ve trencada del portal: els vehicles són només «[» o l'adreça porta «nan» en lloc d'un carrer o d'un número.",
      "La fila viene rota del portal: los vehículos son solo «[» o la dirección lleva «nan» en lugar de una calle o de un número.", None, None),
     ("en_analisis", "boolean", "L'observatori la fa servir en les xifres: anys complets i sense duplicats exactes.", "El observatorio la usa en las cifras: años completos y sin duplicados exactos.", None, None),
@@ -77,7 +77,7 @@ NOMBRES = [c[0] for c in COLS]
 INC = {"INC-001": ("fila idèntica a una altra llevat del _id (duplicat exacte)", "fila idéntica a otra salvo el _id (duplicado exacto)"),
        "INC-002": ("mateixa data, hora i adreça que una altra fila, amb algun camp diferent", "misma fecha, hora y dirección que otra fila, con algún campo distinto"),
        "INC-003": ("vehicles implicats buits o tallats («[»)", "vehículos implicados vacíos o cortados («[»)"),
-       "INC-004": ("accident de l'1 de gener de 2026 dins del conjunt 2022-2025", "accidente del 1 de enero de 2026 dentro del conjunto 2022-2025"),
+       "INC-004": ("sinistre de l'1 de gener de 2026 dins del conjunt 2022-2025", "siniestro del 1 de enero de 2026 dentro del conjunto 2022-2025"),
        "INC-027": ("adreça amb «nan» o cruïlla d'un carrer amb si mateix", "dirección con «nan» o cruce de una calle consigo misma")}
 
 
@@ -204,7 +204,7 @@ def csv_bytes(d):
 
 
 def geojson_bytes(d):
-    """RFC 7946 (WGS 84, sin «crs»): un Feature por accidente situado; propiedades = las columnas salvo lon y lat."""
+    """RFC 7946 (WGS 84, sin «crs»): un Feature por siniestro situado; propiedades = las columnas salvo lon y lat."""
     import pandas as pd
     tipos = {c[0]: c[1] for c in COLS}
     props = [c for c in NOMBRES if c not in ("lon", "lat")]
@@ -237,17 +237,17 @@ def datapackage(version, mes, n_csv, n_geo, info, sha):
         "profile": "data-package",
         "name": "observatori-bici-patinet-valencia-accidents-geolocalitzats",
         "id": f"{DOMINIO}/datos/{base}_datapackage.json",
-        "title": "Accidents de trànsit de València geolocalitzats, 2022-2025 / Accidentes de tráfico de València geolocalizados, 2022-2025",
-        "description": ("Tots els accidents de trànsit del conjunt «Accidents de trànsit 2022-2025» del portal de dades obertes de l'Ajuntament de València, "
+        "title": "Sinistres de trànsit de València geolocalitzats, 2022-2025 / Siniestros de tráfico de València geolocalizados, 2022-2025",
+        "description": ("Tots els sinistres de trànsit del conjunt «Accidents de trànsit 2022-2025» del portal de dades obertes de l'Ajuntament de València, "
                         "amb la seua posició en el mapa (situada amb el carrerer municipal), el mètode i la incertesa de cada posició, el codi de carrer, "
                         "si hi ha bici o patinet i marques de qualitat. Sense dades de les persones implicades: està prohibit reidentificar persones. / "
-                        "Todos los accidentes de tráfico del conjunto «Accidentes de tráfico 2022-2025» del portal de datos abiertos del Ayuntamiento de València, "
+                        "Todos los siniestros de tráfico del conjunto «Accidentes de tráfico 2022-2025» del portal de datos abiertos del Ayuntamiento de València, "
                         "con su posición en el mapa (situada con el callejero municipal), el método y la incertidumbre de cada posición, el código de calle, "
                         "si hay bici o patinete y marcas de calidad. Sin datos de las personas implicadas: está prohibido reidentificar personas."),
         "homepage": f"{DOMINIO}/dades/#accidents-geo",
         "version": version,
         "created": f"{datetime.date.today().isoformat()}T00:00:00Z",
-        "keywords": ["seguretat viària", "seguridad vial", "accidents de trànsit", "accidentes de tráfico", "bicicleta", "patinet", "patinete", "VMP", "geocodificació", "geocodificación", "València"],
+        "keywords": ["seguretat viària", "seguridad vial", "sinistres de trànsit", "siniestros de tráfico", "bicicleta", "patinet", "patinete", "VMP", "geocodificació", "geocodificación", "València"],
         "licenses": [{"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "Creative Commons Attribution 4.0 International"}],
         "contributors": [{"title": "Observatori de la bici i el patinet de València / Observatorio de la bici y el patinete de València", "email": CORREU, "path": DOMINIO, "role": "author"},
                          {"title": "Ajuntament de València", "path": PORTAL, "role": "publisher"}],
@@ -259,12 +259,12 @@ def datapackage(version, mes, n_csv, n_geo, info, sha):
              "path": "https://geoportal.valencia.es/server/rest/services/OPENDATA/UrbanismoEInfraestructuras/MapServer"}],
         "resources": [
             {"name": "accidents-geolocalitzats-csv", "path": f"{base}.csv", "profile": "tabular-data-resource",
-             "title": "Tots els accidents (també els no situats) / Todos los accidentes (también los no situados)",
+             "title": "Tots els sinistres (també els no situats) / Todos los siniestros (también los no situados)",
              "format": "csv", "mediatype": "text/csv", "encoding": "utf-8", "bytes": sha[f"{base}.csv"]["bytes"], "hash": "sha256:" + sha[f"{base}.csv"]["sha256"],
              "dialect": {"delimiter": ",", "lineTerminator": "\r\n", "quoteChar": "\"", "doubleQuote": True, "header": True},
              "schema": {"fields": campos(False), "missingValues": [""], "primaryKey": ["id_portal"]}},
             {"name": "accidents-geolocalitzats-geojson", "path": f"{base}.geojson", "profile": "data-resource",
-             "title": "Només els accidents situats en el mapa / Solo los accidentes situados en el mapa",
+             "title": "Només els sinistres situats en el mapa / Solo los siniestros situados en el mapa",
              "description": "GeoJSON (RFC 7946, WGS 84). Les propietats són les columnes del CSV llevat de lon i lat. / Las propiedades son las columnas del CSV salvo lon y lat.",
              "format": "geojson", "mediatype": "application/geo+json", "encoding": "utf-8",
              "bytes": sha[f"{base}.geojson"]["bytes"], "hash": "sha256:" + sha[f"{base}.geojson"]["sha256"]},
@@ -301,8 +301,8 @@ def readme(version, mes, d, info, historia):
     sep, rc = str(info["sep_portales_m"]).replace(".", ","), info["radio_cruce_m"]
     m = lambda k: _num(int(met.get(k, 0)))
     im = lambda k: _num(int(inc_med.get(k, 0)))
-    return f"""ACCIDENTS DE TRÀNSIT DE VALÈNCIA GEOLOCALITZATS, 2022-2025 — versió {version} ({mes})
-ACCIDENTES DE TRÁFICO DE VALÈNCIA GEOLOCALIZADOS, 2022-2025 — versión {version} ({mes})
+    return f"""SINISTRES DE TRÀNSIT DE VALÈNCIA GEOLOCALITZATS, 2022-2025 — versió {version} ({mes})
+SINIESTROS DE TRÁFICO DE VALÈNCIA GEOLOCALIZADOS, 2022-2025 — versión {version} ({mes})
 
 Observatori de la bici i el patinet de València · {DOMINIO}/dades/#accidents-geo
 (Castellano más abajo.)
@@ -313,7 +313,7 @@ VALENCIÀ
 
 ## Què és
 
-Tots els accidents de trànsit que publica l'Ajuntament de València en el conjunt «Accidents de trànsit 2022-2025»
+Tots els sinistres de trànsit que publica l'Ajuntament de València en el conjunt «Accidents de trànsit 2022-2025»
 del seu portal de dades obertes ({_num(n)} files), amb el lloc on els hem situat en el mapa. El portal només dona
 l'adreça escrita en el comunicat de la policia («C/ X cruce C/ Y», «AV X 46»); nosaltres la convertim en coordenades
 amb el carrerer municipal. N'hem pogut situar {_num(ng)}, el {_pc(ng / n)}.
@@ -322,9 +322,9 @@ Cada fila diu també com l'hem situada (`metodo`), quina incertesa té la posici
 carrer en el carrerer (`codvia`), si hi ha bici o patinet i si la fila té algun error que ve del portal.
 
 Fitxers:
-- `{base}.csv`: tots els accidents, també els que no s'han pogut situar (sense coordenades). CSV (RFC 4180), UTF-8
+- `{base}.csv`: tots els sinistres, també els que no s'han pogut situar (sense coordenades). CSV (RFC 4180), UTF-8
   amb BOM, separat per comes.
-- `{base}.geojson`: només els {_num(ng)} accidents situats, en GeoJSON (RFC 7946, WGS 84).
+- `{base}.geojson`: només els {_num(ng)} sinistres situats, en GeoJSON (RFC 7946, WGS 84).
 - `{base}_datapackage.json`: descriptor Frictionless Data Package (columnes, tipus, unitats, llicència, fonts i sha256).
 - `{ULTIMA}.csv` i `{ULTIMA}.geojson` (en la web): sempre la versió més nova.
 
@@ -341,7 +341,7 @@ qualitat; «NULL» es publica com a camp buit. L'Ajuntament de València no part
 
 ## Privacitat
 
-- No hi ha cap dada de les persones implicades: ni edat, ni sexe, ni noms, ni matrícules. Una fila és un accident.
+- No hi ha cap dada de les persones implicades: ni edat, ni sexe, ni noms, ni matrícules. Una fila és un sinistre.
 - La coordenada és la de la cruïlla o la del número de portal citat en el comunicat, no un domicili.
 - Està prohibit reidentificar persones creuant aquestes dades amb altres fonts, com en la política d'ús del portal.
 - Si un registre t'afecta i vols que el revisem, escriu-nos a {CORREU}. Si l'Ajuntament retira o corregix un
@@ -371,7 +371,7 @@ Amb el carrerer municipal (vies, eixos de carrer i portals) i sense cap dada d'O
 
 `incertidumbre_m` és una estimació, no un error mesurat, del radi on pot estar el lloc que descriu l'adreça:
 - cruïlla: {rc} m (el radi que fem servir per a una cruïlla) més la meitat de la distància entre els eixos;
-- portal: la distància del portal a l'eix del carrer (l'accident és en la calçada, no en la porta) més la meitat de la
+- portal: la distància del portal a l'eix del carrer (el sinistre és en la calçada, no en la porta) més la meitat de la
   separació típica entre dos portals seguits de la mateixa banda ({sep} m, la mediana del carrerer);
 - portal proper: el mateix, més la distància estimada fins al número escrit.
 Medianes: cruïlla {im('cruce')} m, portal {im('portal')} m, portal proper {im('portal_cercano')} m. Les cruïlles molt grans
@@ -379,13 +379,13 @@ Medianes: cruïlla {im('cruce')} m, portal {im('portal')} m, portal proper {im('
 
 ## Limitacions
 
-- Mostra on es registren més accidents, no on és més perillós: no sabem quanta gent passa per cada lloc.
-- Hem pogut situar el {_pc(ng / n, 0)} dels accidents, però la part situada canvia amb l'any:
+- Mostra on es registren més sinistres, no on és més perillós: no sabem quanta gent passa per cada lloc.
+- Hem pogut situar el {_pc(ng / n, 0)} dels sinistres, però la part situada canvia amb l'any:
   {cob_va}.
-  Les tendències fetes només amb els accidents situats estan esbiaixades: per a seguir-les, cal fer servir totes les
+  Les tendències fetes només amb els sinistres situats estan esbiaixades: per a seguir-les, cal fer servir totes les
   files o corregir per la cobertura de cada any.
 - La gravetat no es pot comparar entre anys (des de 2023 es compta com a ferit greu qui passa més de 24 hores a
-  l'hospital). El tipus d'accident i els factors només són complets des de juliol de 2024.
+  l'hospital). El tipus de sinistre i els factors només són complets des de juliol de 2024.
 - Fins a mitjan 2024, en molts comunicats no hi consta la persona atropellada.
 - Les 17 files de l'1 de gener de 2026 venen dins del conjunt 2022-2025 del portal; no entren en les xifres de
   l'observatori (`en_analisis` = false).
@@ -403,7 +403,7 @@ Totes les versions estan en {DOMINIO}/dades/#accidents-geo i en el registre de c
 
 ## Com citar-ho
 
-Observatori de la bici i el patinet de València ({mes[:4]}). Accidents de trànsit de València geolocalitzats,
+Observatori de la bici i el patinet de València ({mes[:4]}). Sinistres de trànsit de València geolocalitzats,
 2022-2025, versió {version}. {DOMINIO}/datos/{base}.csv. Dades de l'Ajuntament de València – Dades Obertes
 (CC BY 4.0), modificades per l'observatori.
 
@@ -414,7 +414,7 @@ CASTELLANO
 
 ## Qué es
 
-Todos los accidentes de tráfico que publica el Ayuntamiento de València en el conjunto «Accidentes de tráfico
+Todos los siniestros de tráfico que publica el Ayuntamiento de València en el conjunto «Siniestros de tráfico
 2022-2025» de su portal de datos abiertos ({_num(n)} filas), con el lugar donde los hemos situado en el mapa. El portal
 solo da la dirección escrita en el parte de la policía («C/ X cruce C/ Y», «AV X 46»); nosotros la convertimos en
 coordenadas con el callejero municipal. Hemos podido situar {_num(ng)}, el {_pc(ng / n)}.
@@ -423,9 +423,9 @@ Cada fila dice también cómo la hemos situado (`metodo`), qué incertidumbre ti
 código de la calle en el callejero (`codvia`), si hay bici o patinete y si la fila tiene algún error que viene del portal.
 
 Ficheros:
-- `{base}.csv`: todos los accidentes, también los que no se han podido situar (sin coordenadas). CSV (RFC 4180),
+- `{base}.csv`: todos los siniestros, también los que no se han podido situar (sin coordenadas). CSV (RFC 4180),
   UTF-8 con BOM, separado por comas.
-- `{base}.geojson`: solo los {_num(ng)} accidentes situados, en GeoJSON (RFC 7946, WGS 84).
+- `{base}.geojson`: solo los {_num(ng)} siniestros situados, en GeoJSON (RFC 7946, WGS 84).
 - `{base}_datapackage.json`: descriptor Frictionless Data Package (columnas, tipos, unidades, licencia, fuentes y sha256).
 - `{ULTIMA}.csv` y `{ULTIMA}.geojson` (en la web): siempre la versión más nueva.
 
@@ -442,7 +442,7 @@ de calidad; «NULL» se publica como campo vacío. El Ajuntament de València no
 
 ## Privacidad
 
-- No hay ningún dato de las personas implicadas: ni edad, ni sexo, ni nombres, ni matrículas. Una fila es un accidente.
+- No hay ningún dato de las personas implicadas: ni edad, ni sexo, ni nombres, ni matrículas. Una fila es un siniestro.
 - La coordenada es la del cruce o la del número de portal citado en el parte, no un domicilio.
 - Está prohibido reidentificar personas cruzando estos datos con otras fuentes, como en la política de uso del portal.
 - Si un registro te afecta y quieres que lo revisemos, escríbenos a {CORREU}. Si el Ayuntamiento retira o corrige un
@@ -472,7 +472,7 @@ Con el callejero municipal (vías, ejes de calle y portales) y sin ningún dato 
 
 `incertidumbre_m` es una estimación, no un error medido, del radio en el que puede estar el lugar que describe la dirección:
 - cruce: {rc} m (el radio que usamos para un cruce) más la mitad de la distancia entre los ejes;
-- portal: la distancia del portal al eje de la calle (el accidente está en la calzada, no en la puerta) más la mitad de
+- portal: la distancia del portal al eje de la calle (el siniestro está en la calzada, no en la puerta) más la mitad de
   la separación típica entre dos portales seguidos del mismo lado ({sep} m, la mediana del callejero);
 - portal cercano: lo mismo, más la distancia estimada hasta el número escrito.
 Medianas: cruce {im('cruce')} m, portal {im('portal')} m, portal cercano {im('portal_cercano')} m. Los cruces muy grandes
@@ -480,13 +480,13 @@ Medianas: cruce {im('cruce')} m, portal {im('portal')} m, portal cercano {im('po
 
 ## Limitaciones
 
-- Muestra dónde se registran más accidentes, no dónde es más peligroso: no sabemos cuánta gente pasa por cada lugar.
-- Hemos podido situar el {_pc(ng / n, 0)} de los accidentes, pero la parte situada cambia con el año:
+- Muestra dónde se registran más siniestros, no dónde es más peligroso: no sabemos cuánta gente pasa por cada lugar.
+- Hemos podido situar el {_pc(ng / n, 0)} de los siniestros, pero la parte situada cambia con el año:
   {cob_es}.
-  Las tendencias hechas solo con los accidentes situados están sesgadas: para seguirlas, hay que usar todas las filas
+  Las tendencias hechas solo con los siniestros situados están sesgadas: para seguirlas, hay que usar todas las filas
   o corregir por la cobertura de cada año.
 - La gravedad no se puede comparar entre años (desde 2023 se cuenta como herido grave a quien pasa más de 24 horas en
-  el hospital). El tipo de accidente y los factores solo están completos desde julio de 2024.
+  el hospital). El tipo de siniestro y los factores solo están completos desde julio de 2024.
 - Hasta mediados de 2024, en muchos partes no consta la persona atropellada.
 - Las 17 filas del 1 de enero de 2026 vienen dentro del conjunto 2022-2025 del portal; no entran en las cifras del
   observatorio (`en_analisis` = false).
@@ -504,7 +504,7 @@ Todas las versiones están en {DOMINIO}/dades/#accidents-geo y en el registro de
 
 ## Cómo citarlo
 
-Observatorio de la bici y el patinete de València ({mes[:4]}). Accidentes de tráfico de València geolocalizados,
+Observatorio de la bici y el patinete de València ({mes[:4]}). Siniestros de tráfico de València geolocalizados,
 2022-2025, versión {version}. {DOMINIO}/datos/{base}.csv. Datos del Ayuntamiento de València – Dades Obertes
 (CC BY 4.0), modificados por el observatorio.
 """.encode("utf-8")

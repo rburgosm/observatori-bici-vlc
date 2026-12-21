@@ -30,7 +30,7 @@
     var pts = fc(D.pts.map(function(p){ return {type: "Feature", properties: {v: p[2], n: p[3]}, geometry: {type: "Point", coordinates: [p[0], p[1]]}}; }));
     mapa = new maplibregl.Map({container: cont, attributionControl: false, interactive: true, keyboard: false, dragRotate: false, pitchWithRotate: false,
       scrollZoom: false, bounds: D.bbox, fitBoundsOptions: {padding: 36, maxZoom: 15.6},
-      locale: {"Map.Title": L === "es" ? "Minimapa de los accidentes de esta ficha" : "Minimapa dels accidents d'aquesta fitxa"},
+      locale: {"Map.Title": L === "es" ? "Minimapa de los siniestros de esta ficha" : "Minimapa dels sinistres d'aquesta fitxa"},
       style: {version: 8, sources: {}, layers: [{id: "bg", type: "background", paint: {"background-color": css("--mapbg")}}]}});
     mapa.touchZoomRotate.disableRotation();
     // es una imagen de apoyo (role="img" con su texto en el contenedor): el lienzo, fuera del orden de Tab y del árbol accesible
