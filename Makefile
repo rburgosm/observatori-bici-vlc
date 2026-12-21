@@ -99,7 +99,7 @@ $(GEO): $(GEO_IN)
 $(LUGARES) &: scripts/lugares_nudos.py $(LUG) $(GEO) data/processed/nombres_lugares.csv
 	$(PY) scripts/lugares_nudos.py
 
-$(CRIBADO) &: scripts/cribado_eb.py $(LUG) $(GEO) $(IMD_BICI) $(IMD_VEH) $(SIN)/espiras_bici.geojson \
+$(CRIBADO) &: scripts/cribado_eb.py scripts/imd_bici.py $(LUG) $(GEO) $(IMD_BICI) $(IMD_VEH) $(SIN)/espiras_bici.geojson \
               $(SIN)/intensidad_tramos.geojson $(SIN)/reguladores_semaforos.geojson $(SIN)/carriles_bici.geojson
 	$(PY) scripts/cribado_eb.py
 
@@ -121,7 +121,7 @@ geocodificar:
 
 # datos de la web (exportar_web.py): siniestros, lugares y Plan de la base ($(SQLITE), leída con scripts/bd.py); no rehace
 # el análisis en `make web`
-$(DATOS) $(W)/datos/colaboran.json &: scripts/exportar_web.py scripts/bd.py scripts/construir_sqlite.py scripts/lugares.py \
+$(DATOS) $(W)/datos/colaboran.json &: scripts/exportar_web.py scripts/bd.py scripts/imd_bici.py scripts/construir_sqlite.py scripts/lugares.py \
             scripts/meta.py $(SQLITE) $(SIN)/ejes.geojson \
             outputs/cribado_eb_vmp_o_bici.csv outputs/cribado_eb_coef.json $(PDSV) $(IMD_BICI) $(IMD_VEH) \
             $(SIN)/carriles_bici.geojson $(SIN)/reguladores_semaforos.geojson $(SIN)/osm_semaforos.json \

@@ -78,6 +78,7 @@ RADIOS = (75, 100, 150)           # el «claramente» tiene que mantenerse con l
 UMBRAL, P_CLARO, P_QUIZA = 1.5, .95, .80
 N_SIM = 1000
 sys.path.insert(0, str(Path(__file__).resolve().parent))      # -I no añade la carpeta del script
+from imd_bici import imd_bici_anual  # noqa: E402
 import lugares as LG                                            # nudos de cruce (scripts/lugares.py)
 TIPOS_VIA = {"1": "carril bici", "4": "Jardín del Turia", "6": "senda ciclable", "7": "bus-bici",
              "2": "ciclocalle", "9": "ciclobarrio", "3": "peatonal"}
@@ -104,8 +105,10 @@ def imd_anual(path, patron):
 esp = gpd.read_file(RAW / "siniestros/espiras_bici.geojson").to_crs(CRS)
 esp = esp[esp.geometry.notna()].drop_duplicates("idpm")
 bici = []
+# meses a 0 y lecturas de avería parcial (< 30 % de la mediana del contador) fuera: módulo común imd_bici.py (21/12/2026)
+_IMD_BICI = imd_bici_anual(RAW / "intensidades", AÑOS)
 for a in AÑOS:
-    t = imd_anual(RAW / f"intensidades/carril_bici_{a}.ods", r"P\d+")
+    t = _IMD_BICI[a]
     t = t[t["size"] >= 6]                                  # al menos medio año con dato
     bici.append(pd.DataFrame({"idpm": t.index.str[1:].astype(int), "año": a, "imd": t["mean"].values}))
 bici = pd.concat(bici)

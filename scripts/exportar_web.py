@@ -31,6 +31,7 @@ ciclo = gj(cb.assign(t=cb.estado), ["t"], 3)
 sys.path.insert(0, str(Path(__file__).resolve().parent))      # -I no añade la carpeta del script
 import lugares as LG                                            # constantes, pista y geometría (scripts/lugares.py)
 import bd as BD                                                 # lectura de la base (scripts/bd.py)
+from imd_bici import imd_bici_anual                             # IMD del carril bici sin averías (scripts/imd_bici.py)
 _con = BD.conectar()
 # años completos (con los 12 meses), deducidos de los datos: el fichero 2022-2025 trae 17 siniestros del 1/1/2026
 s, AÑOS = BD.siniestros(_con)
@@ -347,19 +348,11 @@ print("ubicaciones del Turia:", st.ubicacion.map(norm).str.replace(r" \d+$| CRUC
 eb = pd.read_csv(ROOT / "outputs/cribado_eb_vmp_o_bici.csv")
 # años con exposición y contadores de cada punto de conteo: los da cribado_eb.py (n_años, n_cont, idpm), que agrupa los
 # contadores a <50 m y los del mismo enlace de una vía (revisión A6); aquí solo se leen
-def _imd_anual(path, patron):
-    partes = []
-    for h in pd.read_excel(path, engine="odf", sheet_name=None, header=None).values():
-        es_cod = h.apply(lambda c: c.astype(str).str.strip().str.upper().str.fullmatch(patron).mean()); c_cod = es_cod.idxmax()
-        filas = h[h[c_cod].astype(str).str.strip().str.upper().str.fullmatch(patron)]
-        num = filas.drop(columns=c_cod).apply(lambda c: pd.to_numeric(c, errors="coerce").notna().mean())
-        partes.append(pd.DataFrame({"cod": filas[c_cod].astype(str).str.strip().str.upper(),
-                                    "imd": pd.to_numeric(filas[num[num > .5].index.max()], errors="coerce")}))
-    d = pd.concat(partes); return d[d.imd > 0].groupby("cod").imd.agg(["mean", "size"])
 _ab = [a for a in AÑOS if (ROOT / f"data/raw/intensidades/carril_bici_{a}.ods").exists()]
 _bici = []
+_IMD_BICI = imd_bici_anual(ROOT / "data/raw/intensidades", _ab)   # los mismos meses que cribado_eb.py (imd_bici.py)
 for a in _ab:
-    _t = _imd_anual(ROOT / f"data/raw/intensidades/carril_bici_{a}.ods", r"P\d+"); _t = _t[_t["size"] >= 6]
+    _t = _IMD_BICI[a]; _t = _t[_t["size"] >= 6]
     _bici.append(pd.DataFrame({"idpm": _t.index.str[1:].astype(int), "año": a, "imd": _t["mean"].values}))
 _bici = pd.concat(_bici)
 _esp = gpd.read_file(RAW / "espiras_bici.geojson").to_crs(CRS); _esp = _esp[_esp.geometry.notna()].drop_duplicates("idpm")

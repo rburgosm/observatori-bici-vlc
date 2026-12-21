@@ -8,14 +8,19 @@ fiabilidad < 85 %» (texto rojo sobre amarillo) y las «IMD estimada» (texto ve
   2. busca en TODOS los contadores de 2022-2025 meses anómalos (IMD > 0 pero muy por debajo de la mediana del propio
      contador), que son el mismo patrón en contadores sin revisión, y mide cuánto cambian las medias anuales
      contador × año (lo que usa el cribado) si se quitan.
-No cambia nada de la web. Salidas: outputs/contadores_estimados.json (resumen) y outputs/contadores_estimados.csv.
+Desde el 21/12/2026 el cribado ya excluye esos meses anómalos (scripts/imd_bici.py). Salidas: outputs/contadores_estimados.json (resumen) y outputs/contadores_estimados.csv.
 """
 import json
 import re
 from pathlib import Path
 
+import sys
+
 import openpyxl
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))      # -I no añade la carpeta del script
+from imd_bici import meses_ods as _meses_ods, UMBRAL  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 INT = ROOT / "data/raw/intensidades"
@@ -23,24 +28,11 @@ XLSX = sorted(INT.glob("evolucion_imd_mensual_2019-*.xlsx"), key=lambda p: p.sta
 MESES = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE",
          "DICIEMBRE"]
 PATRON = r"P\d+"
-UMBRAL = 0.3          # mes «anómalo»: IMD > 0 y < 30 % de la mediana de su contador
 
 
 def meses_ods(a):
-    """IMD por contador y mes de un ODS anual; columnas detectadas por contenido, como cribado_eb.imd_anual."""
-    out = []
-    for nombre, h in pd.read_excel(INT / f"carril_bici_{a}.ods", engine="odf", sheet_name=None, header=None).items():
-        m = [i for i, x in enumerate(MESES, 1) if x in str(nombre).upper()]
-        if not m:
-            continue
-        es_cod = h.apply(lambda c: c.astype(str).str.strip().str.upper().str.fullmatch(PATRON).mean())
-        c_cod = es_cod.idxmax()
-        filas = h[h[c_cod].astype(str).str.strip().str.upper().str.fullmatch(PATRON)]
-        num = filas.drop(columns=c_cod).apply(lambda c: pd.to_numeric(c, errors="coerce").notna().mean())
-        c_imd = num[num > .5].index.max()
-        out.append(pd.DataFrame({"cod": filas[c_cod].astype(str).str.strip().str.upper(), "a": a, "m": m[0],
-                                 "imd": pd.to_numeric(filas[c_imd], errors="coerce")}))
-    return pd.concat(out)
+    """IMD por contador y mes de un ODS anual (lectura común: scripts/imd_bici.py)."""
+    return _meses_ods(INT / f"carril_bici_{a}.ods").assign(a=a)
 
 
 años = [a for a in range(2022, 2027) if (INT / f"carril_bici_{a}.ods").exists()]
