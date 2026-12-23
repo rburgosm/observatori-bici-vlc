@@ -465,8 +465,10 @@ def construir(ruta=DB, plan_desde_csv=False):
     crudo_sin = sorted((ROOT / "data/raw/siniestros").glob("siniestros-de-trafico-*.json"))[-1]
     entradas = [ROOT / "data/processed/siniestros_geo.csv", LG.NOMBRES_CSV, ROOT / "outputs/lugares_nudos.csv",
                 ROOT / "outputs/lugares_nudos_resumen.json", ROOT / "docs/cambios.csv", SLUGS]
+    # fecha de obtención anotada a mano: la del fichero cambia en el deploy (git archive le pone la del commit)
+    descargas = {r["fichero"]: r["fecha"] for r in csv.DictReader(open(ROOT / "data/raw/siniestros/descargas.csv", encoding="utf-8"))}
     meta = {"esquema": ESQUEMA_VERSION, "version_web": con.execute("SELECT MAX(fecha) FROM cambio").fetchone()[0],
-            "conjunto_siniestros": crudo_sin.stem, "fecha_descarga": datetime.date.fromtimestamp(crudo_sin.stat().st_mtime).isoformat(),
+            "conjunto_siniestros": crudo_sin.stem, "fecha_descarga": descargas[crudo_sin.name],
             "años": ",".join(map(str, AÑOS)), "fuente": FUENTE, "licencia": LICENCIA, "aviso": AVISO, "min_ficha": str(MIN_FICHA),
             "plan_origen": origen_plan, "entradas": json.dumps({str(p.relative_to(ROOT)): _sha(p) for p in entradas}, ensure_ascii=False)}
     con.executemany("INSERT INTO meta VALUES (?,?)", sorted(meta.items()))

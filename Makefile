@@ -133,7 +133,7 @@ $(DATOS) $(W)/datos/colaboran.json &: scripts/exportar_web.py scripts/bd.py scri
 # build/datos/ (datos de cada página con nombre versionado por contenido y la descarga estable <página>.json)
 # observatori.html e informe.html cargan el índice de las fichas (buscador → <clase>/<slug>/), con su SRI
 $(HTML) $(W)/datos/cambios.js &: scripts/construir_web.py $(PAGINAS:%=$(W)/%.plantilla.html) $(DATOS) $(W)/datos/colaboran.json \
-            $(wildcard $(W)/comun/*) docs/cambios.csv $(SIN)/siniestros-de-trafico-2022-2025.json $(W)/datos/fichas_indice.sri
+            $(wildcard $(W)/comun/*) docs/cambios.csv $(SIN)/siniestros-de-trafico-2022-2025.json $(SIN)/descargas.csv $(W)/datos/fichas_indice.sri
 	$(PY) scripts/construir_web.py
 
 # imágenes para compartir (tarjetas_og.py), de los datos de las cuatro páginas
@@ -157,7 +157,7 @@ $(FICHAS): scripts/fichas.py $(SQLITE) $(wildcard $(W)/fichas/*) $(SIN)/ejes.geo
 $(W)/datos/fichas_indice.sri: $(FICHAS) ;
 # web pública: después de las fichas (usa su índice para el buscador y enlaza las fichas); hereda la lógica del mapa y del
 # método de observatori.plantilla.html y metode.plantilla.html. Marca: build/.sitio
-$(SITIO): scripts/construir_sitio.py $(SITIO_IN) $(FICHAS) $(DATOS) $(SQLITE) $(SIN)/ejes.geojson $(W)/observatori.plantilla.html data/processed/resso.csv \
+$(SITIO): scripts/construir_sitio.py $(SITIO_IN) $(FICHAS) $(DATOS) $(SQLITE) $(SIN)/ejes.geojson $(W)/observatori.plantilla.html data/processed/resso.csv data/processed/presentaciones.csv \
           $(W)/metode.plantilla.html $(W)/comun/carga.js $(W)/comun/tema.js docs/cambios.csv data/processed/avisos_ciudadanos.csv
 	$(PY) scripts/construir_sitio.py && touch $@
 

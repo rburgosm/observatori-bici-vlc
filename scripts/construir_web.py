@@ -35,10 +35,11 @@ assert all(c["rva"] and c["res"] and len(c["rva"]) <= 120 and len(c["res"]) <= 1
            for c in CAMBIOS), "docs/cambios.csv: falta resumen_va/resumen_es, pasa de 120 caracteres o tiene un salto de línea"
 (W / "datos/cambios.js").write_text("window.CAMBIOS = " + json.dumps(CAMBIOS, ensure_ascii=False) + ";\n")
 # pie común (comun/pie.js): conjunto de siniestros del portal y su fecha de obtención (la pide la política de uso del portal;
-# es la fecha del fichero descargado) y versión de la web (último cambio público de docs/cambios.csv)
+# está en data/raw/siniestros/descargas.csv, no en la fecha del fichero: en el deploy, git archive le pone la del commit) y versión de la web (último cambio público de docs/cambios.csv)
 import datetime
 _crudo = sorted((ROOT / "data/raw/siniestros").glob("siniestros-de-trafico-*.json"))[-1]
-PIE_INFO = {"conjunto": _crudo.stem, "descarga": datetime.date.fromtimestamp(_crudo.stat().st_mtime).isoformat(),
+_DESCARGAS = {r["fichero"]: r["fecha"] for r in csv.DictReader(open(ROOT / "data/raw/siniestros/descargas.csv", encoding="utf-8"))}
+PIE_INFO = {"conjunto": _crudo.stem, "descarga": _DESCARGAS[_crudo.name],
             "version": max(c["f"] for c in CAMBIOS)}
 # «Hi col·laboren / Colaboran» (solo filas con publicar = si de data/processed/colaboran.csv, exportadas por exportar_web.py):
 # si la lista está vacía no se pasa al pie y no se pinta nada
