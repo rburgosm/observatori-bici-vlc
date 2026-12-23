@@ -461,7 +461,7 @@ def p_inicio():
 </ul>
 </section>
 <div class="escribe">
-<section class="tarjeta" aria-labelledby="h-res"><h2 id="h-res" class="h-tarjeta">{T(*S.NOM["resso"])}</h2>{resso_resumen()}<p><a class="mas" href="resso/">{T("Com citar-lo i com dir-nos que l'has fet servir →", "Cómo citarlo y cómo decirnos que lo has usado →")}</a></p></section>
+<section class="tarjeta" aria-labelledby="h-res"><h2 id="h-res" class="h-tarjeta">{T(*S.NOM["resso"])}</h2>{resso_casos_us()}{resso_resumen()}<p><a class="mas" href="resso/">{T("Com citar-lo i com dir-nos que l'has fet servir →", "Cómo citarlo y cómo decirnos que lo has usado →")}</a></p></section>
 {S.telegram_invitacion("h-tg", R_)}
 </div>
 <aside class="capa-sig" aria-labelledby="h-capa">
@@ -476,6 +476,16 @@ def p_inicio():
 
 
 # ---------------------------------------------------------------- «Ressò / Repercusión» (rediseño del 07/11/2026)
+def resso_casos_us():
+    """Portada: frase con enlace si el Ajuntament ha publicado el observatorio en «Casos de uso» (presentaciones.csv)."""
+    u = next((r["url"] for r in PRES if r["estado"] == "publicada" and "casos-de-uso" in r["url"]), "")
+    if not u:
+        return ""
+    a = lambda t: f'<a href="{ESC(u)}" rel="noopener">{t}</a>'
+    return (f'<p style="margin-top:8px"><b>{T("L&#39;Ajuntament de València inclou l&#39;observatori", "El Ayuntamiento de València incluye el observatorio")}</b> '
+            f'{T("entre els " + a("casos d&#39;ús del seu portal de dades obertes") + " (pestanya «Aplicacions externes»).", "entre los " + a("casos de uso de su portal de datos abiertos") + " (pestaña «Aplicaciones externas»).")}</p>')
+
+
 def resso_resumen():
     """Párrafo de la portada: qué recoge la página y cuántas entradas hay (o que todavía no hay ninguna)."""
     if not RESSO:
