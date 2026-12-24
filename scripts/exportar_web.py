@@ -760,7 +760,7 @@ def _orden(a): return [int(x) for x in _re.findall(r"\d+", a.split("/")[0])]
 _PS["eje_"] = _PS.accion_plan.map(_eje)
 _PS = _PS.iloc[sorted(range(len(_PS)), key=lambda i: (_PS.eje_.iat[i], _orden(_PS.accion_plan.iat[i]), _PS.ambito.iat[i] != "ciudad"))]
 _ult = max(x for x in list(_PS.fecha_comprobacion) + list(_PS.fecha_fuente) if x)
-_prox = (pd.Timestamp(_ult) + pd.DateOffset(months=3)).date().isoformat()   # revisión trimestral con validación humana
+_prox = (pd.Timestamp(min(x for x in _PS.fecha_comprobacion if x)) + pd.DateOffset(months=3)).date().isoformat()   # trimestral, contada desde la medida que lleva más tiempo sin comprobar
 # propuestas del agente verificador aún sin revisar (plan_seguimiento_propuestas.csv): solo su número y la fecha de la
 # comprobación, para decirlo en la página; su contenido no se publica hasta que una persona lo valide
 try:
@@ -786,6 +786,7 @@ pla = {
     "tipos": [{"k": k, "va": v[0], "es": v[1], "consultada": v[2], "n": sum(f["tipo"] == k for f in FUENTES)} for k, v in TIPOS_FUENTE.items()],
     "radio": RADIO_PLA, "cerca": {str(k): v for k, v in CERCA.items()}, "top_k": len(TOP),
     "con_coord": int(len(_pa)),
+    "pub_comp": min(_PS.fecha_comprobacion[_PS.id.isin(TRANSPARENCIA)]),   # comprobación más antigua de las publicaciones
     "pub_ind": [{"id": r.id, "est": r.estado, "transp": list(TRANSPARENCIA[r.id])} for r in _IND.itertuples()
                 if r.id in TRANSPARENCIA and r.estado == "sin_info"],
 }

@@ -87,7 +87,7 @@ Nota: se cuenta por la primera acción de `accion_plan`. La Pl. de Saragossa («
   - apartado de datos en la web de seguridad vial (1.2.4).
 
   Justo lo que el observatorio cubre en abierto.
-- **Meta de 3.2.2**: no hay datos de 2026 en el portal. La única cifra pública es el balance del Plan Vector de ene-may 2026 (−50 siniestros con VMP).
+- **Meta de 3.2.2**: no hay datos de 2026 en el portal. Cifras públicas, solo en notas y prensa: −50 siniestros con VMP en ene-may (Plan Vector) y 810 frente a 972 del 1/1 al 22/10 (Policía Local, prensa del 09/11/2026).
 - **Lista de zonas de elevada siniestralidad con ciclistas o VMP** (3.2.2): no está definida ni publicada.
 - **Auditorías nuevas** (4 → 30): solo constan las 4 de 2024.
 - **Cruces del Plan sin actuación publicada**:

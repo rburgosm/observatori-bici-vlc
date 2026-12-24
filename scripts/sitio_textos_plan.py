@@ -386,6 +386,27 @@ PUBLICA = {
     "7.3.1-informes-comision": _t("Informes de seguiment davant la Comissió de Seguretat Viària", "Informes de seguimiento ante la Comisión de Seguridad Vial"),
 }
 
+# «El que hi ha fins ara / Lo que hay hasta ahora»: lo parecido que ya existe, aunque no sea lo que prevé el Plan. HTML con su
+# enlace; el detalle y la prueba, en la nota de cada fila (plan_seguimiento.csv). Quitar la línea cuando salga la publicación.
+_PV23 = "https://www.valencia.es/-/0213-seguridad-vial-1"
+HAY = {
+    "1.2.4-web-seguridad-vial": _t('<a href="https://www.valencia.es/cas/movilidad/seguridad-vial" rel="noopener">la pàgina municipal de seguretat viària</a> té el Pla i un resum, però no dades de sinistres.',
+                                   '<a href="https://www.valencia.es/cas/movilidad/seguridad-vial" rel="noopener">la página municipal de seguridad vial</a> tiene el Plan y un resumen, pero no datos de siniestros.'),
+    "3.2.2-meta-siniestros": _t('la Policia Local va comptar 810 sinistres amb patinet de l\'1 de gener al 22 d\'octubre, davant de 972 en els mateixos dies de 2025, <a href="https://www.ultimahora.es/noticias/comunidades/2026/11/09/2746173/policia-local-interpone-250-dias-mas-3000-denuncias-valencia-por-uso-indebido-vmp-calles.html" rel="noopener">segons la premsa</a>. Les dades obertes encara no estan publicades.',
+                                'la Policía Local contó 810 siniestros con patinete del 1 de enero al 22 de octubre, frente a 972 en los mismos días de 2025, <a href="https://www.ultimahora.es/noticias/comunidades/2026/11/09/2746173/policia-local-interpone-250-dias-mas-3000-denuncias-valencia-por-uso-indebido-vmp-calles.html" rel="noopener">según la prensa</a>. Los datos abiertos todavía no están publicados.'),
+    "3.2.2-zonas-lista": _t(f'en 2023, abans del Pla, la Policia Local <a href="{_PV23}" rel="noopener">va anomenar quatre punts</a> amb més sinistres de patinet. No hem trobat la llista completa.',
+                            f'en 2023, antes del Plan, la Policía Local <a href="{_PV23}" rel="noopener">nombró cuatro puntos</a> con más siniestros de patinete. No hemos encontrado la lista completa.'),
+    "3.7-auditorias": _t("les quatre revisions que coneixem són de 2024, abans del Pla.", "las cuatro revisiones que conocemos son de 2024, antes del Plan."),
+    "6.1.1-mapa-siniestros": _t(f'<a href="{_PV23}" rel="noopener">un estudi policial de 2023</a> incloïa un mapa, però no l\'hem trobat publicat. El portal de dades obertes dona els sinistres en una taula, amb el carrer escrit i sense coordenades.',
+                                f'<a href="{_PV23}" rel="noopener">un estudio policial de 2023</a> incluía un mapa, pero no lo hemos encontrado publicado. El portal de datos abiertos da los siniestros en una tabla, con la calle escrita y sin coordenadas.'),
+    "6.1.1-informes-indicadores": _t('balanços en notes de premsa, com <a href="https://www.valencia.es/cas/actualidad/-/content/balane-plan-vector-policia-local-val%C3%A8ncia" rel="noopener">el de juny de 2026</a>, sense informe per a descarregar.',
+                                     'balances en notas de prensa, como <a href="https://www.valencia.es/cas/actualidad/-/content/balane-plan-vector-policia-local-val%C3%A8ncia" rel="noopener">el de junio de 2026</a>, sin informe para descargar.'),
+    "6.2-convenios": _t('<a href="https://www.valencia.es/web/gobierno-abierto/cas/las-cuentas-claras/contratos-y-convenios/convenios" rel="noopener">el registre municipal de convenis</a> té convenis amb universitats sobre altres temes, però cap de seguretat viària.',
+                        '<a href="https://www.valencia.es/web/gobierno-abierto/cas/las-cuentas-claras/contratos-y-convenios/convenios" rel="noopener">el registro municipal de convenios</a> tiene convenios con universidades sobre otros temas, pero ninguno de seguridad vial.'),
+    "7.1.2-memoria-anual": _t('el dia que es va aprovar el Pla, el regidor de Mobilitat <a href="https://www.valencia.es/cas/actualidad/-/content/plan-seguridad-viaria-val%C3%A8ncia" rel="noopener">va dir que n\'hi haurà una cada any</a>, sense donar data.',
+                              'el día que se aprobó el Plan, el concejal de Movilidad <a href="https://www.valencia.es/cas/actualidad/-/content/plan-seguridad-viaria-val%C3%A8ncia" rel="noopener">dijo que habrá una cada año</a>, sin dar fecha.'),
+}
+
 AUN_NO = {"3.2.2-meta-siniestros": _t("Encara no toca: 2026 no ha acabat", "Todavía no toca: 2026 no ha terminado")}
 
 TIPO_FUENTE = {

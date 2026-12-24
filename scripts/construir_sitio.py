@@ -1041,8 +1041,10 @@ def p_ajuntament():
     lmap = "".join(f'<li data-id="{ESC(p[7])}"><a data-id="{ESC(p[7])}" href="#a-{ESC(p[7])}">{T(ESC(TP.MEDIDAS[p[7]]["lugar"]["va"] if TP.MEDIDAS[p[7]].get("lugar") else TP.MEDIDAS[p[7]]["tit"]["va"]), ESC(TP.MEDIDAS[p[7]]["lugar"]["es"] if TP.MEDIDAS[p[7]].get("lugar") else TP.MEDIDAS[p[7]]["tit"]["es"]))}</a> <span class="est {p[2]}"><i aria-hidden="true"></i>{T(*EST[p[2]])}</span></li>' for p in pts)
     pub = P.get("pub_ind", []) + [a for a in P["acts"] if a.get("transp")]
 
+    hay = lambda i: f'<p class="hay"><b>{T("El que hi ha fins ara:", "Lo que hay hasta ahora:")}</b> {T(TP.HAY[i]["va"], TP.HAY[i]["es"])}</p>' if i in TP.HAY else ""
+    fpub = P["pub_comp"]          # la comprobación más antigua de las publicaciones
     npub_sin = sum(1 for a in pub if a["est"] == "sin_info" and a["id"] not in TP.AUN_NO)
-    lpub = "".join(f'<li>{(f"<span class=\"est aun_no\"><i aria-hidden=\"true\"></i>{T(TP.AUN_NO[a["id"]]["va"], TP.AUN_NO[a["id"]]["es"])}</span>" if a["id"] in TP.AUN_NO else f"<span class=\"est {a["est"]}\"><i aria-hidden=\"true\"></i>{T(*EST[a["est"]])}</span>")}<span>{T(ESC(TP.PUBLICA[a["id"]]["va"]), ESC(TP.PUBLICA[a["id"]]["es"]))}</span></li>' for a in pub)
+    lpub = "".join(f'<li>{(f"<span class=\"est aun_no\"><i aria-hidden=\"true\"></i>{T(TP.AUN_NO[a["id"]]["va"], TP.AUN_NO[a["id"]]["es"])}</span>" if a["id"] in TP.AUN_NO else f"<span class=\"est {a["est"]}\"><i aria-hidden=\"true\"></i>{T(*EST[a["est"]])}</span>")}<span>{T(ESC(TP.PUBLICA[a["id"]]["va"]), ESC(TP.PUBLICA[a["id"]]["es"]))}</span>{hay(a["id"])}</li>' for a in pub)
     cuerpo = f'''<h1 class="h1-pag">{T("El que està fent l'Ajuntament per a reduir els sinistres de bici i patinet", "Lo que está haciendo el Ayuntamiento para reducir los siniestros de bici y patinete")}</h1>
 <p class="sub">{T("Seguim una a una les mesures de l'Ajuntament que afecten la bici i el patinet. Quasi totes són del Pla Director de Seguretat Viària 2026-2030; les que no ho són, obres municipals, van assenyalades. De cadascuna diem en quin punt està i quina font ho avala.", "Seguimos una a una las medidas del Ayuntamiento que afectan a la bici y el patinete. Casi todas son del Plan Director de Seguridad Vial 2026-2030; las que no lo son, obras municipales, van señaladas. De cada una decimos en qué punto está y qué fuente lo respalda.")}</p>
 <p class="nota">{T(f"L'objectiu de reduir a la meitat els sinistres de bici i patinet per a {R['meta']['año_meta']} (indicador de l'acció 3.2.2 del Pla) no és una mesura com les altres: es comprova amb les dades de sinistres, i el seguim en l'", f"El objetivo de reducir a la mitad los siniestros de bici y patinete para {R['meta']['año_meta']} (indicador de la acción 3.2.2 del Plan) no es una medida como las demás: se comprueba con los datos de siniestros, y lo seguimos en el ")}<a href="{R_}informe/2025/#objectiu">Informe {A1}</a>.</p>
@@ -1070,7 +1072,7 @@ def p_ajuntament():
 </section>
 <section class="bloque" id="publicacions">
 <h2>{T("El Pla preveu publicar dades i informes per a seguir-lo: això és el que hem trobat", "El Plan prevé publicar datos e informes para seguirlo: esto es lo que hemos encontrado")}</h2>
-<p class="intro">{T(f"Són {len(pub)} publicacions, i encara no n'hem trobat {npub_sin}. Si saps on n'hi ha alguna, escriu-nos i l'afegim.", f"Son {len(pub)} publicaciones, y todavía no hemos encontrado {npub_sin} de ellas. Si sabes dónde está alguna, escríbenos y la añadimos.")}</p>
+<p class="intro">{T(f"Són {len(pub)} publicacions, i encara no n'hem trobat {npub_sin}. Si saps on n'hi ha alguna, escriu-nos i l'afegim. Ho vam comprovar el {fecha_larga(fpub, 'va')}.", f"Son {len(pub)} publicaciones, y todavía no hemos encontrado {npub_sin} de ellas. Si sabes dónde está alguna, escríbenos y la añadimos. Lo comprobamos el {fecha_larga(fpub, 'es')}.")}</p>
 <ul class="publica">{lpub}</ul>
 </section>
 {avisos_bloque()}
