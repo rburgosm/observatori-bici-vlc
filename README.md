@@ -16,7 +16,7 @@ Un observatori obert que segueix l'indicador de l'acció 3.2.2 del Pla Director 
 - **El Pla, al dia:** estat de les actuacions del Pla sobre bici i patinet, cadascuna amb la seua font.
 - **La meta:** la base és 2025. Sense les dades de 2026, el Pla encara no es pot avaluar.
 
-Els llocs amb més sinistres no són llocs de més risc: no hi ha dades de quanta gent hi passa en bici o en patinet. El risc del patinet per viatge no es pot mesurar amb els comptadors actuals, que no separen bicis i patinets. Les limitacions de les dades s'expliquen a la pàgina de mètode de la web.
+Els llocs amb més sinistres no són llocs de més risc: no hi ha dades de quanta gent hi passa en bici o en patinet. El risc del patinet per viatge no es pot mesurar amb les dades publicades dels comptadors, que no separen bicis i patinets. Les limitacions de les dades s'expliquen a la pàgina de mètode de la web.
 
 ### Com es reprodueix
 
@@ -104,7 +104,7 @@ Un observatorio abierto que sigue el indicador de la acción 3.2.2 del Plan Dire
 - **El Plan, al día:** estado de las actuaciones del Plan sobre bici y patinete, cada una con su fuente.
 - **La meta:** la base es 2025. Sin los datos de 2026, el Plan aún no se puede evaluar.
 
-Los lugares con más siniestros no son lugares de más riesgo: no hay datos de cuánta gente pasa por ellos en bici o en patinete. El riesgo del patinete por viaje no se puede medir con los contadores actuales, que no separan bicis y patinetes. Las limitaciones de los datos se explican en la página de método de la web.
+Los lugares con más siniestros no son lugares de más riesgo: no hay datos de cuánta gente pasa por ellos en bici o en patinete. El riesgo del patinete por viaje no se puede medir con los datos publicados de los contadores, que no separan bicis y patinetes. Las limitaciones de los datos se explican en la página de método de la web.
 
 ### Cómo se reproduce
 

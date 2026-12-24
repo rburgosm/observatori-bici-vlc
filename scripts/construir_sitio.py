@@ -763,8 +763,8 @@ def com_llegir(R_):
     tipo = (f"en {A1}", f"en {A1}") if tipo_desde >= A1 else (f"des de {tipo_desde}", f"desde {tipo_desde}")
     sube = (" Per això, si compares anys en el mapa, els més recents hi pesen més del que els toca.", " Por eso, si comparas años en el mapa, los más recientes pesan más de lo que les corresponde.") if c1 > c0 else ("", "")
     lis = [
-        T("<b>Més sinistres no vol dir més perill.</b> Un lloc pot tindre&#39;n molts perquè hi passa molta gent. Hi ha comptadors de bicis en part del carril bici, però cap no compta patinets, així que no podem calcular el risc de cada lloc.",
-          "<b>Más siniestros no quiere decir más peligro.</b> Un lugar puede tener muchos porque pasa mucha gente. Hay contadores de bicis en parte del carril bici, pero ninguno cuenta patinetes, así que no podemos calcular el riesgo de cada lugar."),
+        T("<b>Més sinistres no vol dir més perill.</b> Un lloc pot tindre&#39;n molts perquè hi passa molta gent. Hi ha comptadors en part del carril bici, però les dades que se&#39;n publiquen no separen bicis i patinets, així que no podem calcular el risc de cada lloc.",
+          "<b>Más siniestros no quiere decir más peligro.</b> Un lugar puede tener muchos porque pasa mucha gente. Hay contadores en parte del carril bici, pero los datos que se publican no separan bicis y patinetes, así que no podemos calcular el riesgo de cada lugar."),
         T("<b>Només hi ha els sinistres que va registrar la Policia Local.</b> Els que no es van comunicar a la policia no hi apareixen.",
           "<b>Solo están los siniestros que registró la Policía Local.</b> Los que no se comunicaron a la policía no aparecen."),
         T(f"<b>{num(tot - geo)} sinistres no es veuen</b> perquè l&#39;adreça anotada no és prou precisa. En {A0} se&#39;n van poder situar {c0} de cada 100 i en {A1}, {c1}.{sube[0]}",
@@ -1283,7 +1283,7 @@ def p_informe():
 <div class="cols"><div>
 <p>{T(f"Els sinistres amb patinet van passar de {num(R['vmp'][0])} en {A0} a {num(R['vmp'][-1])} en {A1}.", f"Los siniestros con patinete pasaron de {num(R['vmp'][0])} en {A0} a {num(R['vmp'][-1])} en {A1}.")}</p>
 <p>{T(f"Els sinistres amb bici van passar de {num(R['bici'][0])} en {A0} a {num(R['bici'][-1])} en {A1}.", f"Los siniestros con bici pasaron de {num(R['bici'][0])} en {A0} a {num(R['bici'][-1])} en {A1}.")}</p>
-<p class="nota">{T("Pot ser que hi haja més sinistres de patinet perquè hi ha més patinets. Per a saber-ho caldria comptar-los, i cap comptador de la ciutat els separa de les bicis.", "Puede que haya más siniestros de patinete porque hay más patinetes. Para saberlo habría que contarlos, y ningún contador de la ciudad los separa de las bicis.")}</p>
+<p class="nota">{T("Pot ser que hi haja més sinistres de patinet perquè hi ha més patinets. Per a saber-ho caldria comptar-los a banda, i les dades dels comptadors que publica l'Ajuntament no els separen de les bicis.", "Puede que haya más siniestros de patinete porque hay más patinetes. Para saberlo habría que contarlos aparte, y los datos de los contadores que publica el Ayuntamiento no los separan de las bicis.")}</p>
 </div><div class="graf-caja"><p class="graf-t">{T(f"Sinistres amb patinet i amb bici per any, {PER}", f"Siniestros con patinete y con bici por año, {PER}")}</p>
 <div class="solo-esc">{graf_lang(lambda l: g_veh(l, False))}</div><div class="solo-mov">{graf_lang(lambda l: g_veh(l, True))}</div>
 <p class="graf-f">{T("Un xoc entre bici i patinet compta en les dues línies. Font: portal de dades obertes de l'Ajuntament.", "Un choque entre bici y patinete cuenta en las dos líneas. Fuente: portal de datos abiertos del Ayuntamiento.")}</p></div></div>
@@ -1354,7 +1354,7 @@ def p_informe():
 <li>{T("La línia base de l'indicador de l'acció 3.2.2, fixada per l'Ajuntament: si en tria una altra, l'observatori la farà servir.", "La línea base del indicador de la acción 3.2.2, fijada por el Ayuntamiento: si elige otra, el observatorio la usará.")}</li>
 <li>{T("Un criteri de gravetat estable: des de 2023 es compta com a ferit greu qui passa més de 24 hores a l'hospital. Per a comparar els anys, caldria mantindre'l o avisar quan canvie.", "Un criterio de gravedad estable: desde 2023 se cuenta como herido grave a quien pasa más de 24 horas en el hospital. Para comparar los años, habría que mantenerlo o avisar cuando cambie.")}</li>
 <li>{T("Les coordenades de cada sinistre en el portal: ara només ve l'adreça escrita.", "Las coordenadas de cada siniestro en el portal: ahora solo viene la dirección escrita.")}</li>
-<li>{T("Comptadors que separen patinets i bicis, per a poder saber si el patinet té més sinistres per viatge.", "Contadores que separen patinetes y bicis, para poder saber si el patinete tiene más siniestros por viaje.")}</li>
+<li>{T("Dades dels comptadors amb patinets i bicis per separat, per a poder saber si el patinet té més sinistres per viatge.", "Datos de los contadores con patinetes y bicis por separado, para poder saber si el patinete tiene más siniestros por viaje.")}</li>
 <li>{T("Els informes i el quadre de comandament que el Pla preveu publicar.", "Los informes y el cuadro de mando que el Plan prevé publicar.")} <a href="{R_}ajuntament/#publicacions">{T("Així anem →", "Así vamos →")}</a></li>
 </ul>
 </section>
@@ -1366,7 +1366,7 @@ def p_informe():
 </ul></div><div><h3>{T("Encara no ho sabem", "Todavía no lo sabemos")}</h3><ul class="limites">
 <li>{T("Què canvia en els carrers amb carril bici nou o zona 30: estem preparant la comparació.", "Qué cambia en las calles con carril bici nuevo o zona 30: estamos preparando la comparación.")}</li>
 <li>{T("Si un lloc és perillós: sense saber quanta gent hi passa, només veiem on s'acumulen els sinistres.", "Si un lugar es peligroso: sin saber cuánta gente pasa, solo vemos dónde se acumulan los siniestros.")}</li>
-<li>{T("Si el patinet té més sinistres per viatge: cap comptador el separa de la bici.", "Si el patinete tiene más siniestros por viaje: ningún contador lo separa de la bici.")}</li>
+<li>{T("Si el patinet té més sinistres per viatge: les dades publicades dels comptadors no el separen de la bici.", "Si el patinete tiene más siniestros por viaje: los datos publicados de los contadores no lo separan de la bici.")}</li>
 <li>{T("Si els ferits greus pugen o baixen: el criteri de gravetat va canviar.", "Si los heridos graves suben o bajan: el criterio de gravedad cambió.")}</li>
 </ul></div></div>
 </section>

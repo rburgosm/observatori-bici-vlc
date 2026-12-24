@@ -170,7 +170,7 @@ def secciones(c, L):
     out.append(("limits", {"va": "El que aquestes dades no permeten saber", "es": "Lo que estos datos no permiten saber"}, T(
         f"""<ul class="limites">
 <li>Si un lloc és perillós: sense saber quanta gent hi passa, només veiem on s'acumulen els sinistres.</li>
-<li>Si el patinet té més sinistres per viatge: cap comptador separa patinets i bicis.</li>
+<li>Si el patinet té més sinistres per viatge: les dades publicades dels comptadors no separen patinets i bicis.</li>
 <li>Si els ferits greus pugen o baixen: des de 2023 es compta com a ferit greu qui passa més de 24 hores a l'hospital.</li>
 <li>Com va ser el sinistre (xoc lateral, abast, caiguda…) abans de {a1}: eixa dada només és fiable des d'aquell any. Amb qui xoquen sí que es pot veure des de {a0}, llevat de les persones que van a peu (vegeu la línia següent).</li>
 <li>Si pugen o baixen els sinistres de bici o patinet amb persones que van a peu: fins a mitjan 2024, en molts comunicats no hi consta la persona atropellada. Per això les xifres d'aquests xocs són un mínim.</li>
@@ -180,7 +180,7 @@ def secciones(c, L):
 </ul>""",
         f"""<ul class="limites">
 <li>Si un lugar es peligroso: sin saber cuánta gente pasa, solo vemos dónde se acumulan los siniestros.</li>
-<li>Si el patinete tiene más siniestros por viaje: ningún contador separa patinetes y bicis.</li>
+<li>Si el patinete tiene más siniestros por viaje: los datos publicados de los contadores no separan patinetes y bicis.</li>
 <li>Si los heridos graves suben o bajan: desde 2023 se cuenta como herido grave a quien pasa más de 24 horas en el hospital.</li>
 <li>Cómo fue el siniestro (choque lateral, alcance, caída…) antes de {a1}: ese dato solo es fiable desde ese año. Con quién chocan sí se puede ver desde {a0}, salvo las personas que van a pie (ver la línea siguiente).</li>
 <li>Si suben o bajan los siniestros de bici o patinete con personas que van a pie: hasta mediados de 2024, en muchos partes no consta la persona atropellada. Por eso las cifras de estos choques son un mínimo.</li>

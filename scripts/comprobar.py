@@ -443,6 +443,7 @@ EXC_AÑOS = [
     (r"getFullYear\(\)-1980", "origen de las fechas DOS del formato ZIP (escritor de ZIP de la descarga del mapa), no un año de datos"),
 
     (r"2030", "año de la meta del Plan (fijo; en el código, AÑO_META)"),
+    (r"(?:premsa|prensa) en 2019|en abril de 2025", "fechas de dos noticias sobre los contadores (Movilidad, 2019; prototipo ARGOS en la calle Xàtiva, 2025)"),
     (r"GRAV_COMP = 2024, ALA0 = 2023", "constantes: heridos graves comparables desde 2024 (cambio de criterio en 2023); la Alameda se cuenta desde 2023"),
     (r"(?:juliol|julio) de 2024|(?:mitjan|mediados de) 2024|(?:format|formato) de 2024", "SIASV de la Policía Local y cambio de formato de la dirección (julio de 2024)"),
     (r"(?:viària|vial) \(2024\)|(?:cruïlla|cruce|encreuament) \(2025\)", "actuaciones del Plan en la Alameda (auditoría de 2024, reordenación de 2025)"),
