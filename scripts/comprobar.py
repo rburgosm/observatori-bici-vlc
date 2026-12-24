@@ -516,7 +516,7 @@ except Exception as e:
 try:
     import datetime as _dt
     _cc = pd.read_csv(ROOT / "data/processed/colaboran.csv", dtype=str).fillna("")
-    _cols = ["entidad", "tipo", "que_aporta_va", "que_aporta_es", "url", "desde", "prueba", "publicar"]
+    _cols = ["entidad", "tipo", "que_aporta_va", "que_aporta_es", "url", "desde", "prueba", "logo", "publicar"]
     _pub = _cc[_cc.publicar.str.strip().str.lower() == "si"] if list(_cc.columns) == _cols else _cc.iloc[0:0]
     def _fecha_ok(f):
         try: _dt.date.fromisoformat(f.strip()); return True

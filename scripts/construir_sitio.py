@@ -513,7 +513,7 @@ def presentaciones():
                   f'<span class="pres-estat pres-{r["estado"]}">{T(*est)}</span></li>')
     return (f'''<section class="res-grup" aria-labelledby="h-pres">
 <h2 id="h-pres">{T("On hem presentat l'observatori", "Dónde hemos presentado el observatorio")}</h2>
-<p>{T("No són col·laboracions, però volem que es veja el camí: a qui hem escrit, què li hem demanat i en quin punt està cada petició.", "No son colaboraciones, pero queremos que se vea el camino: a quién hemos escrito, qué le hemos pedido y en qué punto está cada petición.")}</p>
+<p>{T("La majoria no són col·laboracions, però volem que es veja el camí: a qui hem escrit, què li hem demanat i en quin punt està cada petició.", "La mayoría no son colaboraciones, pero queremos que se vea el camino: a quién hemos escrito, qué le hemos pedido y en qué punto está cada petición.")}</p>
 <ul class="res-lista">{"".join(li)}</ul>
 </section>''')
 
@@ -1416,6 +1416,26 @@ def pestanyes_dm(actual, R_):
     return f'<nav class="pest-dm" aria-label="Dades i mètode / Datos y método">{"".join(o)}</nav>'
 
 
+def colaboren(R_):
+    """«Qui hi col·labora / Quiénes colaboran» (/sobre/#colaboren), de data/processed/colaboran.csv. Los logos (web/logos/) son
+    de cada entidad, cedidos solo para esta web: no van en la copia pública del código; si falta el fichero, sale sin logo."""
+    li = []
+    for e in INFO.get("colab", []):
+        f = ROOT / "web/logos" / e["logo"] if e.get("logo") else None
+        logo = ""
+        if f and f.exists():
+            S.escribir(BUILD / "logos" / f.name, f.read_bytes())
+            logo = f'<span class="colab-logo"><img src="{R_}logos/{ESC(f.name)}" alt="" width="200" height="96"></span>'
+        nom = f'<a href="{ESC(e["url"])}" rel="noopener">{ESC(e["ent"])}</a>' if e["url"] else ESC(e["ent"])
+        des = [fecha_larga(e["desde"], l).split(" ", 1)[1] for l in ("va", "es")]
+        li.append(f'<li>{logo}<div><h3>{nom}</h3>{T(ESC(e["va"]), ESC(e["es"]), "p")}'
+                  f'<p class="nota">{T("Des " + des[0], "Desde " + des[1].removeprefix("de "))}</p></div></li>')
+    return (f'<section class="dades-sec" id="colaboren"><h2>{T("Qui hi col·labora", "Quiénes colaboran")}</h2>'
+            f'<p>{T("Aquestes entitats ens ajuden amb el que saben. Col·laborar no vol dir que avalen tot el que publiquem.", "Estas entidades nos ayudan con lo que saben. Colaborar no significa que avalen todo lo que publicamos.")}</p>'
+            f'<ul class="colab">{"".join(li)}</ul>'
+            f'<p>{T("La teua entitat vol col·laborar? Escriu-nos a", "¿Tu entidad quiere colaborar? Escríbenos a")} <a href="mailto:{S.CORREU}">{S.CORREU}</a>.</p></section>')
+
+
 def p_dm(pag):
     R_ = "../"
     c = SD.cifras(CON, O, R, P, M)
@@ -1442,6 +1462,9 @@ def p_dm(pag):
                f'<p>{T("L&#39;Observatori de la bici i el patinet de València és una iniciativa ciutadana independent. Seguix amb les dades obertes de l&#39;Ajuntament on passen els sinistres amb bici i patinet, què fa l&#39;Ajuntament per a reduir-los, on ho fa i què hi canvia. No depén de l&#39;Ajuntament, que no participa en aquest treball ni l&#39;avala.", "El Observatorio de la bici y el patinete de València es una iniciativa ciudadana independiente. Sigue con los datos abiertos del Ayuntamiento dónde ocurren los siniestros con bici y patinete, qué hace el Ayuntamiento para reducirlos, dónde lo hace y qué cambia allí. No depende del Ayuntamiento, que no participa en este trabajo ni lo avala.")}</p>'
                f'<p>{T("Per a qualsevol cosa, escriu-nos a", "Para cualquier cosa, escríbenos a")} <a href="mailto:{S.CORREU}">{S.CORREU}</a>.</p></section>')
         toc.insert(0, ("qui", ("Qui som", "Quiénes somos")))
+        if INFO.get("colab"):
+            qui += colaboren(R_)
+            toc.insert(1, ("colaboren", ("Qui hi col·labora", "Quiénes colaboran")))
         tipos = {"datos": ("Dades", "Datos"), "metode": ("Mètode", "Método"), "web": ("Web", "Web")}
         # registro de cambios: por día (lo más nuevo arriba), una línea por cambio con su tipo y su resumen corto
         # (resumen_va/resumen_es de docs/cambios.csv); el texto largo queda dentro de un <details> cerrado

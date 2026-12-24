@@ -151,13 +151,13 @@ $(SQLITE) &: scripts/construir_sqlite.py $(LUG) $(GEO) $(LUGARES) data/processed
 # fichas estáticas por lugar y calle (scripts/fichas.py): build/lloc/<slug>/ y build/carrer/<slug>/; solo reescribe lo que
 # cambia. Marca: build/.fichas (oculta: el deploy no sube ficheros que empiezan por punto)
 $(FICHAS): scripts/fichas.py $(SQLITE) $(wildcard $(W)/fichas/*) $(SIN)/ejes.geojson $(W)/observatori.plantilla.html $(SITIO_IN) \
-           $(W)/datos/pla.js $(W)/datos/observatori.js
+           $(W)/datos/pla.js $(W)/datos/observatori.js $(W)/datos/colaboran.json
 	$(PY) scripts/fichas.py && touch $@
 # el índice del buscador lo escribe fichas.py (solo si cambia)
 $(W)/datos/fichas_indice.sri: $(FICHAS) ;
 # web pública: después de las fichas (usa su índice para el buscador y enlaza las fichas); hereda la lógica del mapa y del
 # método de observatori.plantilla.html y metode.plantilla.html. Marca: build/.sitio
-$(SITIO): scripts/construir_sitio.py $(SITIO_IN) $(FICHAS) $(DATOS) $(SQLITE) $(SIN)/ejes.geojson $(W)/observatori.plantilla.html data/processed/resso.csv data/processed/presentaciones.csv \
+$(SITIO): scripts/construir_sitio.py $(SITIO_IN) $(FICHAS) $(DATOS) $(SQLITE) $(SIN)/ejes.geojson $(W)/observatori.plantilla.html data/processed/resso.csv data/processed/presentaciones.csv $(W)/datos/colaboran.json $(wildcard web/logos/*) \
           $(W)/metode.plantilla.html $(W)/comun/carga.js $(W)/comun/tema.js docs/cambios.csv data/processed/avisos_ciudadanos.csv
 	$(PY) scripts/construir_sitio.py && touch $@
 

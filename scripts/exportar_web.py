@@ -812,11 +812,11 @@ print(f"observatori.js con pla: {len(data['pla']['pts'])} actuaciones en el mapa
 # «Hi col·laboren / Colaboran»: entidades con su sí por escrito (data/processed/colaboran.csv, una fila por entidad). Solo
 # se exportan las filas con publicar = si; sin ninguna, colaboran.json es [] y el pie común (comun/pie.js, lo inserta
 # construir_web.py) no pinta nada, ni el título. Una fila se añade al recibir el sí por escrito (con fecha y prueba).
-_COL_CAMPOS = ["entidad", "tipo", "que_aporta_va", "que_aporta_es", "url", "desde", "prueba", "publicar"]
+_COL_CAMPOS = ["entidad", "tipo", "que_aporta_va", "que_aporta_es", "url", "desde", "prueba", "logo", "publicar"]
 _col = pd.read_csv(ROOT / "data/processed/colaboran.csv", dtype=str).fillna("")
 assert list(_col.columns) == _COL_CAMPOS, f"colaboran.csv: columnas {list(_col.columns)}"
 _col = _col[_col.publicar.str.strip().str.lower() == "si"].sort_values(["desde", "entidad"])
 COLAB = [{"ent": r.entidad.strip(), "tipo": r.tipo.strip(), "va": r.que_aporta_va.strip(), "es": r.que_aporta_es.strip(),
-          "url": r.url.strip(), "desde": r.desde.strip()} for r in _col.itertuples()]
+          "url": r.url.strip(), "desde": r.desde.strip(), "logo": r.logo.strip()} for r in _col.itertuples()]
 (OUT.parent / "colaboran.json").write_text(json.dumps(COLAB, ensure_ascii=False, indent=1) + "\n")
 print(f"colaboran.json: {len(COLAB)} entidades publicadas")

@@ -212,11 +212,9 @@ def pie(R, info):
     dma = lambda f: f"{f[8:10]}/{f[5:7]}/{f[:4]}" if f else "—"
     colab = ""
     if info.get("colab"):
-        def ent(e):
-            n = f'<a href="{ESC(e["url"])}" rel="noopener">{ESC(e["ent"])}</a>' if e.get("url") else ESC(e["ent"])
-            return n
-        colab = T(f'<b>Hi col·laboren:</b> ' + " · ".join(ent(e) + (f' ({ESC(e["va"])})' if e.get("va") else "") for e in info["colab"]),
-                  f'<b>Colaboran:</b> ' + " · ".join(ent(e) + (f' ({ESC(e["es"])})' if e.get("es") else "") for e in info["colab"]), "p")
+        n = " · ".join(ESC(e["ent"]) for e in info["colab"])   # qué aporta cada una y el logo: /sobre/#colaboren
+        colab = (f'<p class="pie-colab"><b>{T("Hi col·laboren:", "Colaboran:")}</b> {n}. '
+                 f'<a href="{R}sobre/#colaboren">{T("Què hi aporten", "Qué aportan")}</a></p>')
     nav = (f'<nav aria-label="Peu / Pie">'
            f'<a href="{R}sobre/">{T("Sobre l\'observatori", "Sobre el observatorio")}</a>'
            f'<a href="{R}resso/">{T("Ressò", "Repercusión")}</a>'
